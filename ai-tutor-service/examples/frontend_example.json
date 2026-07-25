@@ -1,0 +1,49 @@
+{
+  "studentId": "stu_003",
+  "task": {
+    "taskId": "task_frontend_001",
+    "title": "登录表单校验",
+    "taskType": "frontend",
+    "language": "html-css-js",
+    "difficulty": "basic",
+    "description": "提交登录表单前校验用户名和密码不能为空。",
+    "knowledgePoints": ["表单校验", "事件绑定", "DOM操作"]
+  },
+  "submission": {
+    "submissionId": "sub_frontend_001",
+    "files": [
+      {
+        "fileName": "index.html",
+        "content": "<form id=\"loginForm\"><input id=\"username\"><input id=\"password\"><button>登录</button></form><script src=\"main.js\"></script>"
+      },
+      {
+        "fileName": "main.js",
+        "content": "function validateForm(){ return true; }"
+      },
+      {
+        "fileName": "style.css",
+        "content": "form { max-width: 320px; }"
+      }
+    ]
+  },
+  "evaluationResult": {
+    "evaluationStatus": "WRONG_ANSWER",
+    "score": 60,
+    "errorMessage": "空用户名仍然可以提交",
+    "possibleErrorType": "FORM_VALIDATION_MISSING",
+    "relatedKnowledgePoints": ["表单校验", "事件绑定"]
+  },
+  "studentProfile": {
+    "level": "beginner",
+    "currentHintLevel": 3,
+    "previousErrorCount": 2,
+    "hintCount": 2,
+    "weakKnowledgePoints": ["事件绑定"]
+  },
+  "context": {
+    "previousHints": ["检查按钮提交前是否真的执行了校验函数。"],
+    "conversationHistory": [],
+    "studentQuestion": "",
+    "attemptCount": 2
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "studentId": "stu_004",
+  "task": {
+    "taskId": "task_backend_001",
+    "title": "新增学生接口",
+    "taskType": "backend",
+    "language": "fastapi",
+    "difficulty": "basic",
+    "description": "实现POST /api/students，要求校验学生姓名不能为空。",
+    "knowledgePoints": ["接口路径", "参数校验", "返回格式"]
+  },
+  "submission": {
+    "submissionId": "sub_backend_001",
+    "files": [
+      {
+        "fileName": "main.py",
+        "content": "from fastapi import FastAPI\napp = FastAPI()\n@app.post('/api/students')\ndef create_student(data: dict):\n    return {'ok': True}"
+      },
+      {
+        "fileName": "schemas.py",
+        "content": "class StudentCreate: pass"
+      }
+    ]
+  },
+  "evaluationResult": {
+    "evaluationStatus": "PARTIAL_ACCEPTED",
+    "score": 70,
+    "errorMessage": "姓名为空时仍然创建成功",
+    "possibleErrorType": "API_PARAMETER_VALIDATION_ERROR",
+    "relatedKnowledgePoints": ["参数校验", "异常处理"]
+  },
+  "studentProfile": {
+    "level": "intermediate",
+    "currentHintLevel": 4,
+    "previousErrorCount": 2,
+    "hintCount": 3,
+    "weakKnowledgePoints": ["参数校验"]
+  },
+  "context": {
+    "previousHints": ["检查请求体模型是否约束了name字段。"],
+    "conversationHistory": [],
+    "studentQuestion": "",
+    "attemptCount": 3
+  }
+}
