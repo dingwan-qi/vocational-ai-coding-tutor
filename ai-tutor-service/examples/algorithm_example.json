@@ -1,0 +1,41 @@
+{
+  "studentId": "stu_001",
+  "task": {
+    "taskId": "task_001",
+    "title": "计算1到n的整数和",
+    "taskType": "algorithm",
+    "language": "python",
+    "difficulty": "basic",
+    "description": "输入一个正整数n，计算1到n的整数和。",
+    "knowledgePoints": ["循环结构", "range函数"]
+  },
+  "submission": {
+    "submissionId": "sub_001",
+    "sourceCode": "n = int(input())\nsum = 0\nfor i in range(1, n):\n    sum += i\nprint(sum)"
+  },
+  "evaluationResult": {
+    "evaluationStatus": "WRONG_ANSWER",
+    "score": 50,
+    "passedCount": 1,
+    "totalCount": 2,
+    "errorLine": 3,
+    "errorMessage": "部分测试用例未通过",
+    "actualOutput": "45",
+    "expectedOutput": "55",
+    "possibleErrorType": "LOOP_BOUNDARY_ERROR",
+    "relatedKnowledgePoints": ["循环边界", "range函数"]
+  },
+  "studentProfile": {
+    "level": "beginner",
+    "currentHintLevel": 1,
+    "previousErrorCount": 2,
+    "hintCount": 0,
+    "weakKnowledgePoints": ["循环边界"]
+  },
+  "context": {
+    "previousHints": [],
+    "conversationHistory": [],
+    "studentQuestion": "",
+    "attemptCount": 1
+  }
+}
