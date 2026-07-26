@@ -1,0 +1,64 @@
+﻿{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "studentId": "stu_001",
+    "recommendations": [
+      {
+        "taskId": "task_sql_005",
+        "title": "查询学生选课成绩",
+        "taskType": "database",
+        "language": "sql",
+        "difficulty": "practice",
+        "priority": 1,
+        "knowledgePoints": [
+          {
+            "knowledgePointId": "sql.join.inner",
+            "knowledgePointName": "INNER JOIN连接查询"
+          }
+        ],
+        "reason": "SQL连接查询掌握度较低，最近多次出现连接条件错误，建议优先完成该练习。"
+      },
+      {
+        "taskId": "task_py_004",
+        "title": "计算1到n的整数和",
+        "taskType": "algorithm",
+        "language": "python",
+        "difficulty": "basic",
+        "priority": 2,
+        "knowledgePoints": [
+          {
+            "knowledgePointId": "python.loop.for",
+            "knowledgePointName": "for循环"
+          },
+          {
+            "knowledgePointId": "python.loop.range",
+            "knowledgePointName": "range范围控制"
+          }
+        ],
+        "reason": "循环知识点掌握度不足，并出现loop_logic_error，建议先巩固循环边界。"
+      },
+      {
+        "taskId": "task_py_005",
+        "title": "判断闰年",
+        "taskType": "algorithm",
+        "language": "python",
+        "difficulty": "practice",
+        "priority": 3,
+        "knowledgePoints": [
+          {
+            "knowledgePointId": "python.control.elif",
+            "knowledgePointName": "多分支判断"
+          },
+          {
+            "knowledgePointId": "python.operator.logical",
+            "knowledgePointName": "逻辑运算符"
+          }
+        ],
+        "reason": "条件分支基础已具备，但复杂条件组合仍需要继续巩固。"
+      }
+    ],
+    "generatedAt": "2026-07-26T20:10:00"
+  },
+  "timestamp": "2026-07-26T20:10:00"
+}
