@@ -1,0 +1,177 @@
+import { useEffect, useState, useRef, type FormEvent } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { Card } from '@/components/common/Card';
+import { Button } from '@/components/common/Button';
+import { Input } from '@/components/common/Input';
+import { EmptyState } from '@/components/common/EmptyState';
+import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { Avatar } from '@/components/common/Avatar';
+import { HintCard } from '@/components/student/HintCard';
+import { useAuthStore } from '@/stores/authStore';
+import { aiService } from '@/services/ai';
+import { submissionService } from '@/services/submissions';
+import type { ChatMessage, AIDiagnosis } from '@/types/models';
+import { HintLevel } from '@/types/enums';
+import { MessageSquare, Send, Sparkles, ArrowLeft } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+export default function AIAssistantPage() {
+  const { submissionId } = useParams<{ submissionId?: string }>();
+  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [diagnosis, setDiagnosis] = useState<AIDiagnosis | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  useEffect(() => {
+    async function load() {
+      setInitialLoading(true);
+      try {
+        // 加载对话历史
+        if (user?.id) {
+          const history = await aiService.getHistory(user.id);
+          if (history && history.length > 0) {
+            setMessages(history);
+          }
+        }
+        // 加载诊断
+        if (submissionId) {
+          const diag = await aiService.getDiagnosis(submissionId).catch(() => null);
+          if (diag) {
+            setDiagnosis(diag);
+            if (messages.length === 0) {
+              setMessages([{
+                id: 'diag-' + diag.id,
+                role: 'assistant',
+                content: `## ${diag.diagnosis}\n\n${diag.question ? `💡 **${diag.question}**` : ''}\n\n${diag.hint}`,
+                hintLevel: diag.hintLevel,
+                knowledgePoints: diag.knowledgePoints as Array<{ knowledgePointId: string; knowledgePointName: string }>,
+                timestamp: diag.createdAt,
+              }]);
+            }
+          }
+        }
+      } finally {
+        setInitialLoading(false);
+      }
+    }
+    load();
+  }, [submissionId, user?.id]);
+
+  async function handleSend(e: FormEvent) {
+    e.preventDefault();
+    if (!input.trim() || !user) return;
+
+    const studentMsg: ChatMessage = {
+      id: Date.now().toString(36),
+      role: 'student',
+      content: input.trim(),
+      timestamp: new Date().toISOString(),
+    };
+
+    setMessages((prev) => [...prev, studentMsg]);
+    setInput('');
+    setLoading(true);
+
+    try {
+      const reply = await aiService.chat({
+        studentId: user.id,
+        submissionId,
+        message: studentMsg.content,
+        currentHintLevel: diagnosis?.hintLevel,
+      });
+      setMessages((prev) => [...prev, reply]);
+    } catch {
+      setMessages((prev) => [...prev, {
+        id: 'err-' + Date.now().toString(36),
+        role: 'assistant',
+        content: '抱歉，AI 服务暂时不可用，请稍后重试。',
+        timestamp: new Date().toISOString(),
+      }]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="space-y-4 h-[calc(100vh-9rem)] flex flex-col max-w-3xl mx-auto">
+      {/* 头部 */}
+      <Card padding="md" className="!p-4 flex items-center gap-3">
+        <Sparkles size={20} className="text-gold-500" />
+        <h1 className="font-display text-navy-800">AI 编程助教</h1>
+        <span className="text-xs text-navy-400 ml-auto">分层提示 · 逐步引导 · 不直接给答案</span>
+      </Card>
+
+      {/* 消息列表 */}
+      <div className="flex-1 overflow-y-auto space-y-4 min-h-0 pr-1">
+        {initialLoading ? (
+          <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>
+        ) : messages.length === 0 ? (
+          <EmptyState
+            icon={<MessageSquare size={48} strokeWidth={1.5} className="text-navy-300" />}
+            title="开始AI对话"
+            description="提交代码后，AI助教将帮你分析错误并提供分层提示"
+          />
+        ) : (
+          messages.map((msg) => (
+            <div key={msg.id} className={`flex gap-3 ${msg.role === 'student' ? 'justify-end' : ''}`}>
+              {msg.role === 'assistant' && (
+                <div className="shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center">
+                    <Sparkles size={14} className="text-white" />
+                  </div>
+                </div>
+              )}
+              <div className={`max-w-[80%] ${msg.role === 'student' ? 'order-first' : ''}`}>
+                {msg.role === 'student' ? (
+                  <div className="bg-navy-800 text-white px-4 py-2.5 rounded-2xl rounded-br-md text-sm">
+                    {msg.content}
+                  </div>
+                ) : (
+                  <div className="bg-white border border-navy-100 px-4 py-3 rounded-2xl rounded-bl-md">
+                    <div className="prose prose-sm max-w-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                    </div>
+                    {msg.hintLevel && msg.hintLevel > 0 && (
+                      <HintCard
+                        hint=""
+                        hintLevel={msg.hintLevel}
+                        knowledgePoints={msg.knowledgePoints}
+                      />
+                    )}
+                  </div>
+                )}
+                <p className="text-xs text-navy-400 mt-1 px-2">
+                  {new Date(msg.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}
+                </p>
+              </div>
+              {msg.role === 'student' && <Avatar name={user?.name || '我'} size="sm" />}
+            </div>
+          ))
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* 输入框 */}
+      <form onSubmit={handleSend} className="flex gap-3">
+        <Input
+          placeholder="向AI助教提问..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          disabled={loading}
+        />
+        <Button type="submit" disabled={!input.trim() || loading}>
+          {loading ? <LoadingSpinner size="sm" /> : <Send size={18} />}
+        </Button>
+      </form>
+    </div>
+  );
+}
