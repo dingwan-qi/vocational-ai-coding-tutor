@@ -1,35 +1,18 @@
 package com.aiassistant.member2codeevaluation.model;
 
 public enum ErrorType {
-    GRAMMAR_MISTAKE("grammar_mistake"),
-    DATA_TYPE_CONFUSE("data_type_confuse"),
-    LOOP_LOGIC_ERROR("loop_logic_error"),
-    BRANCH_LOGIC_ERROR("branch_logic_error"),
-    ARRAY_INDEX_ERROR("array_index_error"),
-    FUNCTION_USE_ERROR("function_use_error"),
-    ALGORITHM_LOGIC_WRONG("algorithm_logic_wrong"),
-
-    SQL_KEYWORD_ERROR("sql_keyword_error"),
-    JOIN_LOGIC_MISTAKE("join_logic_mistake"),
-    GROUP_AGG_ERROR("group_agg_error"),
-
-    HTML_TAG_SPEC_ERROR("html_tag_spec_error"),
-    CSS_STYLE_RULE_ERROR("css_style_rule_error"),
-    JS_LOGIC_MISTAKE("js_logic_mistake"),
-
-    REQUEST_METHOD_MISUSE("request_method_misuse"),
-    PARAM_HANDLE_ERROR("param_handle_error"),
-    RESPONSE_STRUCT_ERROR("response_struct_error"),
-
-    UNKNOWN_KNOWLEDGE_ERROR("unknown_knowledge_error");
-
+    GRAMMAR_MISTAKE("COMPILE_ERROR"), DATA_TYPE_CONFUSE("DATA_TYPE_ERROR"),
+    LOOP_LOGIC_ERROR("LOOP_BOUNDARY_ERROR"), BRANCH_LOGIC_ERROR("BRANCH_LOGIC_ERROR"),
+    ARRAY_INDEX_ERROR("LOOP_BOUNDARY_ERROR"), FUNCTION_USE_ERROR("FUNCTION_USE_ERROR"),
+    ALGORITHM_LOGIC_WRONG("WRONG_ANSWER"), COMPILE_ERROR("COMPILE_ERROR"),
+    RUNTIME_ERROR("RUNTIME_ERROR"), TIME_LIMIT_EXCEEDED("TIME_LIMIT_EXCEEDED"),
+    MEMORY_LIMIT_EXCEEDED("MEMORY_LIMIT_EXCEEDED"), SECURITY_VIOLATION("SECURITY_VIOLATION"), SYSTEM_ERROR("SYSTEM_ERROR"),
+    SQL_KEYWORD_ERROR("SQL_EXECUTION_ERROR"), JOIN_LOGIC_MISTAKE("JOIN_LOGIC_MISTAKE"),
+    GROUP_AGG_ERROR("GROUP_AGG_ERROR"), HTML_TAG_SPEC_ERROR("HTML_TAG_SPEC_ERROR"),
+    CSS_STYLE_RULE_ERROR("CSS_STYLE_RULE_ERROR"), JS_LOGIC_MISTAKE("JS_LOGIC_MISTAKE"),
+    REQUEST_METHOD_MISUSE("REQUEST_METHOD_MISUSE"), PARAM_HANDLE_ERROR("PARAM_HANDLE_ERROR"),
+    RESPONSE_STRUCT_ERROR("RESPONSE_STRUCT_ERROR"), UNKNOWN_KNOWLEDGE_ERROR("SYSTEM_ERROR");
     private final String code;
-
-    ErrorType(String code) {
-        this.code = code;
-    }
-
-    public String getCode() {
-        return code;
-    }
+    ErrorType(String code) { this.code = code; }
+    public String getCode() { return code; }
 }
