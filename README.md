@@ -20,7 +20,7 @@
 
 | 成员 | 负责内容 | 当前代码位置 |
 |---|---|---|
-| 成员一（丁婉淇） | 项目统筹、个性化 AI 助教、错误分析、五级提示、AI问答、学习复盘 | `ai-tutor-service/`、`backend/app/routers/ai.py`、`backend/app/agents/analysis_agent.py` |
+| 成员一 | 项目统筹、个性化 AI 助教、错误分析、五级提示、AI问答、学习复盘 | `ai-tutor-service/`、`backend/app/routers/ai.py`、`backend/app/agents/analysis_agent.py` |
 | 成员二 | 综合智能测评、代码评测Agent、Java/Python/SQL真实执行、多测试点、隐藏测试点、评分和错误识别 | `evaluation-service/`、`backend/app/agents/evaluation_agent.py` |
 | 成员三 | 业务后端、数据库、认证、课程、任务、提交记录、服务联调、主控调度 | `backend/`、`database/`、`backend/app/agents/controller_agent.py` |
 | 成员四 | 学生端与公共前端、在线编辑器、提交结果、AI助教页面、学习画像、错题本、资源中心、Agent轨迹展示 | `frontend/` |
@@ -75,7 +75,6 @@ scripts/start-final-demo.ps1 一键启动本地演示环境
 
 ## 环境变量
 
-不要提交真实 `.env`。示例配置只写占位符：
 
 ```text
 LLM_MODE=real
