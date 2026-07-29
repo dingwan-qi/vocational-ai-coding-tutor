@@ -1,0 +1,76 @@
+﻿{
+    "code":  200,
+    "message":  "success",
+    "data":  {
+                 "id":  "sub_20260729104105_227838",
+                 "submissionId":  "sub_20260729104105_227838",
+                 "status":  "WRONG_ANSWER",
+                 "score":  0,
+                 "passedCount":  0,
+                 "totalCount":  2,
+                 "executionTime":  236,
+                 "memoryUsage":  0.0,
+                 "errorLine":  0,
+                 "errorMessage":  "ç¬¬1ä¸ªæµè¯ç¨ä¾è¾åºä¸é¢æä¸ä¸è´ï¼å\u0085¶ä½æµè¯ç¨ä¾å·²ç»§ç»­æµè¯",
+                 "submittedAt":  "2026-07-29T10:41:05",
+                 "evaluationResult":  {
+                                          "submissionId":  "sub_20260729104105_227838",
+                                          "evaluationStatus":  "WRONG_ANSWER",
+                                          "score":  0,
+                                          "passedCount":  0,
+                                          "totalCount":  2,
+                                          "executionTime":  236,
+                                          "memoryUsage":  0.0,
+                                          "errorLine":  0,
+                                          "errorMessage":  "ç¬¬1ä¸ªæµè¯ç¨ä¾è¾åºä¸é¢æä¸ä¸è´ï¼å\u0085¶ä½æµè¯ç¨ä¾å·²ç»§ç»­æµè¯",
+                                          "actualOutput":  "45",
+                                          "expectedOutput":  "55",
+                                          "possibleErrorType":  "LOOP_BOUNDARY_ERROR",
+                                          "relatedKnowledgePoints":  [
+
+                                                                     ],
+                                          "testCaseResults":  [
+                                                                  {
+                                                                      "actualOutput":  "45",
+                                                                      "caseId":  "case_001",
+                                                                      "earnedScore":  0,
+                                                                      "executionTimeMs":  131,
+                                                                      "expectedOutput":  "55",
+                                                                      "hidden":  false,
+                                                                      "index":  1,
+                                                                      "input":  "10",
+                                                                      "isHidden":  false,
+                                                                      "score":  40,
+                                                                      "status":  "WRONG_ANSWER",
+                                                                      "stderr":  "",
+                                                                      "id":  "case_001",
+                                                                      "passed":  false
+                                                                  },
+                                                                  {
+                                                                      "caseId":  "case_002",
+                                                                      "earnedScore":  0,
+                                                                      "executionTimeMs":  105,
+                                                                      "hidden":  true,
+                                                                      "index":  2,
+                                                                      "isHidden":  true,
+                                                                      "score":  60,
+                                                                      "status":  "WRONG_ANSWER",
+                                                                      "id":  "case_002",
+                                                                      "passed":  false,
+                                                                      "input":  "",
+                                                                      "expectedOutput":  "",
+                                                                      "actualOutput":  ""
+                                                                  }
+                                                              ]
+                                      },
+                 "aiDiagnosis":  {
+                                     "diagnosis":  "ä½ çä»£ç å¨è®¡ç® 1 å° n çæ´æ°åæ¶ï¼å¾ªç¯çè¾¹çè®¾ç½®ä¸æ­£ç¡®ãä½ ä½¿ç¨äº `range(1, n)`ï¼è¿æå³çå¾ªç¯ä¼ä» 1 å¼å§ï¼ä½ä¸ä¼å\u0085æ¬ n æ¬èº«ï¼å æ­¤å¯¼è´äºç»æä¸æ­£ç¡®ã",
+                                     "hintLevel":  1,
+                                     "hint":  "",
+                                     "question":  "",
+                                     "shouldShowCode":  false,
+                                     "learningSuggestion":  "å¤ä¹  Python ä¸­ `range` å½æ°çç¨æ³ï¼ç¹å«æ¯å®çèµ·å§å¼åç»æå¼æ¯å¦ä½è®¾ç½®çãå°è¯ä¿®æ¹ä½ çå¾ªç¯ï¼ä½¿å¾å®å¯ä»¥æ­£ç¡®è®¡ç® 1 å° n çåã"
+                                 }
+             },
+    "timestamp":  "2026-07-29T10:41:10"
+}

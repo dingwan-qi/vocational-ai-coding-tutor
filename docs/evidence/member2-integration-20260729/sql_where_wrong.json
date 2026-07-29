@@ -1,0 +1,87 @@
+{
+  "name": "sql_where_wrong",
+  "request": {
+    "language": "sql",
+    "sourceCode": "SELECT name FROM student WHERE score > 80 ORDER BY id",
+    "testCases": [
+      {
+        "caseId": "sql_public",
+        "sqlSetup": "\nCREATE TABLE student(id INT, name VARCHAR(20), score INT);\nINSERT INTO student VALUES(1,'A',90),(2,'B',80),(3,'C',70);\n",
+        "expectedOutput": "A\nB",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "sql_hidden",
+        "sqlSetup": "\nCREATE TABLE student(id INT, name VARCHAR(20), score INT);\nINSERT INTO student VALUES(1,'D',60),(2,'E',70);\n",
+        "expectedOutput": "",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "actualOutput": "A",
+      "errorLine": 0,
+      "errorMessage": "第1个测试点查询结果与预期不一致；其余数据集已继续测评",
+      "errorType": "WRONG_ANSWER",
+      "evaluationStatus": "PARTIAL_ACCEPTED",
+      "executionTime": 4,
+      "executionTimeMs": 4,
+      "expectedOutput": "A\nB",
+      "line": 0,
+      "message": "第1个测试点查询结果与预期不一致；其余数据集已继续测评",
+      "passedCount": 1,
+      "passedTestCases": 1,
+      "possibleErrorType": "WRONG_ANSWER",
+      "score": 50,
+      "status": "FAILED",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "A",
+          "caseId": "sql_public",
+          "earnedScore": 0,
+          "executionTimeMs": 2,
+          "expectedOutput": "A\nB",
+          "hidden": false,
+          "index": 1,
+          "isHidden": false,
+          "score": 50,
+          "status": "WRONG_ANSWER"
+        },
+        {
+          "caseId": "sql_hidden",
+          "earnedScore": 50,
+          "executionTimeMs": 2,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "ACCEPTED"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:38.868706400Z"
+  },
+  "observed": {
+    "status": "PARTIAL_ACCEPTED",
+    "score": 50,
+    "passed": 1,
+    "total": 2,
+    "errorType": "WRONG_ANSWER",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "PARTIAL_ACCEPTED",
+    "score": 50,
+    "hiddenSafe": true
+  },
+  "ok": true
+}

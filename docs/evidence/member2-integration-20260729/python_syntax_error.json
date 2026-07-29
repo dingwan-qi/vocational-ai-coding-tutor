@@ -1,0 +1,60 @@
+{
+  "name": "python_syntax_error",
+  "request": {
+    "language": "python",
+    "sourceCode": "if True\n    print(1)",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "compileOutput": "  File \"main.py\", line 1\n    if True\n           ^\nSyntaxError: expected ':'",
+      "errorLine": 0,
+      "errorMessage": "Python语法检查失败",
+      "errorType": "COMPILE_ERROR",
+      "evaluationStatus": "COMPILE_ERROR",
+      "executionTime": 0,
+      "executionTimeMs": 0,
+      "line": 0,
+      "message": "Python语法检查失败",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "COMPILE_ERROR",
+      "score": 0,
+      "status": "FAILED",
+      "success": false,
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:35.892911200Z"
+  },
+  "observed": {
+    "status": "COMPILE_ERROR",
+    "score": 0,
+    "passed": 0,
+    "total": 2,
+    "errorType": "COMPILE_ERROR",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "COMPILE_ERROR"
+  },
+  "ok": true
+}

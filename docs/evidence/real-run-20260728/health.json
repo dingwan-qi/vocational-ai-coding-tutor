@@ -1,0 +1,44 @@
+﻿{
+    "frontend":  200,
+    "backend":  {
+                    "code":  200,
+                    "message":  "success",
+                    "data":  {
+                                 "status":  "ok",
+                                 "service":  "ç¼ç¨æºè½è¯æµä¸AIå©æç³»ç»-ä¸å¡åç«¯",
+                                 "database":  "sqlite",
+                                 "mockNote":  "SQLiteä¸ºæ¬å°å½å¶æ¼ç¤ºæ¨¡å¼ï¼å¯éè¿DB_TYPE=mysqlåæ¢æ­£å¼æ°æ®åº"
+                             },
+                    "timestamp":  "2026-07-28T20:20:57"
+                },
+    "evaluation":  {
+                       "code":  200,
+                       "data":  {
+                                    "status":  "UP",
+                                    "service":  "member2-code-evaluation"
+                                },
+                       "message":  "success",
+                       "timestamp":  "2026-07-28T20:20:58.0742267"
+                   },
+    "aiTutor":  {
+                    "code":  200,
+                    "message":  "success",
+                    "data":  {
+                                 "service":  "ai-tutor-service",
+                                 "status":  "UP",
+                                 "llmMode":  "real"
+                             },
+                    "timestamp":  "2026-07-28T20:20:58"
+                },
+    "member5":  {
+                    "code":  200,
+                    "message":  "success",
+                    "data":  {
+                                 "service":  "member5-profile-recommendation-service",
+                                 "status":  "UP",
+                                 "mock":  false,
+                                 "database":  "C:\\Users\\lnovo\\Desktop\\vocational-ai-coding-tutor\\demo.db"
+                             },
+                    "timestamp":  "2026-07-28T20:20:58"
+                }
+}

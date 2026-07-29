@@ -1,0 +1,59 @@
+{
+  "note": "本文件为录制视频演示数据。测评结果可由 tools/mock-evaluation-service 返回，不代表正式综合测评模块。",
+  "task": {
+    "taskId": "task_sum_001",
+    "title": "计算1到n的整数和",
+    "taskType": "algorithm",
+    "language": "python",
+    "difficulty": "basic",
+    "description": "输入一个正整数n，计算1到n的整数和。",
+    "knowledgePoints": [
+      {
+        "knowledgePointId": "loop_boundary",
+        "knowledgePointName": "循环边界"
+      },
+      {
+        "knowledgePointId": "python_range",
+        "knowledgePointName": "range函数"
+      }
+    ],
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "5",
+        "expectedOutput": "15",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "10",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      }
+    ]
+  },
+  "wrongSubmission": {
+    "sourceCode": "n = int(input())\ntotal = 0\nfor i in range(1, n):\n    total += i\nprint(total)",
+    "expectedOutput": "55",
+    "actualOutput": "45",
+    "possibleErrorType": "LOOP_BOUNDARY_ERROR"
+  },
+  "fixedSubmission": {
+    "sourceCode": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+    "expectedOutput": "55",
+    "actualOutput": "55"
+  },
+  "recordingSteps": [
+    "打开学生端 http://127.0.0.1:3000",
+    "进入题目或提交结果页面",
+    "展示错误代码 range(1, n)",
+    "提交后展示 WRONG_ANSWER、actualOutput=45、expectedOutput=55",
+    "请求一级AI提示",
+    "请求二级AI提示",
+    "修改为 range(1, n + 1)",
+    "再次提交后展示 ACCEPTED",
+    "展示学习复盘"
+  ]
+}

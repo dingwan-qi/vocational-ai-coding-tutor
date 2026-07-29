@@ -1,0 +1,42 @@
+{
+  "language": "sql",
+  "code": "SELECT name FROM student WHERE score >= 80 ORDER BY id",
+  "timeLimitMs": 5000,
+  "sqlTestCases": [
+    {
+      "name": "普通数据",
+      "sqlSetup": "CREATE TABLE student(id INT, name VARCHAR(20), score INT); INSERT INTO student VALUES(1,'A',90),(2,'B',80),(3,'C',70);",
+      "expectedOutput": "A\nB",
+      "score": 25,
+      "isHidden": false
+    },
+    {
+      "name": "刚好等于边界",
+      "sqlSetup": "CREATE TABLE student(id INT, name VARCHAR(20), score INT); INSERT INTO student VALUES(1,'D',79),(2,'E',80);",
+      "expectedOutput": "E",
+      "score": 20,
+      "isHidden": true
+    },
+    {
+      "name": "无人满足",
+      "sqlSetup": "CREATE TABLE student(id INT, name VARCHAR(20), score INT); INSERT INTO student VALUES(1,'F',60),(2,'G',70);",
+      "expectedOutput": "",
+      "score": 20,
+      "isHidden": true
+    },
+    {
+      "name": "全部满足",
+      "sqlSetup": "CREATE TABLE student(id INT, name VARCHAR(20), score INT); INSERT INTO student VALUES(1,'H',100),(2,'I',95);",
+      "expectedOutput": "H\nI",
+      "score": 20,
+      "isHidden": true
+    },
+    {
+      "name": "单条记录",
+      "sqlSetup": "CREATE TABLE student(id INT, name VARCHAR(20), score INT); INSERT INTO student VALUES(1,'J',88);",
+      "expectedOutput": "J",
+      "score": 15,
+      "isHidden": true
+    }
+  ]
+}

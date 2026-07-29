@@ -1,0 +1,59 @@
+{
+  "name": "python_dangerous_module",
+  "request": {
+    "language": "python",
+    "sourceCode": "import os\nprint(os.listdir('.'))",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "errorLine": 0,
+      "errorMessage": "检测到文件、网络、进程或系统资源相关模块；算法测评仅允许标准输入输出和安全标准库",
+      "errorType": "SECURITY_VIOLATION",
+      "evaluationStatus": "SECURITY_VIOLATION",
+      "executionTime": 0,
+      "executionTimeMs": 0,
+      "line": 0,
+      "message": "检测到文件、网络、进程或系统资源相关模块；算法测评仅允许标准输入输出和安全标准库",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "SECURITY_VIOLATION",
+      "score": 0,
+      "status": "FAILED",
+      "success": false,
+      "totalCount": 0,
+      "totalTestCases": 0
+    },
+    "timestamp": "2026-07-29T01:51:38.118673300Z"
+  },
+  "observed": {
+    "status": "SECURITY_VIOLATION",
+    "score": 0,
+    "passed": 0,
+    "total": 0,
+    "errorType": "SECURITY_VIOLATION",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "SECURITY_VIOLATION"
+  },
+  "ok": true
+}

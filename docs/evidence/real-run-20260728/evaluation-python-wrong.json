@@ -1,0 +1,59 @@
+﻿{
+    "code":  200,
+    "data":  {
+                 "actualOutput":  "4950",
+                 "errorLine":  3,
+                 "errorMessage":  "è¾åºç»æä¸ç¬¦åé¢æã",
+                 "errorType":  "LOOP_BOUNDARY_ERROR",
+                 "evaluationStatus":  "WRONG_ANSWER",
+                 "executionTime":  308,
+                 "expectedOutput":  "5050",
+                 "line":  3,
+                 "memoryUsage":  12.0,
+                 "message":  "è¾åºç»æä¸ç¬¦åé¢æã",
+                 "passedCount":  0,
+                 "possibleErrorType":  "LOOP_BOUNDARY_ERROR",
+                 "relatedKnowledgePoints":  [
+                                                {
+                                                    "knowledgePointName":  "å¾ªç¯è¾¹ç",
+                                                    "knowledgePointId":  "loop_boundary"
+                                                },
+                                                {
+                                                    "knowledgePointName":  "rangeå½æ°",
+                                                    "knowledgePointId":  "python_range"
+                                                }
+                                            ],
+                 "score":  0,
+                 "status":  "FAILED",
+                 "success":  false,
+                 "testCaseResults":  [
+                                         {
+                                             "caseId":  "case_001",
+                                             "status":  "FAILED",
+                                             "input":  "10\n",
+                                             "expectedOutput":  "55",
+                                             "actualOutput":  "45",
+                                             "score":  0,
+                                             "isHidden":  false,
+                                             "passed":  false,
+                                             "errorMessage":  "è¾åºç»æä¸ç¬¦åé¢æã",
+                                             "possibleErrorType":  "LOOP_BOUNDARY_ERROR"
+                                         },
+                                         {
+                                             "caseId":  "case_002",
+                                             "status":  "FAILED",
+                                             "input":  "100\n",
+                                             "expectedOutput":  "5050",
+                                             "actualOutput":  "4950",
+                                             "score":  0,
+                                             "isHidden":  true,
+                                             "passed":  false,
+                                             "errorMessage":  "è¾åºç»æä¸ç¬¦åé¢æã",
+                                             "possibleErrorType":  "LOOP_BOUNDARY_ERROR"
+                                         }
+                                     ],
+                 "totalCount":  2
+             },
+    "message":  "success",
+    "timestamp":  "2026-07-28T20:21:00.569665"
+}

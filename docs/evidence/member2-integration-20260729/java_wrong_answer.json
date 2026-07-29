@@ -1,0 +1,90 @@
+{
+  "name": "java_wrong_answer",
+  "request": {
+    "language": "java",
+    "sourceCode": "\npublic class Main {\n  public static void main(String[] args) {\n    java.util.Scanner sc = new java.util.Scanner(System.in);\n    int n = sc.nextInt();\n    int total = 0;\n    for (int i = 1; i < n; i++) total += i;\n    System.out.println(total);\n  }\n}",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "actualOutput": "45",
+      "errorLine": 0,
+      "errorMessage": "第1个测试用例输出与预期不一致；其余测试用例已继续测评",
+      "errorType": "WRONG_ANSWER",
+      "evaluationStatus": "WRONG_ANSWER",
+      "executionTime": 382,
+      "executionTimeMs": 382,
+      "expectedOutput": "55",
+      "line": 0,
+      "message": "第1个测试用例输出与预期不一致；其余测试用例已继续测评",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "WRONG_ANSWER",
+      "score": 0,
+      "status": "FAILED",
+      "stderr": "",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "45",
+          "caseId": "case_001",
+          "earnedScore": 0,
+          "executionTimeMs": 202,
+          "expectedOutput": "55",
+          "hidden": false,
+          "index": 1,
+          "input": "10\n",
+          "isHidden": false,
+          "score": 50,
+          "status": "WRONG_ANSWER",
+          "stderr": ""
+        },
+        {
+          "caseId": "case_002",
+          "earnedScore": 0,
+          "executionTimeMs": 180,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "WRONG_ANSWER"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:30.844463900Z"
+  },
+  "observed": {
+    "status": "WRONG_ANSWER",
+    "score": 0,
+    "passed": 0,
+    "total": 2,
+    "errorType": "WRONG_ANSWER",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "WRONG_ANSWER",
+    "score": 0,
+    "hiddenSafe": true
+  },
+  "ok": true
+}

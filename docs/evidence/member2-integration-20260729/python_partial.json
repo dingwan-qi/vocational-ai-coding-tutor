@@ -1,0 +1,87 @@
+{
+  "name": "python_partial",
+  "request": {
+    "language": "python",
+    "sourceCode": "\nn = int(input())\nif n == 10:\n    print(55)\nelse:\n    print(0)\n",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "errorLine": 0,
+      "errorMessage": "隐藏测试点输出与预期不一致；其余测试用例已继续测评",
+      "errorType": "WRONG_ANSWER",
+      "evaluationStatus": "PARTIAL_ACCEPTED",
+      "executionTime": 239,
+      "executionTimeMs": 239,
+      "line": 0,
+      "message": "隐藏测试点输出与预期不一致；其余测试用例已继续测评",
+      "passedCount": 1,
+      "passedTestCases": 1,
+      "possibleErrorType": "WRONG_ANSWER",
+      "score": 50,
+      "status": "FAILED",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "55",
+          "caseId": "case_001",
+          "earnedScore": 50,
+          "executionTimeMs": 119,
+          "expectedOutput": "55",
+          "hidden": false,
+          "index": 1,
+          "input": "10\n",
+          "isHidden": false,
+          "score": 50,
+          "status": "ACCEPTED",
+          "stderr": ""
+        },
+        {
+          "caseId": "case_002",
+          "earnedScore": 0,
+          "executionTimeMs": 120,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "WRONG_ANSWER"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:38.111136400Z"
+  },
+  "observed": {
+    "status": "PARTIAL_ACCEPTED",
+    "score": 50,
+    "passed": 1,
+    "total": 2,
+    "errorType": "WRONG_ANSWER",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "PARTIAL_ACCEPTED",
+    "score": 50,
+    "hiddenSafe": true
+  },
+  "ok": true
+}

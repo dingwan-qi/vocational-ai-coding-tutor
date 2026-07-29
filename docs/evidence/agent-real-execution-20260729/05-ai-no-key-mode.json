@@ -1,0 +1,45 @@
+﻿{
+  "envLLMMode": "real",
+  "hasApiKey": false,
+  "effectiveLLMMode": "mock",
+  "health": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "service": "ai-tutor-service",
+      "status": "UP",
+      "llmMode": "mock"
+    },
+    "timestamp": "2026-07-29T09:29:50"
+  },
+  "diagnose": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "diagnosis": "�ȿ���ؼ���һ�㣺����˼·�ӽ���ȷ�����߽�������ѭ����Χ����û�и�����ĿҪ�󡣵�ǰ�������Ϳɹ�Ϊ SYNTAX_ERROR��",
+      "errorType": "SYNTAX_ERROR",
+      "knowledgePoints": [
+        "Python????"
+      ],
+      "possibleLocation": "ѭ���������жϴ�",
+      "thinkingDirection": "���߽�ֵ��ѭ���Ƿ��������㣬�Լ����������ʽ��",
+      "learningSuggestion": "����Χ�� Python???? ��һ������ͬ����ϰ�� ������һ��һ����������Ҫһ�θĺܶࡣ"
+    },
+    "timestamp": "2026-07-29T09:29:50"
+  },
+  "hint": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "hintLevel": 1,
+      "hint": "���ȴӻ����﷨��ѭ���������߽�����������������㷨���Ӷ���������飬��Ҫ���Ŵ�Ĵ��롣",
+      "question": "����С��������һ�飬����ʵ�ʴ�������Щֵ��",
+      "shouldShowCode": false,
+      "relatedKnowledgePoints": [
+        "Python????"
+      ],
+      "nextAction": "��д������Ϊ����ܳ����һ�����ٽ���һ��С��Χ�޸ġ�"
+    },
+    "timestamp": "2026-07-29T09:29:50"
+  }
+}

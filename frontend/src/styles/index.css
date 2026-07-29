@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 基础层 ── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 text-navy-800 font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-200 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-300;
+  }
+}
+
+/* ── 组件层 ── */
+@layer components {
+  /* 左侧金色边框装饰 */
+  .gold-border-left {
+    @apply border-l-4 border-gold-500 pl-4;
+  }
+
+  /* 卡片悬停效果 */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  /* 页面标题 */
+  .page-title {
+    @apply text-3xl font-display text-navy-800 mb-2;
+  }
+
+  .page-subtitle {
+    @apply text-navy-400 text-sm;
+  }
+
+  /* 骨架屏动画 */
+  .skeleton-pulse {
+    @apply animate-pulse bg-navy-100 rounded;
+  }
+}
+
+/* ── Monaco Editor 主题覆盖 ── */
+.monaco-editor-container {
+  border: 1px solid theme('colors.navy.200');
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* ── Markdown 内容样式 ── */
+.markdown-content h2 {
+  @apply text-lg font-display text-navy-800 mt-4 mb-2;
+}
+.markdown-content h3 {
+  @apply text-base font-display text-navy-700 mt-3 mb-1;
+}
+.markdown-content p {
+  @apply text-navy-600 leading-relaxed mb-2;
+}
+.markdown-content code {
+  @apply bg-navy-100 text-navy-800 px-1.5 py-0.5 rounded text-sm;
+}
+.markdown-content pre {
+  @apply bg-navy-800 text-cream-100 p-4 rounded-lg my-3 overflow-x-auto;
+}
+.markdown-content pre code {
+  @apply bg-transparent text-cream-100 p-0;
+}
+.markdown-content ul, .markdown-content ol {
+  @apply pl-5 mb-2;
+}
+.markdown-content li {
+  @apply text-navy-600 mb-1;
+}
+.markdown-content strong {
+  @apply text-navy-800 font-semibold;
+}
+.markdown-content blockquote {
+  @apply border-l-4 border-gold-500 pl-4 py-1 my-2 bg-cream-200 rounded-r;
+}
