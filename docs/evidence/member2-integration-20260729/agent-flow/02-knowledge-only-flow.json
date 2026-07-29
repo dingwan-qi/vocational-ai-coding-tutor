@@ -1,0 +1,220 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "session": {
+      "sessionId": "agent_session_2cc3b6927792",
+      "studentId": "5",
+      "codeVersion": 1,
+      "currentHintLevel": 1,
+      "createdAt": "2026-07-29T10:04:18",
+      "updatedAt": "2026-07-29T10:04:18"
+    },
+    "intent": "ASK_KNOWLEDGE",
+    "agentPlan": [
+      "RetrievalAgent",
+      "AnalysisTutorAgent"
+    ],
+    "agentTrace": [
+      {
+        "traceId": "trace_5f8f33df8593",
+        "agentName": "InteractionAgent",
+        "action": "identify_intent_and_normalize_request",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T10:04:18",
+        "finishedAt": "2026-07-29T10:04:18",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.ASK_KNOWLEDGE, codeVersion=1",
+        "outputSummary": "intent=AgentIntent.ASK_KNOWLEDGE",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_75afe9d5cb14",
+        "agentName": "ControllerAgent",
+        "action": "build_dynamic_agent_plan",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T10:04:18",
+        "finishedAt": "2026-07-29T10:04:18",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.ASK_KNOWLEDGE, codeVersion=1",
+        "outputSummary": "RetrievalAgent -> AnalysisTutorAgent",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_a39b97fe0ee5",
+        "agentName": "RetrievalAgent",
+        "action": "retrieve_knowledge_and_recommend_tasks",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T10:04:18",
+        "finishedAt": "2026-07-29T10:04:18",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.ASK_KNOWLEDGE, codeVersion=1",
+        "outputSummary": "retrieved=5",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_6106090b0a34",
+        "agentName": "AnalysisTutorAgent",
+        "action": "analyze_and_generate_guided_response",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T10:04:18",
+        "finishedAt": "2026-07-29T10:04:18",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.ASK_KNOWLEDGE, codeVersion=1",
+        "outputSummary": "hintLevel=1, showCode=False",
+        "retryCount": 0,
+        "errorMessage": null
+      }
+    ],
+    "evaluationResult": {},
+    "retrievedKnowledge": [
+      {
+        "knowledgeId": "python_range",
+        "title": "range 右边界不包含",
+        "topic": "循环和条件",
+        "content": "range(1, n) 会生成 1 到 n-1，不包含 n。要包含 n，通常写 range(1, n + 1)。",
+        "source": "local-rag://python_range",
+        "similarity": 0.767
+      },
+      {
+        "knowledgeId": "average_divisor",
+        "title": "平均值应除以真实数量",
+        "topic": "调试方法",
+        "content": "计算平均值时，总和应除以数据个数 n。除以 n-1 会让结果偏大，单个学生时还会除零。",
+        "source": "local-rag://average_divisor",
+        "similarity": 0.446
+      },
+      {
+        "knowledgeId": "python_syntax_colon",
+        "title": "Python if/for/while 语句需要冒号",
+        "topic": "Python语法",
+        "content": "Python 的 if、for、while、def 等语句行尾必须写冒号。缺少冒号会在运行前触发 SyntaxError。",
+        "source": "local-rag://python_syntax_colon",
+        "similarity": 0.261
+      },
+      {
+        "knowledgeId": "boundary_ge",
+        "title": "边界条件要确认是否包含等于",
+        "topic": "循环和条件",
+        "content": "题目写“大于等于”时，条件应使用 >=。如果写成 >，刚好等于边界值的数据会被漏掉。",
+        "source": "local-rag://boundary_ge",
+        "similarity": 0.05
+      },
+      {
+        "knowledgeId": "list_sort_none",
+        "title": "list.sort 会原地排序并返回 None",
+        "topic": "列表与字符串",
+        "content": "list.sort(reverse=True) 会修改原列表并返回 None。如果需要得到排序后的列表，可以使用 sorted(scores, reverse=True)。",
+        "source": "local-rag://list_sort_none",
+        "similarity": 0.05
+      }
+    ],
+    "aiHint": {
+      "title": "知识点说明",
+      "diagnosis": "本次请求被识别为知识提问，因此跳过代码测评。",
+      "hint": "range(1, n) 会生成 1 到 n-1，不包含 n。要包含 n，通常写 range(1, n + 1)。",
+      "guidingQuestion": "你可以把具体题目或报错贴出来，我会继续按Agent流程分析。",
+      "retrievalBasis": [
+        {
+          "knowledgeId": "python_range",
+          "title": "range 右边界不包含",
+          "topic": "循环和条件",
+          "content": "range(1, n) 会生成 1 到 n-1，不包含 n。要包含 n，通常写 range(1, n + 1)。",
+          "source": "local-rag://python_range",
+          "similarity": 0.767
+        },
+        {
+          "knowledgeId": "average_divisor",
+          "title": "平均值应除以真实数量",
+          "topic": "调试方法",
+          "content": "计算平均值时，总和应除以数据个数 n。除以 n-1 会让结果偏大，单个学生时还会除零。",
+          "source": "local-rag://average_divisor",
+          "similarity": 0.446
+        },
+        {
+          "knowledgeId": "python_syntax_colon",
+          "title": "Python if/for/while 语句需要冒号",
+          "topic": "Python语法",
+          "content": "Python 的 if、for、while、def 等语句行尾必须写冒号。缺少冒号会在运行前触发 SyntaxError。",
+          "source": "local-rag://python_syntax_colon",
+          "similarity": 0.261
+        },
+        {
+          "knowledgeId": "boundary_ge",
+          "title": "边界条件要确认是否包含等于",
+          "topic": "循环和条件",
+          "content": "题目写“大于等于”时，条件应使用 >=。如果写成 >，刚好等于边界值的数据会被漏掉。",
+          "source": "local-rag://boundary_ge",
+          "similarity": 0.05
+        },
+        {
+          "knowledgeId": "list_sort_none",
+          "title": "list.sort 会原地排序并返回 None",
+          "topic": "列表与字符串",
+          "content": "list.sort(reverse=True) 会修改原列表并返回 None。如果需要得到排序后的列表，可以使用 sorted(scores, reverse=True)。",
+          "source": "local-rag://list_sort_none",
+          "similarity": 0.05
+        }
+      ],
+      "nextSuggestion": "如果要调试代码，请提交代码和测试用例。",
+      "hintLevel": 1,
+      "shouldShowCode": false
+    },
+    "nextSuggestion": "如果要调试代码，请提交代码和测试用例。",
+    "finalResponse": {
+      "title": "知识点说明",
+      "diagnosis": "本次请求被识别为知识提问，因此跳过代码测评。",
+      "hint": "range(1, n) 会生成 1 到 n-1，不包含 n。要包含 n，通常写 range(1, n + 1)。",
+      "guidingQuestion": "你可以把具体题目或报错贴出来，我会继续按Agent流程分析。",
+      "retrievalBasis": [
+        {
+          "knowledgeId": "python_range",
+          "title": "range 右边界不包含",
+          "topic": "循环和条件",
+          "content": "range(1, n) 会生成 1 到 n-1，不包含 n。要包含 n，通常写 range(1, n + 1)。",
+          "source": "local-rag://python_range",
+          "similarity": 0.767
+        },
+        {
+          "knowledgeId": "average_divisor",
+          "title": "平均值应除以真实数量",
+          "topic": "调试方法",
+          "content": "计算平均值时，总和应除以数据个数 n。除以 n-1 会让结果偏大，单个学生时还会除零。",
+          "source": "local-rag://average_divisor",
+          "similarity": 0.446
+        },
+        {
+          "knowledgeId": "python_syntax_colon",
+          "title": "Python if/for/while 语句需要冒号",
+          "topic": "Python语法",
+          "content": "Python 的 if、for、while、def 等语句行尾必须写冒号。缺少冒号会在运行前触发 SyntaxError。",
+          "source": "local-rag://python_syntax_colon",
+          "similarity": 0.261
+        },
+        {
+          "knowledgeId": "boundary_ge",
+          "title": "边界条件要确认是否包含等于",
+          "topic": "循环和条件",
+          "content": "题目写“大于等于”时，条件应使用 >=。如果写成 >，刚好等于边界值的数据会被漏掉。",
+          "source": "local-rag://boundary_ge",
+          "similarity": 0.05
+        },
+        {
+          "knowledgeId": "list_sort_none",
+          "title": "list.sort 会原地排序并返回 None",
+          "topic": "列表与字符串",
+          "content": "list.sort(reverse=True) 会修改原列表并返回 None。如果需要得到排序后的列表，可以使用 sorted(scores, reverse=True)。",
+          "source": "local-rag://list_sort_none",
+          "similarity": 0.05
+        }
+      ],
+      "nextSuggestion": "如果要调试代码，请提交代码和测试用例。",
+      "hintLevel": 1,
+      "shouldShowCode": false
+    }
+  },
+  "timestamp": "2026-07-29T10:04:18"
+}

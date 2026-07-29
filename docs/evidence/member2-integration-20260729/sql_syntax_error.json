@@ -1,0 +1,85 @@
+{
+  "name": "sql_syntax_error",
+  "request": {
+    "language": "sql",
+    "sourceCode": "SELEC name FROM student",
+    "testCases": [
+      {
+        "caseId": "sql_public",
+        "sqlSetup": "\nCREATE TABLE student(id INT, name VARCHAR(20), score INT);\nINSERT INTO student VALUES(1,'A',90),(2,'B',80),(3,'C',70);\n",
+        "expectedOutput": "A\nB",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "sql_hidden",
+        "sqlSetup": "\nCREATE TABLE student(id INT, name VARCHAR(20), score INT);\nINSERT INTO student VALUES(1,'D',60),(2,'E',70);\n",
+        "expectedOutput": "",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "errorLine": 0,
+      "errorMessage": "第1个测试点SQL执行失败；其余数据集已继续测评",
+      "errorType": "SQL_EXECUTION_ERROR",
+      "evaluationStatus": "RUNTIME_ERROR",
+      "executionTime": 5,
+      "executionTimeMs": 5,
+      "expectedOutput": "A\nB",
+      "line": 0,
+      "message": "第1个测试点SQL执行失败；其余数据集已继续测评",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "SQL_EXECUTION_ERROR",
+      "score": 0,
+      "status": "FAILED",
+      "stderr": "Syntax error in SQL statement \"[*]SELEC name FROM student\"; expected \"SAVEPOINT, SCRIPT, SHUTDOWN\"",
+      "success": false,
+      "testCaseResults": [
+        {
+          "caseId": "sql_public",
+          "earnedScore": 0,
+          "executionTimeMs": 3,
+          "expectedOutput": "A\nB",
+          "hidden": false,
+          "index": 1,
+          "isHidden": false,
+          "score": 50,
+          "status": "RUNTIME_ERROR",
+          "stderr": "Syntax error in SQL statement \"[*]SELEC name FROM student\"; expected \"SAVEPOINT, SCRIPT, SHUTDOWN\""
+        },
+        {
+          "caseId": "sql_hidden",
+          "earnedScore": 0,
+          "executionTimeMs": 2,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "RUNTIME_ERROR"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:38.858189800Z"
+  },
+  "observed": {
+    "status": "RUNTIME_ERROR",
+    "score": 0,
+    "passed": 0,
+    "total": 2,
+    "errorType": "SQL_EXECUTION_ERROR",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "RUNTIME_ERROR"
+  },
+  "ok": true
+}

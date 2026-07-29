@@ -1,0 +1,4179 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "面向职业教育的编程智能评测与个性化AI助教系统",
+  "fileType": "questionBank",
+  "status": "active",
+  "generatedAt": "2026-07-26T09:14:57",
+  "encoding": "UTF-8",
+  "description": "成员五第一阶段题库草稿，覆盖Python、Java、SQL和简单FastAPI后端接口题。",
+  "fixedValuesDraft": {
+    "difficulty": [
+      "basic",
+      "practice",
+      "advanced"
+    ],
+    "taskType": [
+      "algorithm",
+      "database",
+      "backend"
+    ],
+    "language": [
+      "python",
+      "java",
+      "sql",
+      "fastapi"
+    ]
+  },
+  "testCaseConvention": {
+    "fields": [
+      "caseId",
+      "input",
+      "expectedOutput",
+      "score",
+      "isHidden",
+      "testPurpose"
+    ],
+    "scoreRule": "每道题4个测试用例，每个25分，总分100分。",
+    "visibilityRule": "前2个为公开测试用例，后2个为隐藏测试用例。",
+    "sqlNote": "SQL题input为数据库夹具对象，expectedOutput为结果集或最终表状态。",
+    "backendNote": "后端题input为HTTP请求描述，expectedOutput为状态码和响应断言。"
+  },
+  "importantNotes": [
+    "本文件为第一阶段题库正式版v1.0.0。",
+    "覆盖Python、Java、SQL和简单FastAPI后端接口任务。",
+    "每道题固定包含4个测试用例；同一题测试用例score总和为100。",
+    "standardAnswer和isHidden=true的测试用例只能由业务后端或测评模块读取，不得发送到学生端。",
+    "SQL测试用例input为数据库夹具对象；后端接口测试用例input为HTTP请求描述。"
+  ],
+  "statistics": {
+    "totalQuestions": 34,
+    "categoryCounts": {
+      "python": 10,
+      "java": 8,
+      "sql": 10,
+      "fastapi": 6
+    },
+    "difficultyCounts": {
+      "basic": 12,
+      "practice": 17,
+      "advanced": 5
+    },
+    "totalTestCases": 136
+  },
+  "questions": [
+    {
+      "taskId": "task_py_001",
+      "title": "两个整数求和",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.io.input",
+          "knowledgePointName": "input输入"
+        },
+        {
+          "knowledgePointId": "python.io.split",
+          "knowledgePointName": "split分割输入"
+        },
+        {
+          "knowledgePointId": "python.io.map",
+          "knowledgePointName": "map批量转换"
+        },
+        {
+          "knowledgePointId": "python.operator.arithmetic",
+          "knowledgePointName": "算术运算符"
+        },
+        {
+          "knowledgePointId": "python.io.print",
+          "knowledgePointName": "print输出"
+        }
+      ],
+      "description": "输入两个整数，计算并输出它们的和。",
+      "inputDescription": "一行输入两个整数 a 和 b，使用一个空格分隔。",
+      "outputDescription": "输出一个整数，表示 a+b 的结果。",
+      "constraints": [
+        "-10^9 <= a,b <= 10^9"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "a, b = map(int, input().split())\nprint(a + b)\n",
+      "explanation": "使用 input 读取一行数据，通过 split 分割，再用 map(int, ...) 转换为整数，最后输出两数之和。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py001_case01",
+          "input": "2 3",
+          "expectedOutput": "5",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py001_case02",
+          "input": "0 0",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py001_case03",
+          "input": "-2 7",
+          "expectedOutput": "5",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py001_case04",
+          "input": "-10 -5",
+          "expectedOutput": "-15",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_002",
+      "title": "判断奇数或偶数",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.io.input",
+          "knowledgePointName": "input输入"
+        },
+        {
+          "knowledgePointId": "python.basic.typeConversion",
+          "knowledgePointName": "类型转换"
+        },
+        {
+          "knowledgePointId": "python.operator.modulo",
+          "knowledgePointName": "取模运算"
+        },
+        {
+          "knowledgePointId": "python.control.ifElse",
+          "knowledgePointName": "if-else结构"
+        },
+        {
+          "knowledgePointId": "python.io.print",
+          "knowledgePointName": "print输出"
+        }
+      ],
+      "description": "输入一个整数，判断它是奇数还是偶数。偶数输出 EVEN，奇数输出 ODD。",
+      "inputDescription": "输入一个整数 n。",
+      "outputDescription": "若 n 为偶数输出 EVEN，否则输出 ODD。",
+      "constraints": [
+        "-10^9 <= n <= 10^9"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "n = int(input())\nprint('EVEN' if n % 2 == 0 else 'ODD')\n",
+      "explanation": "整数对2取模，余数为0表示偶数，否则为奇数。负数同样适用。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py002_case01",
+          "input": "4",
+          "expectedOutput": "EVEN",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py002_case02",
+          "input": "7",
+          "expectedOutput": "ODD",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py002_case03",
+          "input": "0",
+          "expectedOutput": "EVEN",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py002_case04",
+          "input": "-3",
+          "expectedOutput": "ODD",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_003",
+      "title": "三个整数中的最大值",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.io.input",
+          "knowledgePointName": "input输入"
+        },
+        {
+          "knowledgePointId": "python.io.map",
+          "knowledgePointName": "map批量转换"
+        },
+        {
+          "knowledgePointId": "python.control.ifElse",
+          "knowledgePointName": "if-else结构"
+        },
+        {
+          "knowledgePointId": "python.operator.comparison",
+          "knowledgePointName": "比较运算符"
+        },
+        {
+          "knowledgePointId": "common.algorithm.maxMin",
+          "knowledgePointName": "最大值与最小值"
+        }
+      ],
+      "description": "输入三个整数，输出其中的最大值。不得假设三个数互不相同。",
+      "inputDescription": "一行输入三个整数 a、b、c。",
+      "outputDescription": "输出三个整数中的最大值。",
+      "constraints": [
+        "-10^9 <= a,b,c <= 10^9"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "a, b, c = map(int, input().split())\nmaximum = a\nif b > maximum:\n    maximum = b\nif c > maximum:\n    maximum = c\nprint(maximum)\n",
+      "explanation": "先把第一个数作为当前最大值，再依次与另外两个数比较并更新。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py003_case01",
+          "input": "1 2 3",
+          "expectedOutput": "3",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py003_case02",
+          "input": "9 2 5",
+          "expectedOutput": "9",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py003_case03",
+          "input": "-1 -2 -3",
+          "expectedOutput": "-1",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py003_case04",
+          "input": "7 7 3",
+          "expectedOutput": "7",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_004",
+      "title": "计算1到n的整数和",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.loop.for",
+          "knowledgePointName": "for循环"
+        },
+        {
+          "knowledgePointId": "python.loop.range",
+          "knowledgePointName": "range函数"
+        },
+        {
+          "knowledgePointId": "python.loop.accumulator",
+          "knowledgePointName": "循环累加"
+        },
+        {
+          "knowledgePointId": "python.loop.boundary",
+          "knowledgePointName": "循环边界"
+        },
+        {
+          "knowledgePointId": "python.io.print",
+          "knowledgePointName": "print输出"
+        }
+      ],
+      "description": "输入正整数 n，使用循环计算 1+2+...+n。",
+      "inputDescription": "输入一个正整数 n。",
+      "outputDescription": "输出从1到n的整数和。",
+      "constraints": [
+        "1 <= n <= 100000"
+      ],
+      "starterCode": "# 请使用循环完成\n",
+      "standardAnswer": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n",
+      "explanation": "range 的结束位置不包含终点，因此需要使用 n+1 才能遍历到 n。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py004_case01",
+          "input": "1",
+          "expectedOutput": "1",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py004_case02",
+          "input": "5",
+          "expectedOutput": "15",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py004_case03",
+          "input": "10",
+          "expectedOutput": "55",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py004_case04",
+          "input": "100",
+          "expectedOutput": "5050",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_005",
+      "title": "判断闰年",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.control.elif",
+          "knowledgePointName": "多分支判断"
+        },
+        {
+          "knowledgePointId": "python.operator.logical",
+          "knowledgePointName": "逻辑运算符"
+        },
+        {
+          "knowledgePointId": "python.operator.modulo",
+          "knowledgePointName": "取模运算"
+        },
+        {
+          "knowledgePointId": "python.control.conditionOrder",
+          "knowledgePointName": "条件顺序"
+        }
+      ],
+      "description": "输入一个年份，按照公历闰年规则判断是否为闰年。能被400整除，或能被4整除但不能被100整除的年份是闰年。",
+      "inputDescription": "输入一个正整数 year。",
+      "outputDescription": "闰年输出 YES，否则输出 NO。",
+      "constraints": [
+        "1 <= year <= 9999"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "year = int(input())\nif year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):\n    print('YES')\nelse:\n    print('NO')\n",
+      "explanation": "闰年规则包含两个条件，需要正确组合 and 与 or，并注意世纪年份。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py005_case01",
+          "input": "2000",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py005_case02",
+          "input": "1900",
+          "expectedOutput": "NO",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py005_case03",
+          "input": "2024",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py005_case04",
+          "input": "2023",
+          "expectedOutput": "NO",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_006",
+      "title": "统计字符串中的元音字母",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.string.traverse",
+          "knowledgePointName": "字符串遍历"
+        },
+        {
+          "knowledgePointId": "python.loop.counter",
+          "knowledgePointName": "循环计数"
+        },
+        {
+          "knowledgePointId": "python.operator.logical",
+          "knowledgePointName": "逻辑运算符"
+        },
+        {
+          "knowledgePointId": "python.string.validation",
+          "knowledgePointName": "字符串判断"
+        }
+      ],
+      "description": "输入一行字符串，统计其中英文字母 a、e、i、o、u 的数量，忽略大小写。",
+      "inputDescription": "输入一行字符串，字符串可以包含字母、数字、空格和符号。",
+      "outputDescription": "输出元音字母的数量。",
+      "constraints": [
+        "字符串长度不超过1000"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "text = input()\ncount = 0\nfor ch in text.lower():\n    if ch in 'aeiou':\n        count += 1\nprint(count)\n",
+      "explanation": "先把字符串统一转换为小写，再遍历每个字符并判断是否在元音集合中。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py006_case01",
+          "input": "hello",
+          "expectedOutput": "2",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py006_case02",
+          "input": "AEIOU",
+          "expectedOutput": "5",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py006_case03",
+          "input": "rhythm",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py006_case04",
+          "input": "AI tutor 2026!",
+          "expectedOutput": "4",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_007",
+      "title": "判断回文字符串",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.string.slice",
+          "knowledgePointName": "字符串切片"
+        },
+        {
+          "knowledgePointId": "python.operator.comparison",
+          "knowledgePointName": "比较运算符"
+        },
+        {
+          "knowledgePointId": "python.control.ifElse",
+          "knowledgePointName": "if-else结构"
+        }
+      ],
+      "description": "输入一个不含空格的字符串，判断它正向和反向读取是否相同。",
+      "inputDescription": "输入一个长度不少于1的字符串。",
+      "outputDescription": "若为回文字符串输出 YES，否则输出 NO。",
+      "constraints": [
+        "1 <= 字符串长度 <= 1000"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "text = input()\nprint('YES' if text == text[::-1] else 'NO')\n",
+      "explanation": "切片 text[::-1] 可以得到字符串的逆序结果，与原字符串比较即可。",
+      "timeLimit": 1000,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py007_case01",
+          "input": "level",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py007_case02",
+          "input": "abc",
+          "expectedOutput": "NO",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py007_case03",
+          "input": "a",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py007_case04",
+          "input": "12321",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_008",
+      "title": "列表最大值与最小值之差",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.list.create",
+          "knowledgePointName": "列表定义"
+        },
+        {
+          "knowledgePointId": "python.list.traverse",
+          "knowledgePointName": "列表遍历"
+        },
+        {
+          "knowledgePointId": "common.algorithm.maxMin",
+          "knowledgePointName": "最大值与最小值"
+        },
+        {
+          "knowledgePointId": "python.operator.arithmetic",
+          "knowledgePointName": "算术运算符"
+        }
+      ],
+      "description": "输入 n 个整数，计算其中最大值与最小值的差。",
+      "inputDescription": "第一行输入整数 n；第二行输入 n 个整数。",
+      "outputDescription": "输出 max-min 的结果。",
+      "constraints": [
+        "1 <= n <= 100000",
+        "-10^9 <= 每个整数 <= 10^9"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "n = int(input())\nvalues = list(map(int, input().split()))\nmaximum = values[0]\nminimum = values[0]\nfor value in values[1:]:\n    if value > maximum:\n        maximum = value\n    if value < minimum:\n        minimum = value\nprint(maximum - minimum)\n",
+      "explanation": "用第一个元素同时初始化最大值和最小值，避免全负数时固定用0造成错误。",
+      "timeLimit": 1500,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py008_case01",
+          "input": "5\n1 2 3 4 5",
+          "expectedOutput": "4",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py008_case02",
+          "input": "1\n10",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py008_case03",
+          "input": "4\n-8 -3 -10 -6",
+          "expectedOutput": "7",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py008_case04",
+          "input": "6\n5 5 5 5 5 5",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_009",
+      "title": "统计目标数字出现次数",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.list.traverse",
+          "knowledgePointName": "列表遍历"
+        },
+        {
+          "knowledgePointId": "python.loop.counter",
+          "knowledgePointName": "循环计数"
+        },
+        {
+          "knowledgePointId": "python.operator.comparison",
+          "knowledgePointName": "比较运算符"
+        }
+      ],
+      "description": "输入一个整数列表和目标整数，统计目标整数在列表中出现的次数。",
+      "inputDescription": "第一行输入 n；第二行输入 n 个整数；第三行输入目标整数 target。",
+      "outputDescription": "输出 target 出现的次数。",
+      "constraints": [
+        "1 <= n <= 100000"
+      ],
+      "starterCode": "# 请在此处编写代码\n",
+      "standardAnswer": "n = int(input())\nvalues = list(map(int, input().split()))\ntarget = int(input())\ncount = 0\nfor value in values:\n    if value == target:\n        count += 1\nprint(count)\n",
+      "explanation": "遍历列表，当元素等于目标值时将计数器加1。",
+      "timeLimit": 1500,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py009_case01",
+          "input": "5\n1 2 2 3 2\n2",
+          "expectedOutput": "3",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py009_case02",
+          "input": "4\n1 2 3 4\n5",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py009_case03",
+          "input": "1\n7\n7",
+          "expectedOutput": "1",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py009_case04",
+          "input": "6\n-1 -1 0 1 -1 2\n-1",
+          "expectedOutput": "3",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_py_010",
+      "title": "使用函数判断质数",
+      "taskType": "algorithm",
+      "language": "python",
+      "difficulty": "advanced",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "python.function.define",
+          "knowledgePointName": "函数定义"
+        },
+        {
+          "knowledgePointId": "python.function.parameter",
+          "knowledgePointName": "函数参数"
+        },
+        {
+          "knowledgePointId": "python.function.return",
+          "knowledgePointName": "返回值"
+        },
+        {
+          "knowledgePointId": "python.loop.for",
+          "knowledgePointName": "for循环"
+        },
+        {
+          "knowledgePointId": "python.operator.modulo",
+          "knowledgePointName": "取模运算"
+        }
+      ],
+      "description": "编写函数 is_prime(n) 判断正整数 n 是否为质数。质数是大于1且只能被1和自身整除的整数。",
+      "inputDescription": "输入一个整数 n。",
+      "outputDescription": "若 n 为质数输出 YES，否则输出 NO。",
+      "constraints": [
+        "1 <= n <= 10^6"
+      ],
+      "starterCode": "def is_prime(n):\n    # 请补充函数\n    pass\n\nn = int(input())\n",
+      "standardAnswer": "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n\nn = int(input())\nprint('YES' if is_prime(n) else 'NO')\n",
+      "explanation": "只需要检查到平方根。如果存在大于平方根的因数，必然同时存在一个不大于平方根的因数。",
+      "timeLimit": 1500,
+      "memoryLimit": 128,
+      "testCases": [
+        {
+          "caseId": "py010_case01",
+          "input": "2",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py010_case02",
+          "input": "1",
+          "expectedOutput": "NO",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "py010_case03",
+          "input": "17",
+          "expectedOutput": "YES",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "py010_case04",
+          "input": "18",
+          "expectedOutput": "NO",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_001",
+      "title": "两个整数求和",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.basic.programStructure",
+          "knowledgePointName": "Java程序结构"
+        },
+        {
+          "knowledgePointId": "java.basic.mainMethod",
+          "knowledgePointName": "main方法"
+        },
+        {
+          "knowledgePointId": "java.io.scanner",
+          "knowledgePointName": "Scanner输入"
+        },
+        {
+          "knowledgePointId": "java.operator.arithmetic",
+          "knowledgePointName": "算术运算"
+        },
+        {
+          "knowledgePointId": "java.io.print",
+          "knowledgePointName": "控制台输出"
+        }
+      ],
+      "description": "输入两个整数，输出它们的和。",
+      "inputDescription": "一行输入两个整数 a 和 b。",
+      "outputDescription": "输出 a+b。",
+      "constraints": [
+        "-10^9 <= a,b <= 10^9"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        long a = scanner.nextLong();\n        long b = scanner.nextLong();\n        System.out.println(a + b);\n    }\n}\n",
+      "explanation": "使用 Scanner 读取两个整数。使用 long 可以安全覆盖题目给出的取值范围。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java001_case01",
+          "input": "2 3",
+          "expectedOutput": "5",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java001_case02",
+          "input": "0 0",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java001_case03",
+          "input": "-2 7",
+          "expectedOutput": "5",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java001_case04",
+          "input": "1000000000 1000000000",
+          "expectedOutput": "2000000000",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_002",
+      "title": "成绩等级判断",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.io.scanner",
+          "knowledgePointName": "Scanner输入"
+        },
+        {
+          "knowledgePointId": "java.control.ifElse",
+          "knowledgePointName": "if-else结构"
+        },
+        {
+          "knowledgePointId": "java.operator.comparison",
+          "knowledgePointName": "比较运算"
+        }
+      ],
+      "description": "输入0到100之间的成绩，根据规则输出等级：90及以上为A，75到89为B，60到74为C，60以下为D。",
+      "inputDescription": "输入一个整数 score。",
+      "outputDescription": "输出一个大写字母 A、B、C 或 D。",
+      "constraints": [
+        "0 <= score <= 100"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int score = scanner.nextInt();\n        if (score >= 90) {\n            System.out.println(\"A\");\n        } else if (score >= 75) {\n            System.out.println(\"B\");\n        } else if (score >= 60) {\n            System.out.println(\"C\");\n        } else {\n            System.out.println(\"D\");\n        }\n    }\n}\n",
+      "explanation": "条件应从高分区间向低分区间判断，避免较宽条件提前匹配。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java002_case01",
+          "input": "95",
+          "expectedOutput": "A",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java002_case02",
+          "input": "75",
+          "expectedOutput": "B",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java002_case03",
+          "input": "60",
+          "expectedOutput": "C",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java002_case04",
+          "input": "59",
+          "expectedOutput": "D",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_003",
+      "title": "计算1到n的整数和",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.loop.for",
+          "knowledgePointName": "for循环"
+        },
+        {
+          "knowledgePointId": "java.operator.increment",
+          "knowledgePointName": "自增与自减"
+        },
+        {
+          "knowledgePointId": "common.algorithm.accumulator",
+          "knowledgePointName": "累加思想"
+        },
+        {
+          "knowledgePointId": "java.loop.boundary",
+          "knowledgePointName": "循环边界"
+        }
+      ],
+      "description": "输入正整数 n，使用 for 循环计算1到n的整数和。",
+      "inputDescription": "输入一个正整数 n。",
+      "outputDescription": "输出1到n的总和。",
+      "constraints": [
+        "1 <= n <= 100000"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        long total = 0;\n        for (int i = 1; i <= n; i++) {\n            total += i;\n        }\n        System.out.println(total);\n    }\n}\n",
+      "explanation": "循环条件使用 i<=n，确保把n包含在累加范围内。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java003_case01",
+          "input": "1",
+          "expectedOutput": "1",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java003_case02",
+          "input": "5",
+          "expectedOutput": "15",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java003_case03",
+          "input": "10",
+          "expectedOutput": "55",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java003_case04",
+          "input": "100",
+          "expectedOutput": "5050",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_004",
+      "title": "统计数组中的偶数",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.array.create",
+          "knowledgePointName": "数组定义"
+        },
+        {
+          "knowledgePointId": "java.array.traverse",
+          "knowledgePointName": "数组遍历"
+        },
+        {
+          "knowledgePointId": "java.operator.arithmetic",
+          "knowledgePointName": "算术运算"
+        },
+        {
+          "knowledgePointId": "common.algorithm.counter",
+          "knowledgePointName": "计数思想"
+        }
+      ],
+      "description": "输入 n 个整数，统计其中偶数的数量。",
+      "inputDescription": "第一行输入 n；第二行输入 n 个整数。",
+      "outputDescription": "输出偶数数量。",
+      "constraints": [
+        "1 <= n <= 100000"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int count = 0;\n        for (int i = 0; i < n; i++) {\n            int value = scanner.nextInt();\n            if (value % 2 == 0) {\n                count++;\n            }\n        }\n        System.out.println(count);\n    }\n}\n",
+      "explanation": "读取每个元素后判断对2取模是否为0，满足时累加计数。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java004_case01",
+          "input": "5\n1 2 3 4 5",
+          "expectedOutput": "2",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java004_case02",
+          "input": "4\n2 4 6 8",
+          "expectedOutput": "4",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java004_case03",
+          "input": "3\n1 3 5",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java004_case04",
+          "input": "5\n0 -2 -3 7 10",
+          "expectedOutput": "3",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_005",
+      "title": "数组最大值",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.array.index",
+          "knowledgePointName": "数组索引"
+        },
+        {
+          "knowledgePointId": "java.array.traverse",
+          "knowledgePointName": "数组遍历"
+        },
+        {
+          "knowledgePointId": "common.algorithm.maxMin",
+          "knowledgePointName": "最大值与最小值"
+        },
+        {
+          "knowledgePointId": "java.loop.boundary",
+          "knowledgePointName": "循环边界"
+        }
+      ],
+      "description": "输入 n 个整数，输出其中的最大值。",
+      "inputDescription": "第一行输入 n；第二行输入 n 个整数。",
+      "outputDescription": "输出数组最大值。",
+      "constraints": [
+        "1 <= n <= 100000"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int n = scanner.nextInt();\n        int maximum = scanner.nextInt();\n        for (int i = 1; i < n; i++) {\n            int value = scanner.nextInt();\n            if (value > maximum) {\n                maximum = value;\n            }\n        }\n        System.out.println(maximum);\n    }\n}\n",
+      "explanation": "用第一个实际输入值初始化最大值，避免数组全为负数时出现错误。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java005_case01",
+          "input": "5\n1 5 3 4 2",
+          "expectedOutput": "5",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java005_case02",
+          "input": "1\n9",
+          "expectedOutput": "9",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java005_case03",
+          "input": "4\n-8 -2 -10 -3",
+          "expectedOutput": "-2",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java005_case04",
+          "input": "5\n7 7 7 7 7",
+          "expectedOutput": "7",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_006",
+      "title": "反转字符串",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.string.create",
+          "knowledgePointName": "String字符串"
+        },
+        {
+          "knowledgePointId": "java.string.builder",
+          "knowledgePointName": "StringBuilder"
+        },
+        {
+          "knowledgePointId": "java.io.scanner",
+          "knowledgePointName": "Scanner输入"
+        }
+      ],
+      "description": "输入一个不含空格的字符串，输出它的逆序字符串。",
+      "inputDescription": "输入一个字符串。",
+      "outputDescription": "输出逆序后的字符串。",
+      "constraints": [
+        "1 <= 字符串长度 <= 1000"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String text = scanner.next();\n        System.out.println(new StringBuilder(text).reverse());\n    }\n}\n",
+      "explanation": "StringBuilder 提供 reverse 方法，可直接生成字符串的逆序形式。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java006_case01",
+          "input": "hello",
+          "expectedOutput": "olleh",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java006_case02",
+          "input": "a",
+          "expectedOutput": "a",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java006_case03",
+          "input": "12345",
+          "expectedOutput": "54321",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java006_case04",
+          "input": "AbC",
+          "expectedOutput": "CbA",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_007",
+      "title": "统计字符出现次数",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.string.method",
+          "knowledgePointName": "字符串常用方法"
+        },
+        {
+          "knowledgePointId": "java.loop.for",
+          "knowledgePointName": "for循环"
+        },
+        {
+          "knowledgePointId": "common.algorithm.counter",
+          "knowledgePointName": "计数思想"
+        }
+      ],
+      "description": "输入一个不含空格的字符串和一个字符，统计该字符在字符串中出现的次数，区分大小写。",
+      "inputDescription": "第一行输入字符串；第二行输入一个字符。",
+      "outputDescription": "输出目标字符出现次数。",
+      "constraints": [
+        "字符串长度不超过1000"
+      ],
+      "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String text = scanner.next();\n        char target = scanner.next().charAt(0);\n        int count = 0;\n        for (int i = 0; i < text.length(); i++) {\n            if (text.charAt(i) == target) {\n                count++;\n            }\n        }\n        System.out.println(count);\n    }\n}\n",
+      "explanation": "使用 charAt(i) 逐个访问字符，并与目标字符比较。",
+      "timeLimit": 1500,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java007_case01",
+          "input": "banana\na",
+          "expectedOutput": "3",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java007_case02",
+          "input": "hello\nx",
+          "expectedOutput": "0",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java007_case03",
+          "input": "AAAA\nA",
+          "expectedOutput": "4",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java007_case04",
+          "input": "AaAa\na",
+          "expectedOutput": "2",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_java_008",
+      "title": "矩形类的面积与周长",
+      "taskType": "algorithm",
+      "language": "java",
+      "difficulty": "advanced",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "java.oop.classObject",
+          "knowledgePointName": "类与对象"
+        },
+        {
+          "knowledgePointId": "java.oop.field",
+          "knowledgePointName": "成员变量"
+        },
+        {
+          "knowledgePointId": "java.oop.constructor",
+          "knowledgePointName": "构造方法"
+        },
+        {
+          "knowledgePointId": "java.method.return",
+          "knowledgePointName": "返回值"
+        },
+        {
+          "knowledgePointId": "java.io.format",
+          "knowledgePointName": "格式化输出"
+        }
+      ],
+      "description": "定义 Rectangle 类，包含 length 和 width 两个成员变量、构造方法、area() 和 perimeter() 方法。输入长和宽，输出面积与周长，保留两位小数。",
+      "inputDescription": "一行输入两个正数 length 和 width。",
+      "outputDescription": "第一行输出面积，第二行输出周长，均保留两位小数。",
+      "constraints": [
+        "0 < length,width <= 10000"
+      ],
+      "starterCode": "import java.util.Scanner;\n\nclass Rectangle {\n    // 请补充类定义\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        // 请补充代码\n    }\n}\n",
+      "standardAnswer": "import java.util.Scanner;\n\nclass Rectangle {\n    private final double length;\n    private final double width;\n\n    public Rectangle(double length, double width) {\n        this.length = length;\n        this.width = width;\n    }\n\n    public double area() {\n        return length * width;\n    }\n\n    public double perimeter() {\n        return 2 * (length + width);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        double length = scanner.nextDouble();\n        double width = scanner.nextDouble();\n        Rectangle rectangle = new Rectangle(length, width);\n        System.out.printf(\"%.2f%n\", rectangle.area());\n        System.out.printf(\"%.2f%n\", rectangle.perimeter());\n    }\n}\n",
+      "explanation": "使用类封装矩形数据和行为，通过构造方法初始化长宽，方法返回面积和周长。",
+      "timeLimit": 2000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "java008_case01",
+          "input": "3 4",
+          "expectedOutput": "12.00\n14.00",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java008_case02",
+          "input": "2.5 4",
+          "expectedOutput": "10.00\n13.00",
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "java008_case03",
+          "input": "1 1",
+          "expectedOutput": "1.00\n4.00",
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "java008_case04",
+          "input": "0.5 0.2",
+          "expectedOutput": "0.10\n1.40",
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_001",
+      "title": "查询全部学生",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.query.select",
+          "knowledgePointName": "SELECT查询"
+        },
+        {
+          "knowledgePointId": "sql.query.orderBy",
+          "knowledgePointName": "ORDER BY排序"
+        }
+      ],
+      "description": "查询 students 表中全部学生的 id、name 和 score，并按 id 升序排列。",
+      "inputDescription": "系统提供 students(id,name,class_id,score) 表。",
+      "outputDescription": "返回列 id、name、score，按 id 升序。",
+      "constraints": [
+        "不得使用 SELECT *"
+      ],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT id, name, score\nFROM students\nORDER BY id ASC;\n",
+      "explanation": "明确选择需要的列，并通过 ORDER BY id ASC 保证结果顺序稳定。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql001_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "张三",
+              86
+            ],
+            [
+              2,
+              "李四",
+              72
+            ],
+            [
+              3,
+              "王五",
+              91
+            ],
+            [
+              4,
+              "赵六",
+              58
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql001_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  10,
+                  "A",
+                  "c1",
+                  60
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              10,
+              "A",
+              60
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql001_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql001_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  3,
+                  "C",
+                  "c1",
+                  70
+                ],
+                [
+                  1,
+                  "A",
+                  "c1",
+                  90
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  80
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              90
+            ],
+            [
+              2,
+              "B",
+              80
+            ],
+            [
+              3,
+              "C",
+              70
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_002",
+      "title": "查询高分学生",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.query.select",
+          "knowledgePointName": "SELECT查询"
+        },
+        {
+          "knowledgePointId": "sql.query.where",
+          "knowledgePointName": "WHERE条件"
+        },
+        {
+          "knowledgePointId": "sql.query.comparison",
+          "knowledgePointName": "比较条件"
+        },
+        {
+          "knowledgePointId": "sql.query.orderBy",
+          "knowledgePointName": "ORDER BY排序"
+        }
+      ],
+      "description": "查询成绩不低于80分的学生，返回 id、name、score。按 score 降序，分数相同时按 id 升序。",
+      "inputDescription": "系统提供 students 表。",
+      "outputDescription": "返回符合条件的学生记录。",
+      "constraints": [],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT id, name, score\nFROM students\nWHERE score >= 80\nORDER BY score DESC, id ASC;\n",
+      "explanation": "WHERE 完成成绩筛选，多字段 ORDER BY 保证相同分数时结果顺序稳定。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql002_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              3,
+              "王五",
+              91
+            ],
+            [
+              1,
+              "张三",
+              86
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql002_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  79
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              80
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql002_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  2,
+                  "B",
+                  "c1",
+                  90
+                ],
+                [
+                  1,
+                  "A",
+                  "c1",
+                  90
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              90
+            ],
+            [
+              2,
+              "B",
+              90
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql002_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  30
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_003",
+      "title": "统计每个班级人数",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.aggregate.count",
+          "knowledgePointName": "COUNT计数"
+        },
+        {
+          "knowledgePointId": "sql.group.groupBy",
+          "knowledgePointName": "GROUP BY分组"
+        },
+        {
+          "knowledgePointId": "sql.query.orderBy",
+          "knowledgePointName": "ORDER BY排序"
+        }
+      ],
+      "description": "统计 students 表中每个 class_id 对应的学生人数，结果列命名为 class_id 和 student_count，并按 class_id 升序。",
+      "inputDescription": "系统提供 students 表。",
+      "outputDescription": "每个班级返回一行统计结果。",
+      "constraints": [],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT class_id, COUNT(*) AS student_count\nFROM students\nGROUP BY class_id\nORDER BY class_id ASC;\n",
+      "explanation": "GROUP BY 按班级分组，COUNT(*) 统计每组记录数。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql003_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "class_1",
+              2
+            ],
+            [
+              "class_2",
+              2
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql003_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  90
+                ],
+                [
+                  3,
+                  "C",
+                  "c2",
+                  70
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "c1",
+              2
+            ],
+            [
+              "c2",
+              1
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql003_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "only",
+                  80
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "only",
+              1
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql003_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_004",
+      "title": "计算每个班级平均分",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.aggregate.avg",
+          "knowledgePointName": "AVG平均值"
+        },
+        {
+          "knowledgePointId": "sql.group.groupBy",
+          "knowledgePointName": "GROUP BY分组"
+        },
+        {
+          "knowledgePointId": "sql.query.orderBy",
+          "knowledgePointName": "ORDER BY排序"
+        }
+      ],
+      "description": "计算每个班级的平均分，使用 ROUND(AVG(score),2) 保留两位小数，结果列为 class_id 和 average_score。",
+      "inputDescription": "系统提供 students 表。",
+      "outputDescription": "按 class_id 升序返回各班平均分。",
+      "constraints": [],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT class_id, ROUND(AVG(score), 2) AS average_score\nFROM students\nGROUP BY class_id\nORDER BY class_id ASC;\n",
+      "explanation": "AVG 计算分组平均值，ROUND 控制小数位数。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql004_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "class_1",
+              79.0
+            ],
+            [
+              "class_2",
+              74.5
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql004_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  81
+                ],
+                [
+                  3,
+                  "C",
+                  "c1",
+                  82
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "c1",
+              81.0
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql004_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  81
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "c1",
+              80.5
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql004_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_005",
+      "title": "查询学生选课成绩",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.join.relation",
+          "knowledgePointName": "表关系分析"
+        },
+        {
+          "knowledgePointId": "sql.join.inner",
+          "knowledgePointName": "INNER JOIN"
+        },
+        {
+          "knowledgePointId": "sql.join.condition",
+          "knowledgePointName": "JOIN连接条件"
+        },
+        {
+          "knowledgePointId": "sql.query.alias",
+          "knowledgePointName": "字段和表别名"
+        },
+        {
+          "knowledgePointId": "sql.query.orderBy",
+          "knowledgePointName": "ORDER BY排序"
+        }
+      ],
+      "description": "连接 students、courses 和 enrollments 三张表，查询学生姓名、课程名称和成绩。按学生ID、课程ID升序。",
+      "inputDescription": "系统提供 students、courses、enrollments 三张表。",
+      "outputDescription": "返回 student_name、course_name、score。",
+      "constraints": [],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT s.name AS student_name, c.name AS course_name, e.score\nFROM enrollments e\nINNER JOIN students s ON e.student_id = s.id\nINNER JOIN courses c ON e.course_id = c.id\nORDER BY s.id ASC, c.id ASC;\n",
+      "explanation": "选课表通过 student_id 和 course_id 分别关联学生表和课程表。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE courses(id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE enrollments(student_id INTEGER, course_id INTEGER, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql005_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三"
+                ],
+                [
+                  2,
+                  "李四"
+                ],
+                [
+                  3,
+                  "王五"
+                ]
+              ]
+            },
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  10,
+                  "Python"
+                ],
+                [
+                  20,
+                  "数据库"
+                ],
+                [
+                  30,
+                  "Java"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  10,
+                  88
+                ],
+                [
+                  1,
+                  20,
+                  79
+                ],
+                [
+                  2,
+                  10,
+                  91
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "张三",
+              "Python",
+              88
+            ],
+            [
+              "张三",
+              "数据库",
+              79
+            ],
+            [
+              "李四",
+              "Python",
+              91
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql005_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A"
+                ]
+              ]
+            },
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  10,
+                  "X"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  10,
+                  100
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "A",
+              "X",
+              100
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql005_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A"
+                ]
+              ]
+            },
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  10,
+                  "X"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql005_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  2,
+                  "B"
+                ],
+                [
+                  1,
+                  "A"
+                ]
+              ]
+            },
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  20,
+                  "Y"
+                ],
+                [
+                  10,
+                  "X"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  2,
+                  10,
+                  80
+                ],
+                [
+                  1,
+                  20,
+                  90
+                ],
+                [
+                  1,
+                  10,
+                  70
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              "A",
+              "X",
+              70
+            ],
+            [
+              "A",
+              "Y",
+              90
+            ],
+            [
+              "B",
+              "X",
+              80
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_006",
+      "title": "统计所有课程的选课人数",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "advanced",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.join.left",
+          "knowledgePointName": "LEFT JOIN"
+        },
+        {
+          "knowledgePointId": "sql.aggregate.count",
+          "knowledgePointName": "COUNT计数"
+        },
+        {
+          "knowledgePointId": "sql.group.groupBy",
+          "knowledgePointName": "GROUP BY分组"
+        },
+        {
+          "knowledgePointId": "sql.basic.null",
+          "knowledgePointName": "NULL值"
+        }
+      ],
+      "description": "统计每门课程的选课人数，包括没有学生选择的课程。返回 course_id、course_name 和 student_count。",
+      "inputDescription": "系统提供 courses 和 enrollments 表。",
+      "outputDescription": "按 course_id 升序返回所有课程。",
+      "constraints": [],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT c.id AS course_id, c.name AS course_name, COUNT(e.student_id) AS student_count\nFROM courses c\nLEFT JOIN enrollments e ON c.id = e.course_id\nGROUP BY c.id, c.name\nORDER BY c.id ASC;\n",
+      "explanation": "必须使用 LEFT JOIN 保留所有课程，并使用 COUNT(e.student_id) 避免无选课课程被统计为1。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE courses(id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE enrollments(student_id INTEGER, course_id INTEGER, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql006_case01",
+          "input": {
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  10,
+                  "Python"
+                ],
+                [
+                  20,
+                  "数据库"
+                ],
+                [
+                  30,
+                  "Java"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  10,
+                  88
+                ],
+                [
+                  1,
+                  20,
+                  79
+                ],
+                [
+                  2,
+                  10,
+                  91
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              10,
+              "Python",
+              2
+            ],
+            [
+              20,
+              "数据库",
+              1
+            ],
+            [
+              30,
+              "Java",
+              0
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql006_case02",
+          "input": {
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              0
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql006_case03",
+          "input": {
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": []
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql006_case04",
+          "input": {
+            "courses": {
+              "columns": [
+                "id",
+                "name"
+              ],
+              "rows": [
+                [
+                  2,
+                  "B"
+                ],
+                [
+                  1,
+                  "A"
+                ]
+              ]
+            },
+            "enrollments": {
+              "columns": [
+                "student_id",
+                "course_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  1,
+                  60
+                ],
+                [
+                  2,
+                  1,
+                  80
+                ],
+                [
+                  3,
+                  2,
+                  90
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              2
+            ],
+            [
+              2,
+              "B",
+              1
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_007",
+      "title": "查询高于平均分的学生",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "advanced",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.subquery.scalar",
+          "knowledgePointName": "标量子查询"
+        },
+        {
+          "knowledgePointId": "sql.aggregate.avg",
+          "knowledgePointName": "AVG平均值"
+        },
+        {
+          "knowledgePointId": "sql.query.where",
+          "knowledgePointName": "WHERE条件"
+        },
+        {
+          "knowledgePointId": "sql.query.orderBy",
+          "knowledgePointName": "ORDER BY排序"
+        }
+      ],
+      "description": "查询成绩高于全体学生平均分的学生，返回 id、name、score，并按 score 降序、id升序。",
+      "inputDescription": "系统提供 students 表。",
+      "outputDescription": "返回高于平均分的学生记录。",
+      "constraints": [],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "SELECT id, name, score\nFROM students\nWHERE score > (SELECT AVG(score) FROM students)\nORDER BY score DESC, id ASC;\n",
+      "explanation": "子查询先计算全体平均分，外层查询筛选高于该平均值的学生。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql007_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              3,
+              "王五",
+              91
+            ],
+            [
+              1,
+              "张三",
+              86
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql007_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  80
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql007_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  100
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql007_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  0
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  100
+                ],
+                [
+                  3,
+                  "C",
+                  "c1",
+                  50
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              2,
+              "B",
+              100
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_008",
+      "title": "插入学生记录",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.dml.insert",
+          "knowledgePointName": "INSERT插入"
+        },
+        {
+          "knowledgePointId": "sql.basic.dataType",
+          "knowledgePointName": "SQL数据类型"
+        }
+      ],
+      "description": "向 students 表插入一条学生记录：id=5，name='钱七'，class_id='class_3'，score=88。",
+      "inputDescription": "系统提供 students 表，且不存在 id=5 的记录。",
+      "outputDescription": "执行后 students 表中应新增指定记录。",
+      "constraints": [
+        "必须明确写出字段名"
+      ],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "INSERT INTO students (id, name, class_id, score)\nVALUES (5, '钱七', 'class_3', 88);\n",
+      "explanation": "明确指定字段名可以减少表结构变化带来的风险。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql008_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": []
+            }
+          },
+          "expectedOutput": [
+            [
+              5,
+              "钱七",
+              "class_3",
+              88
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql008_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "张三",
+              "class_1",
+              86
+            ],
+            [
+              2,
+              "李四",
+              "class_1",
+              72
+            ],
+            [
+              3,
+              "王五",
+              "class_2",
+              91
+            ],
+            [
+              4,
+              "赵六",
+              "class_2",
+              58
+            ],
+            [
+              5,
+              "钱七",
+              "class_3",
+              88
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql008_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  10
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              10
+            ],
+            [
+              5,
+              "钱七",
+              "class_3",
+              88
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql008_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  10,
+                  "X",
+                  "c9",
+                  99
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              5,
+              "钱七",
+              "class_3",
+              88
+            ],
+            [
+              10,
+              "X",
+              "c9",
+              99
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_009",
+      "title": "为不及格学生加分",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.dml.update",
+          "knowledgePointName": "UPDATE更新"
+        },
+        {
+          "knowledgePointId": "sql.dml.safeCondition",
+          "knowledgePointName": "修改删除条件"
+        },
+        {
+          "knowledgePointId": "sql.query.where",
+          "knowledgePointName": "WHERE条件"
+        },
+        {
+          "knowledgePointId": "common.operator.arithmetic",
+          "knowledgePointName": "算术运算"
+        }
+      ],
+      "description": "将 students 表中成绩低于60分的学生成绩统一增加5分，其他学生保持不变。",
+      "inputDescription": "系统提供 students 表。",
+      "outputDescription": "执行后返回最终 students 表，按 id 升序检查。",
+      "constraints": [
+        "必须使用 WHERE 限定更新范围"
+      ],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "UPDATE students\nSET score = score + 5\nWHERE score < 60;\n",
+      "explanation": "UPDATE 使用 SET 修改成绩，并通过 WHERE score<60 避免更新全部学生。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql009_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "张三",
+                  "class_1",
+                  86
+                ],
+                [
+                  2,
+                  "李四",
+                  "class_1",
+                  72
+                ],
+                [
+                  3,
+                  "王五",
+                  "class_2",
+                  91
+                ],
+                [
+                  4,
+                  "赵六",
+                  "class_2",
+                  58
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "张三",
+              "class_1",
+              86
+            ],
+            [
+              2,
+              "李四",
+              "class_1",
+              72
+            ],
+            [
+              3,
+              "王五",
+              "class_2",
+              91
+            ],
+            [
+              4,
+              "赵六",
+              "class_2",
+              63
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql009_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  59
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  60
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              64
+            ],
+            [
+              2,
+              "B",
+              "c1",
+              60
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql009_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  10
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  20
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              15
+            ],
+            [
+              2,
+              "B",
+              "c1",
+              25
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql009_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              80
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_sql_010",
+      "title": "删除无效测试记录",
+      "taskType": "database",
+      "language": "sql",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "sql.dml.delete",
+          "knowledgePointName": "DELETE删除"
+        },
+        {
+          "knowledgePointId": "sql.dml.safeCondition",
+          "knowledgePointName": "修改删除条件"
+        },
+        {
+          "knowledgePointId": "sql.query.where",
+          "knowledgePointName": "WHERE条件"
+        }
+      ],
+      "description": "删除 students 表中 score 小于0的无效测试记录，其他数据必须保留。",
+      "inputDescription": "系统提供 students 表。",
+      "outputDescription": "执行后返回最终 students 表，按 id 升序检查。",
+      "constraints": [
+        "不得删除 score=0 的记录",
+        "必须使用 WHERE"
+      ],
+      "starterCode": "-- 请编写SQL\n",
+      "standardAnswer": "DELETE FROM students\nWHERE score < 0;\n",
+      "explanation": "使用严格小于0的条件，只删除无效负分记录，0分仍是合法成绩。",
+      "timeLimit": 2000,
+      "memoryLimit": 128,
+      "databaseSetup": "CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, class_id TEXT, score INTEGER);",
+      "testCases": [
+        {
+          "caseId": "sql010_case01",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  80
+                ],
+                [
+                  2,
+                  "TEST",
+                  "c0",
+                  -1
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              80
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql010_case02",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  0
+                ],
+                [
+                  2,
+                  "B",
+                  "c1",
+                  -5
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              0
+            ]
+          ],
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "sql010_case03",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "A",
+                  "c1",
+                  10
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [
+            [
+              1,
+              "A",
+              "c1",
+              10
+            ]
+          ],
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "sql010_case04",
+          "input": {
+            "students": {
+              "columns": [
+                "id",
+                "name",
+                "class_id",
+                "score"
+              ],
+              "rows": [
+                [
+                  1,
+                  "X",
+                  "c0",
+                  -1
+                ],
+                [
+                  2,
+                  "Y",
+                  "c0",
+                  -2
+                ]
+              ]
+            }
+          },
+          "expectedOutput": [],
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_api_001",
+      "title": "实现健康检查接口",
+      "taskType": "backend",
+      "language": "fastapi",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "backend.fastapi.app",
+          "knowledgePointName": "FastAPI应用创建"
+        },
+        {
+          "knowledgePointId": "backend.fastapi.route",
+          "knowledgePointName": "路由定义"
+        },
+        {
+          "knowledgePointId": "backend.http.methodGet",
+          "knowledgePointName": "GET请求"
+        },
+        {
+          "knowledgePointId": "backend.rest.responseSchema",
+          "knowledgePointName": "响应数据结构"
+        }
+      ],
+      "description": "使用 FastAPI 实现 GET /api/health。成功时返回统一外层结构，data 中包含 status='ok'。",
+      "inputDescription": "客户端发送 GET /api/health。",
+      "outputDescription": "HTTP 200，返回 code、message、data、timestamp 四个字段。",
+      "constraints": [
+        "timestamp 使用ISO 8601格式",
+        "不得要求请求体"
+      ],
+      "starterCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n# 请补充接口\n",
+      "standardAnswer": "from datetime import datetime\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/api/health')\ndef health():\n    return {\n        'code': 200,\n        'message': 'success',\n        'data': {'status': 'ok'},\n        'timestamp': datetime.now().replace(microsecond=0).isoformat(),\n    }\n",
+      "explanation": "健康检查属于查询操作，使用GET。响应统一包装，timestamp 在每次请求时生成。",
+      "timeLimit": 3000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "api001_case01",
+          "input": {
+            "method": "GET",
+            "path": "/api/health",
+            "body": null
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "code": 200,
+              "message": "success",
+              "data": {
+                "status": "ok"
+              }
+            },
+            "requiredFields": [
+              "timestamp"
+            ]
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api001_case02",
+          "input": {
+            "method": "GET",
+            "path": "/api/health?x=1",
+            "body": null
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "data": {
+                "status": "ok"
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api001_case03",
+          "input": {
+            "method": "POST",
+            "path": "/api/health",
+            "body": null
+          },
+          "expectedOutput": {
+            "statusCode": 405
+          },
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "api001_case04",
+          "input": {
+            "method": "GET",
+            "path": "/api/not-found",
+            "body": null
+          },
+          "expectedOutput": {
+            "statusCode": 404
+          },
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_api_002",
+      "title": "实现学生详情路径参数接口",
+      "taskType": "backend",
+      "language": "fastapi",
+      "difficulty": "basic",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "backend.fastapi.pathParameter",
+          "knowledgePointName": "路径参数接收"
+        },
+        {
+          "knowledgePointId": "backend.http.pathParameter",
+          "knowledgePointName": "路径参数"
+        },
+        {
+          "knowledgePointId": "backend.http.statusCode",
+          "knowledgePointName": "HTTP状态码"
+        },
+        {
+          "knowledgePointId": "backend.rest.responseSchema",
+          "knowledgePointName": "响应数据结构"
+        }
+      ],
+      "description": "实现 GET /api/students/{studentId}。当 studentId='stu_001' 时返回学生信息，否则返回404统一错误响应。",
+      "inputDescription": "路径参数 studentId。",
+      "outputDescription": "存在时返回学生信息；不存在时HTTP 404。",
+      "constraints": [
+        "只能识别示例内置学生 stu_001"
+      ],
+      "starterCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n# 请补充接口\n",
+      "standardAnswer": "from datetime import datetime\nfrom fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\nSTUDENTS = {\n    'stu_001': {'studentId': 'stu_001', 'name': '张三'}\n}\n\n@app.get('/api/students/{studentId}')\ndef get_student(studentId: str):\n    student = STUDENTS.get(studentId)\n    timestamp = datetime.now().replace(microsecond=0).isoformat()\n    if student is None:\n        return JSONResponse(\n            status_code=404,\n            content={\n                'code': 404,\n                'message': 'student not found',\n                'data': None,\n                'timestamp': timestamp,\n            },\n        )\n    return {\n        'code': 200,\n        'message': 'success',\n        'data': student,\n        'timestamp': timestamp,\n    }\n",
+      "explanation": "路径参数用于标识具体学生。资源不存在时，HTTP状态码和响应中的code都应为404。",
+      "timeLimit": 3000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "api002_case01",
+          "input": {
+            "method": "GET",
+            "path": "/api/students/stu_001"
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "code": 200,
+              "data": {
+                "studentId": "stu_001",
+                "name": "张三"
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api002_case02",
+          "input": {
+            "method": "GET",
+            "path": "/api/students/stu_999"
+          },
+          "expectedOutput": {
+            "statusCode": 404,
+            "bodyContains": {
+              "code": 404,
+              "message": "student not found"
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api002_case03",
+          "input": {
+            "method": "POST",
+            "path": "/api/students/stu_001"
+          },
+          "expectedOutput": {
+            "statusCode": 405
+          },
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "api002_case04",
+          "input": {
+            "method": "GET",
+            "path": "/api/students/"
+          },
+          "expectedOutput": {
+            "statusCode": 404
+          },
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_api_003",
+      "title": "实现创建学生接口与参数校验",
+      "taskType": "backend",
+      "language": "fastapi",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "backend.fastapi.requestBody",
+          "knowledgePointName": "请求体接收"
+        },
+        {
+          "knowledgePointId": "backend.fastapi.pydantic",
+          "knowledgePointName": "Pydantic模型"
+        },
+        {
+          "knowledgePointId": "backend.rest.validation",
+          "knowledgePointName": "参数校验"
+        },
+        {
+          "knowledgePointId": "backend.http.methodPost",
+          "knowledgePointName": "POST请求"
+        }
+      ],
+      "description": "实现 POST /api/students，接收 studentId 和 name。studentId、name 均不能为空，name长度为1到50。成功返回HTTP 200统一响应。",
+      "inputDescription": "JSON请求体：studentId、name。",
+      "outputDescription": "参数合法时返回学生数据；参数缺失或非法时返回422。",
+      "constraints": [
+        "使用Pydantic模型校验",
+        "不得手工解析原始JSON字符串"
+      ],
+      "starterCode": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n# 请补充模型和接口\n",
+      "standardAnswer": "from datetime import datetime\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nclass StudentCreate(BaseModel):\n    studentId: str = Field(min_length=1)\n    name: str = Field(min_length=1, max_length=50)\n\n@app.post('/api/students')\ndef create_student(payload: StudentCreate):\n    return {\n        'code': 200,\n        'message': 'success',\n        'data': payload.model_dump(),\n        'timestamp': datetime.now().replace(microsecond=0).isoformat(),\n    }\n",
+      "explanation": "Pydantic负责字段存在性、类型和长度校验，非法请求由FastAPI自动返回422。",
+      "timeLimit": 3000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "api003_case01",
+          "input": {
+            "method": "POST",
+            "path": "/api/students",
+            "body": {
+              "studentId": "stu_002",
+              "name": "李四"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "code": 200,
+              "data": {
+                "studentId": "stu_002",
+                "name": "李四"
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api003_case02",
+          "input": {
+            "method": "POST",
+            "path": "/api/students",
+            "body": {
+              "studentId": "stu_002"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 422
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api003_case03",
+          "input": {
+            "method": "POST",
+            "path": "/api/students",
+            "body": {
+              "studentId": "",
+              "name": "A"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 422
+          },
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "api003_case04",
+          "input": {
+            "method": "GET",
+            "path": "/api/students",
+            "body": null
+          },
+          "expectedOutput": {
+            "statusCode": 405
+          },
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_api_004",
+      "title": "实现任务列表分页接口",
+      "taskType": "backend",
+      "language": "fastapi",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "backend.fastapi.queryParameter",
+          "knowledgePointName": "查询参数接收"
+        },
+        {
+          "knowledgePointId": "backend.rest.pagination",
+          "knowledgePointName": "分页查询"
+        },
+        {
+          "knowledgePointId": "backend.rest.responseSchema",
+          "knowledgePointName": "响应数据结构"
+        }
+      ],
+      "description": "实现 GET /api/tasks?page=1&pageSize=2。page必须大于等于1，pageSize范围1到20。返回分页后的任务列表及total、page、pageSize。",
+      "inputDescription": "查询参数 page 和 pageSize。",
+      "outputDescription": "HTTP 200，data中包含items、total、page、pageSize；非法参数返回422。",
+      "constraints": [
+        "使用FastAPI Query完成范围校验"
+      ],
+      "starterCode": "from fastapi import FastAPI, Query\n\napp = FastAPI()\n\nTASKS = [\n    {'taskId': 'task_001', 'title': '题目1'},\n    {'taskId': 'task_002', 'title': '题目2'},\n    {'taskId': 'task_003', 'title': '题目3'},\n]\n\n# 请补充接口\n",
+      "standardAnswer": "from datetime import datetime\nfrom fastapi import FastAPI, Query\n\napp = FastAPI()\n\nTASKS = [\n    {'taskId': 'task_001', 'title': '题目1'},\n    {'taskId': 'task_002', 'title': '题目2'},\n    {'taskId': 'task_003', 'title': '题目3'},\n]\n\n@app.get('/api/tasks')\ndef list_tasks(\n    page: int = Query(default=1, ge=1),\n    pageSize: int = Query(default=10, ge=1, le=20),\n):\n    start = (page - 1) * pageSize\n    end = start + pageSize\n    return {\n        'code': 200,\n        'message': 'success',\n        'data': {\n            'items': TASKS[start:end],\n            'total': len(TASKS),\n            'page': page,\n            'pageSize': pageSize,\n        },\n        'timestamp': datetime.now().replace(microsecond=0).isoformat(),\n    }\n",
+      "explanation": "分页偏移量为(page-1)*pageSize，Query用于约束查询参数范围。",
+      "timeLimit": 3000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "api004_case01",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks?page=1&pageSize=2"
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "data": {
+                "total": 3,
+                "page": 1,
+                "pageSize": 2,
+                "items": [
+                  {
+                    "taskId": "task_001",
+                    "title": "题目1"
+                  },
+                  {
+                    "taskId": "task_002",
+                    "title": "题目2"
+                  }
+                ]
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api004_case02",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks?page=2&pageSize=2"
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "data": {
+                "total": 3,
+                "page": 2,
+                "pageSize": 2,
+                "items": [
+                  {
+                    "taskId": "task_003",
+                    "title": "题目3"
+                  }
+                ]
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api004_case03",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks?page=0&pageSize=2"
+          },
+          "expectedOutput": {
+            "statusCode": 422
+          },
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "api004_case04",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks?page=1&pageSize=21"
+          },
+          "expectedOutput": {
+            "statusCode": 422
+          },
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_api_005",
+      "title": "实现统一404错误响应",
+      "taskType": "backend",
+      "language": "fastapi",
+      "difficulty": "practice",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "backend.fastapi.exception",
+          "knowledgePointName": "异常处理"
+        },
+        {
+          "knowledgePointId": "backend.rest.errorResponse",
+          "knowledgePointName": "错误响应"
+        },
+        {
+          "knowledgePointId": "backend.http.statusCode",
+          "knowledgePointName": "HTTP状态码"
+        }
+      ],
+      "description": "实现 GET /api/tasks/{taskId}。仅内置 task_001，其他任务必须返回HTTP 404，并使用统一外层格式。",
+      "inputDescription": "路径参数 taskId。",
+      "outputDescription": "存在时返回任务；不存在时返回code=404、message='task not found'、data=null。",
+      "constraints": [
+        "不得把不存在任务返回200"
+      ],
+      "starterCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n# 请补充接口\n",
+      "standardAnswer": "from datetime import datetime\nfrom fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\nTASKS = {\n    'task_001': {'taskId': 'task_001', 'title': '两个整数求和'}\n}\n\n@app.get('/api/tasks/{taskId}')\ndef get_task(taskId: str):\n    timestamp = datetime.now().replace(microsecond=0).isoformat()\n    task = TASKS.get(taskId)\n    if task is None:\n        return JSONResponse(\n            status_code=404,\n            content={\n                'code': 404,\n                'message': 'task not found',\n                'data': None,\n                'timestamp': timestamp,\n            },\n        )\n    return {\n        'code': 200,\n        'message': 'success',\n        'data': task,\n        'timestamp': timestamp,\n    }\n",
+      "explanation": "错误场景必须同时设置HTTP状态码和统一JSON code，避免前端误判。",
+      "timeLimit": 3000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "api005_case01",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks/task_001"
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "code": 200,
+              "data": {
+                "taskId": "task_001"
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api005_case02",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks/task_999"
+          },
+          "expectedOutput": {
+            "statusCode": 404,
+            "bodyContains": {
+              "code": 404,
+              "message": "task not found",
+              "data": null
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api005_case03",
+          "input": {
+            "method": "DELETE",
+            "path": "/api/tasks/task_001"
+          },
+          "expectedOutput": {
+            "statusCode": 405
+          },
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "api005_case04",
+          "input": {
+            "method": "GET",
+            "path": "/api/tasks/"
+          },
+          "expectedOutput": {
+            "statusCode": 404
+          },
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    },
+    {
+      "taskId": "task_api_006",
+      "title": "实现统一计算接口",
+      "taskType": "backend",
+      "language": "fastapi",
+      "difficulty": "advanced",
+      "knowledgePoints": [
+        {
+          "knowledgePointId": "backend.fastapi.requestBody",
+          "knowledgePointName": "请求体接收"
+        },
+        {
+          "knowledgePointId": "backend.fastapi.pydantic",
+          "knowledgePointName": "Pydantic模型"
+        },
+        {
+          "knowledgePointId": "backend.rest.responseSchema",
+          "knowledgePointName": "响应数据结构"
+        },
+        {
+          "knowledgePointId": "backend.rest.validation",
+          "knowledgePointName": "参数校验"
+        },
+        {
+          "knowledgePointId": "backend.fastapi.statusCode",
+          "knowledgePointName": "状态码设置"
+        }
+      ],
+      "description": "实现 POST /api/calculate，接收整数 a、b 和 operation。operation只允许 add、subtract、multiply。返回计算结果；非法operation返回400统一响应。",
+      "inputDescription": "JSON请求体：a、b、operation。",
+      "outputDescription": "合法请求返回result；非法operation返回HTTP 400。",
+      "constraints": [
+        "a和b必须是整数",
+        "operation只能是add、subtract、multiply"
+      ],
+      "starterCode": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n# 请补充代码\n",
+      "standardAnswer": "from datetime import datetime\nfrom typing import Literal\nfrom fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass CalculateRequest(BaseModel):\n    a: int\n    b: int\n    operation: str\n\n@app.post('/api/calculate')\ndef calculate(payload: CalculateRequest):\n    timestamp = datetime.now().replace(microsecond=0).isoformat()\n    if payload.operation == 'add':\n        result = payload.a + payload.b\n    elif payload.operation == 'subtract':\n        result = payload.a - payload.b\n    elif payload.operation == 'multiply':\n        result = payload.a * payload.b\n    else:\n        return JSONResponse(\n            status_code=400,\n            content={\n                'code': 400,\n                'message': 'unsupported operation',\n                'data': None,\n                'timestamp': timestamp,\n            },\n        )\n    return {\n        'code': 200,\n        'message': 'success',\n        'data': {'result': result},\n        'timestamp': timestamp,\n    }\n",
+      "explanation": "请求模型校验a和b类型，业务逻辑再校验operation固定值。错误响应保持统一结构。",
+      "timeLimit": 3000,
+      "memoryLimit": 256,
+      "testCases": [
+        {
+          "caseId": "api006_case01",
+          "input": {
+            "method": "POST",
+            "path": "/api/calculate",
+            "body": {
+              "a": 2,
+              "b": 3,
+              "operation": "add"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "data": {
+                "result": 5
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api006_case02",
+          "input": {
+            "method": "POST",
+            "path": "/api/calculate",
+            "body": {
+              "a": 7,
+              "b": 10,
+              "operation": "subtract"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "data": {
+                "result": -3
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": false
+        },
+        {
+          "caseId": "api006_case03",
+          "input": {
+            "method": "POST",
+            "path": "/api/calculate",
+            "body": {
+              "a": -4,
+              "b": 5,
+              "operation": "multiply"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 200,
+            "bodyContains": {
+              "data": {
+                "result": -20
+              }
+            }
+          },
+          "score": 25,
+          "isHidden": true
+        },
+        {
+          "caseId": "api006_case04",
+          "input": {
+            "method": "POST",
+            "path": "/api/calculate",
+            "body": {
+              "a": 1,
+              "b": 2,
+              "operation": "divide"
+            }
+          },
+          "expectedOutput": {
+            "statusCode": 400,
+            "bodyContains": {
+              "code": 400,
+              "message": "unsupported operation"
+            }
+          },
+          "score": 25,
+          "isHidden": true
+        }
+      ],
+      "phase": "phase1",
+      "enabled": true
+    }
+  ],
+  "confirmedStandards": {
+    "hintLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "definitions": {
+        "1": "思考方向",
+        "2": "知识点讲解和引导问题",
+        "3": "指出可能出错位置",
+        "4": "局部修改建议或少量代码片段",
+        "5": "完整思路或参考代码"
+      }
+    },
+    "possibleErrorType": {
+      "type": "string",
+      "categories": {
+        "commonProgramming": [
+          "grammar_mistake",
+          "data_type_confuse",
+          "loop_logic_error",
+          "branch_logic_error",
+          "array_index_error",
+          "function_use_error",
+          "algorithm_logic_wrong"
+        ],
+        "sql": [
+          "sql_keyword_error",
+          "join_logic_mistake",
+          "group_agg_error"
+        ],
+        "frontend": [
+          "html_tag_spec_error",
+          "css_style_rule_error",
+          "js_logic_mistake"
+        ],
+        "backend": [
+          "request_method_misuse",
+          "param_handle_error",
+          "response_struct_error"
+        ],
+        "fallback": [
+          "unknown_knowledge_error"
+        ]
+      }
+    },
+    "difficulty": {
+      "type": "string",
+      "allowedValues": [
+        "basic",
+        "practice",
+        "advanced"
+      ]
+    },
+    "overallLevel": {
+      "type": "string",
+      "allowedValues": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "rule": "1为最高优先级，数字越大优先级越低",
+      "minimum": 1
+    },
+    "knowledgePoints": {
+      "type": "array",
+      "itemFields": [
+        "knowledgePointId",
+        "knowledgePointName"
+      ]
+    },
+    "testCases": {
+      "type": "array",
+      "itemFields": [
+        "caseId",
+        "input",
+        "expectedOutput",
+        "score",
+        "isHidden"
+      ],
+      "scoreRule": "score为0到100整数，同一题所有测试用例score总和必须为100",
+      "isHiddenType": "boolean"
+    },
+    "teacherAnalysis": {
+      "method": "GET",
+      "path": "/api/teacher/analysis",
+      "parameters": {
+        "classId": {
+          "type": "string",
+          "required": true
+        },
+        "courseId": {
+          "type": "string",
+          "required": false
+        },
+        "startTime": {
+          "type": "string",
+          "format": "ISO 8601",
+          "required": false
+        },
+        "endTime": {
+          "type": "string",
+          "format": "ISO 8601",
+          "required": false
+        }
+      }
+    },
+    "profileUpdateFlow": [
+      "业务后端保存测评结果",
+      "业务后端主动调用成员五计算服务",
+      "成员五计算能力画像和推荐结果",
+      "成员五将计算结果返回业务后端",
+      "业务后端统一保存最终结果"
+    ]
+  },
+  "fixedValues": {
+    "difficulty": [
+      "basic",
+      "practice",
+      "advanced"
+    ],
+    "overallLevel": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "possibleErrorType": {
+      "commonProgramming": [
+        "grammar_mistake",
+        "data_type_confuse",
+        "loop_logic_error",
+        "branch_logic_error",
+        "array_index_error",
+        "function_use_error",
+        "algorithm_logic_wrong"
+      ],
+      "sql": [
+        "sql_keyword_error",
+        "join_logic_mistake",
+        "group_agg_error"
+      ],
+      "frontend": [
+        "html_tag_spec_error",
+        "css_style_rule_error",
+        "js_logic_mistake"
+      ],
+      "backend": [
+        "request_method_misuse",
+        "param_handle_error",
+        "response_struct_error"
+      ],
+      "fallback": [
+        "unknown_knowledge_error"
+      ]
+    },
+    "hintLevel": {
+      "1": "思考方向",
+      "2": "知识点讲解和引导问题",
+      "3": "指出可能出错位置",
+      "4": "局部修改建议或少量代码片段",
+      "5": "完整思路或参考代码"
+    }
+  }
+}

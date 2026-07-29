@@ -1,0 +1,90 @@
+﻿{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "classId": "class_001",
+    "courseId": "course_001",
+    "analysisRange": {
+      "startTime": "2026-07-01T00:00:00",
+      "endTime": "2026-07-26T23:59:59"
+    },
+    "studentCount": 35,
+    "activeStudentCount": 32,
+    "taskCount": 34,
+    "taskCompletionRate": 82,
+    "averageScore": 71,
+    "averageSubmissionCount": 3.2,
+    "aiHintUsageCount": 126,
+    "overallLevelDistribution": {
+      "beginner": 12,
+      "intermediate": 18,
+      "advanced": 5
+    },
+    "commonErrors": [
+      {
+        "possibleErrorType": "loop_logic_error",
+        "count": 28,
+        "percentage": 31.1
+      },
+      {
+        "possibleErrorType": "data_type_confuse",
+        "count": 17,
+        "percentage": 18.9
+      },
+      {
+        "possibleErrorType": "branch_logic_error",
+        "count": 14,
+        "percentage": 15.6
+      },
+      {
+        "possibleErrorType": "join_logic_mistake",
+        "count": 11,
+        "percentage": 12.2
+      }
+    ],
+    "weakKnowledgePoints": [
+      {
+        "knowledgePointId": "python.loop.for",
+        "knowledgePointName": "for循环",
+        "averageMasteryScore": 42,
+        "affectedStudentCount": 18
+      },
+      {
+        "knowledgePointId": "sql.join.inner",
+        "knowledgePointName": "INNER JOIN连接查询",
+        "averageMasteryScore": 38,
+        "affectedStudentCount": 15
+      },
+      {
+        "knowledgePointId": "python.control.ifElse",
+        "knowledgePointName": "if-else条件分支",
+        "averageMasteryScore": 55,
+        "affectedStudentCount": 12
+      }
+    ],
+    "hintLevelUsage": [
+      {
+        "hintLevel": 1,
+        "usageCount": 35
+      },
+      {
+        "hintLevel": 2,
+        "usageCount": 31
+      },
+      {
+        "hintLevel": 3,
+        "usageCount": 27
+      },
+      {
+        "hintLevel": 4,
+        "usageCount": 21
+      },
+      {
+        "hintLevel": 5,
+        "usageCount": 12
+      }
+    ],
+    "generatedAt": "2026-07-26T23:50:00"
+  },
+  "timestamp": "2026-07-26T23:50:00"
+}

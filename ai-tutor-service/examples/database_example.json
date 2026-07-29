@@ -1,0 +1,38 @@
+{
+  "studentId": "stu_002",
+  "task": {
+    "taskId": "task_sql_001",
+    "title": "查询学生及班级名称",
+    "taskType": "database",
+    "language": "sql",
+    "difficulty": "basic",
+    "description": "查询每个学生的姓名和所在班级名称。",
+    "knowledgePoints": ["连接查询", "表关系"]
+  },
+  "submission": {
+    "submissionId": "sub_sql_001",
+    "sourceCode": "SELECT s.name, c.name FROM students s, classes c;"
+  },
+  "evaluationResult": {
+    "evaluationStatus": "WRONG_ANSWER",
+    "score": 40,
+    "passedCount": 0,
+    "totalCount": 2,
+    "errorMessage": "查询结果行数过多",
+    "possibleErrorType": "SQL_JOIN_CONDITION_ERROR",
+    "relatedKnowledgePoints": ["连接条件", "表关系"]
+  },
+  "studentProfile": {
+    "level": "intermediate",
+    "currentHintLevel": 2,
+    "previousErrorCount": 1,
+    "hintCount": 1,
+    "weakKnowledgePoints": ["连接条件"]
+  },
+  "context": {
+    "previousHints": ["请检查两张表之间是否有连接条件。"],
+    "conversationHistory": [],
+    "studentQuestion": "",
+    "attemptCount": 2
+  }
+}

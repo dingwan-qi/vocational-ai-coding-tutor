@@ -1,0 +1,67 @@
+{
+  "name": "sql_empty_result",
+  "request": {
+    "language": "sql",
+    "sourceCode": "SELECT name FROM student WHERE score > 100 ORDER BY id",
+    "testCases": [
+      {
+        "caseId": "empty",
+        "sqlSetup": "\nCREATE TABLE student(id INT, name VARCHAR(20), score INT);\nINSERT INTO student VALUES(1,'A',90),(2,'B',80),(3,'C',70);\n",
+        "expectedOutput": "",
+        "score": 100,
+        "isHidden": false
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation completed",
+    "data": {
+      "actualOutput": "",
+      "errorLine": 0,
+      "errorMessage": "全部SQL数据集通过",
+      "evaluationStatus": "ACCEPTED",
+      "executionTime": 2,
+      "executionTimeMs": 2,
+      "expectedOutput": "",
+      "line": 0,
+      "message": "全部SQL数据集通过",
+      "passedCount": 1,
+      "passedTestCases": 1,
+      "score": 100,
+      "status": "PASSED",
+      "success": true,
+      "testCaseResults": [
+        {
+          "actualOutput": "",
+          "caseId": "empty",
+          "earnedScore": 100,
+          "executionTimeMs": 2,
+          "expectedOutput": "",
+          "hidden": false,
+          "index": 1,
+          "isHidden": false,
+          "score": 100,
+          "status": "ACCEPTED"
+        }
+      ],
+      "totalCount": 1,
+      "totalTestCases": 1
+    },
+    "timestamp": "2026-07-29T01:51:38.877731400Z"
+  },
+  "observed": {
+    "status": "ACCEPTED",
+    "score": 100,
+    "passed": 1,
+    "total": 1,
+    "errorType": "",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "ACCEPTED",
+    "score": 100
+  },
+  "ok": true
+}

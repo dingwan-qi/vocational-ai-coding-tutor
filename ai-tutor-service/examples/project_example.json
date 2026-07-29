@@ -1,0 +1,45 @@
+{
+  "studentId": "stu_005",
+  "task": {
+    "taskId": "task_project_001",
+    "title": "学生列表前后端联调",
+    "taskType": "project",
+    "language": "fastapi",
+    "difficulty": "basic",
+    "description": "前端页面调用后端接口展示学生列表。",
+    "knowledgePoints": ["接口联调", "请求路径", "返回格式"]
+  },
+  "submission": {
+    "submissionId": "sub_project_001",
+    "files": [
+      {
+        "fileName": "frontend/main.js",
+        "content": "fetch('/api/student').then(r => r.json()).then(renderStudents)"
+      },
+      {
+        "fileName": "backend/main.py",
+        "content": "from fastapi import FastAPI\napp = FastAPI()\n@app.get('/api/students')\ndef list_students():\n    return {'data': []}"
+      }
+    ]
+  },
+  "evaluationResult": {
+    "evaluationStatus": "WRONG_ANSWER",
+    "score": 50,
+    "errorMessage": "前端请求返回404",
+    "possibleErrorType": "FRONTEND_BACKEND_PATH_MISMATCH",
+    "relatedKnowledgePoints": ["接口路径", "前后端联调"]
+  },
+  "studentProfile": {
+    "level": "advanced",
+    "currentHintLevel": 2,
+    "previousErrorCount": 1,
+    "hintCount": 1,
+    "weakKnowledgePoints": ["接口路径"]
+  },
+  "context": {
+    "previousHints": ["先核对前端fetch地址和后端路由。"],
+    "conversationHistory": [],
+    "studentQuestion": "",
+    "attemptCount": 2
+  }
+}

@@ -1,0 +1,3 @@
+你正在生成问题诊断。
+不要原样复制错误日志，要把错误转换为适合职业院校学生理解的中文解释。
+返回JSON对象字段：diagnosis, errorType, knowledgePoints, possibleLocation, thinkingDirection, learningSuggestion。

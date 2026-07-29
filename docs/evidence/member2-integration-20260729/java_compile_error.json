@@ -1,0 +1,60 @@
+{
+  "name": "java_compile_error",
+  "request": {
+    "language": "java",
+    "sourceCode": "public class Main { public static void main(String[] args) { System.out.println(1) } }",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "compileOutput": "Main.java:1: ����: ��Ҫ';'\npublic class Main { public static void main(String[] args) { System.out.println(1) } }\n                                                                                  ^\n1 ������",
+      "errorLine": 0,
+      "errorMessage": "Java编译失败",
+      "errorType": "COMPILE_ERROR",
+      "evaluationStatus": "COMPILE_ERROR",
+      "executionTime": 0,
+      "executionTimeMs": 0,
+      "line": 0,
+      "message": "Java编译失败",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "COMPILE_ERROR",
+      "score": 0,
+      "status": "FAILED",
+      "success": false,
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:26.735612800Z"
+  },
+  "observed": {
+    "status": "COMPILE_ERROR",
+    "score": 0,
+    "passed": 0,
+    "total": 2,
+    "errorType": "COMPILE_ERROR",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "COMPILE_ERROR"
+  },
+  "ok": true
+}

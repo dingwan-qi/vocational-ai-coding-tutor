@@ -1,0 +1,15 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "diagnosis": "你的代码中有一个语法错误，具体是在判断优秀人数的条件语句中缺少了冒号。Python 中的条件语句必须以冒号结束，这是语法的基本要求。",
+    "errorType": "SYNTAX_ERROR",
+    "knowledgePoints": [
+      "Python语法冒号"
+    ],
+    "possibleLocation": "if score > 85 的那一行",
+    "thinkingDirection": "检查所有的条件判断语句，确保每个条件后面都有冒号。",
+    "learningSuggestion": "复习 Python 的条件判断语法，特别是冒号的使用。可以尝试写一些简单的条件语句，确保理解每个条件后面都需要加冒号。"
+  },
+  "timestamp": "2026-07-29T09:28:58"
+}

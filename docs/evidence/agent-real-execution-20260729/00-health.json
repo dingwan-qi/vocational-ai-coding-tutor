@@ -1,0 +1,29 @@
+{
+  "backendAgents": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "service": "multi-agent-orchestrator",
+      "status": "UP",
+      "agents": [
+        "InteractionAgent",
+        "ControllerAgent",
+        "CodeEvaluationAgent",
+        "RetrievalAgent",
+        "AnalysisTutorAgent"
+      ],
+      "stateGraph": "InteractionAgent -> ControllerAgent -> dynamic plan"
+    },
+    "timestamp": "2026-07-29T09:28:53"
+  },
+  "aiTutor": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "service": "ai-tutor-service",
+      "status": "UP",
+      "llmMode": "real"
+    },
+    "timestamp": "2026-07-29T09:28:53"
+  }
+}

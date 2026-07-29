@@ -1,0 +1,68 @@
+{
+  "name": "sql_order_wrong",
+  "request": {
+    "language": "sql",
+    "sourceCode": "SELECT name FROM student WHERE score >= 80 ORDER BY name DESC",
+    "testCases": [
+      {
+        "caseId": "order",
+        "sqlSetup": "\nCREATE TABLE student(id INT, name VARCHAR(20), score INT);\nINSERT INTO student VALUES(1,'A',90),(2,'B',80),(3,'C',70);\n",
+        "expectedOutput": "A\nB",
+        "score": 100,
+        "isHidden": false
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "actualOutput": "B\nA",
+      "errorLine": 0,
+      "errorMessage": "第1个测试点查询结果与预期不一致；其余数据集已继续测评",
+      "errorType": "WRONG_ANSWER",
+      "evaluationStatus": "WRONG_ANSWER",
+      "executionTime": 2,
+      "executionTimeMs": 2,
+      "expectedOutput": "A\nB",
+      "line": 0,
+      "message": "第1个测试点查询结果与预期不一致；其余数据集已继续测评",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "WRONG_ANSWER",
+      "score": 0,
+      "status": "FAILED",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "B\nA",
+          "caseId": "order",
+          "earnedScore": 0,
+          "executionTimeMs": 2,
+          "expectedOutput": "A\nB",
+          "hidden": false,
+          "index": 1,
+          "isHidden": false,
+          "score": 100,
+          "status": "WRONG_ANSWER"
+        }
+      ],
+      "totalCount": 1,
+      "totalTestCases": 1
+    },
+    "timestamp": "2026-07-29T01:51:38.894253200Z"
+  },
+  "observed": {
+    "status": "WRONG_ANSWER",
+    "score": 0,
+    "passed": 0,
+    "total": 1,
+    "errorType": "WRONG_ANSWER",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "WRONG_ANSWER"
+  },
+  "ok": true
+}
