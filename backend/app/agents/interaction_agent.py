@@ -20,14 +20,12 @@ class InteractionAgent(BaseAgent):
             state.intent = AgentIntent.RECOMMEND_TASK
         elif any(word in message for word in ["复盘", "总结", "review"]):
             state.intent = AgentIntent.REVIEW_LEARNING
-        elif any(word in message for word in ["继续提示", "下一步提示", "next hint"]):
+        elif any(word in message for word in ["继续提示", "下一层提示", "下一步提示", "next hint"]):
             state.intent = AgentIntent.REQUEST_NEXT_HINT
         elif any(word in message for word in ["提示", "hint"]):
             state.intent = AgentIntent.REQUEST_HINT
-        elif any(word in message for word in ["报错", "错误原因", "解释错误", "explain"]):
-            state.intent = AgentIntent.EXPLAIN_ERROR
-        elif "为什么" in message and state.submission.get("sourceCode"):
-            state.intent = AgentIntent.EXPLAIN_ERROR
+        elif any(word in message for word in ["报错", "错误原因", "解释错误", "为什么", "explain"]):
+            state.intent = AgentIntent.EXPLAIN_ERROR if state.submission.get("sourceCode") else AgentIntent.ASK_KNOWLEDGE
         elif state.submission.get("sourceCode"):
             state.intent = AgentIntent.DEBUG_CODE
         else:

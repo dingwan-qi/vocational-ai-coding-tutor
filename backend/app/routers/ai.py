@@ -241,7 +241,7 @@ def _records_to_chat_messages(records: list[AIRecord]) -> list[dict]:
             if record.diagnosis:
                 content_parts.append(f"## {record.diagnosis}")
             if record.question:
-                content_parts.append(f"**?????** {record.question}")
+                content_parts.append(f"**思考问题：** {record.question}")
             if record.hint:
                 content_parts.append(record.hint)
             content = "\n\n".join(content_parts).strip()
@@ -267,7 +267,7 @@ def get_chat_history(
     session: Session = Depends(get_session),
 ):
     if current_user.role == "student" and str(current_user.id) != student_id:
-        return error(403, "?????????AI??")
+        return error(403, "只能查看自己的AI对话")
 
     try:
         student_db_id = int(student_id)

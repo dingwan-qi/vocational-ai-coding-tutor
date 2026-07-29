@@ -41,17 +41,17 @@ def build_hint(
     internal_verification: dict,
 ) -> dict:
     status = evaluation.get("evaluationStatus") or "UNKNOWN"
-    error_type = evaluation.get("possibleErrorType") or status
+    error_type = evaluation.get("possibleErrorType") or evaluation.get("errorType") or status
     actual = evaluation.get("actualOutput", "")
     expected = evaluation.get("expectedOutput", "")
     first_knowledge = knowledge[0] if knowledge else {}
 
     if hint_level == 1:
-        hint = "先不要急着大范围修改，先判断测评结果属于语法、运行还是逻辑问题。"
+        hint = "先不要直接大范围修改，先判断本次问题属于语法、运行还是逻辑错误。"
         if status == "COMPILE_ERROR":
             hint = "程序还没有真正运行起来，先检查报错行附近的语法符号，例如 if 语句末尾是否缺少冒号。"
         elif actual or expected:
-            hint = "程序能够运行，但输出和预期不同，请优先比较边界条件、平均值分母和排序结果。"
+            hint = "程序可以运行，但输出和预期不同，请优先比较循环边界、条件判断、平均值分母和排序结果。"
     elif hint_level == 2:
         hint = first_knowledge.get("content") or "把错误信息和相关知识点对应起来，再逐项检查。"
     elif hint_level == 3:
@@ -87,7 +87,7 @@ def build_hint(
 
 def build_knowledge_answer(state: AgentState) -> dict:
     items = state.retrievedKnowledge
-    content = items[0]["content"] if items else "可以先从测试结果和知识点开始定位问题。"
+    content = items[0]["content"] if items else "可以先从测评结果和知识点开始定位问题。"
     return {
         "title": "知识点说明",
         "diagnosis": "本次请求被识别为知识提问，因此跳过代码测评。",

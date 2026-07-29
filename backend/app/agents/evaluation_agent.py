@@ -109,7 +109,7 @@ class CodeEvaluationAgent(BaseAgent):
                 "generated": generated,
                 "generator": "deterministic_rule",
                 "llmUsed": False,
-                "note": "当前CodeEvaluationAgent未直接调用大模型；候选修复为内部规则生成。",
+                "note": "当前CodeEvaluationAgent未直接调用大模型；候选修复由内部规则生成。",
             },
         )
 

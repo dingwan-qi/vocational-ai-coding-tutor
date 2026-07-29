@@ -1,38 +1,33 @@
-"""外部服务HTTP客户端 — 调用成员一、二、五的模块"""
-import json
+"""外部服务 HTTP 客户端：统一调用 AI 助教、综合测评和成员五服务。"""
 import httpx
-from typing import Optional
+
 from app.config import settings
-from app.schemas.evaluation import EvaluationRequest, EvaluationResponse
 from app.schemas.ai import (
-    AIDiagnoseRequest, AIDiagnoseResponse,
-    AIHintRequest, AIReviewRequest, AIChatRequest,
+    AIChatRequest,
+    AIDiagnoseRequest,
+    AIHintRequest,
+    AIReviewRequest,
 )
+from app.schemas.evaluation import EvaluationRequest
 
 
 class ServiceClient:
-    """统一的HTTP客户端，调用其他成员的微服务"""
+    """统一 HTTP 客户端，调用其他成员的微服务。"""
 
     def __init__(self):
         self.eval_url = settings.EVALUATION_SERVICE_URL
         self.ai_url = settings.AI_SERVICE_URL
         self.rec_url = settings.RECOMMENDATION_SERVICE_URL
 
-    # ========== 成员二：综合智能测评模块 ==========
-
     async def call_evaluation(self, request: EvaluationRequest) -> dict:
-        """POST /api/evaluations — 调用综合测评模块"""
+        """POST /api/evaluations：调用综合测评模块。"""
         async with httpx.AsyncClient(timeout=30.0) as client:
             try:
                 payload = request.model_dump(by_alias=True)
                 payload.setdefault("code", request.sourceCode)
-                resp = await client.post(
-                    f"{self.eval_url}/api/evaluations",
-                    json=payload,
-                )
+                resp = await client.post(f"{self.eval_url}/api/evaluations", json=payload)
                 resp.raise_for_status()
                 result = resp.json()
-                # 成员二按统一格式{code, message, data}返回
                 return self._normalize_evaluation_result(result.get("data", result))
             except httpx.HTTPError as e:
                 return {
@@ -44,7 +39,7 @@ class ServiceClient:
                 }
 
     def _normalize_evaluation_result(self, result: dict) -> dict:
-        """兼容成员二当前返回结构和业务后端统一测评结构。"""
+        """兼容成员二返回结构和业务后端统一测评结构。"""
         if "evaluationStatus" in result:
             return result
 
@@ -68,7 +63,7 @@ class ServiceClient:
         }
 
     async def get_evaluation(self, eval_id: str) -> dict:
-        """GET /api/evaluations/{id} — 获取测评详情"""
+        """GET /api/evaluations/{id}：获取测评详情。"""
         async with httpx.AsyncClient(timeout=10.0) as client:
             try:
                 resp = await client.get(f"{self.eval_url}/api/evaluations/{eval_id}")
@@ -81,16 +76,11 @@ class ServiceClient:
             except httpx.HTTPError:
                 return {}
 
-    # ========== 成员一：个性化AI助教模块 ==========
-
     async def call_ai_diagnose(self, request: AIDiagnoseRequest) -> dict:
-        """POST /api/ai/diagnose — 调用AI诊断"""
+        """POST /api/ai/diagnose：调用 AI 诊断。"""
         async with httpx.AsyncClient(timeout=60.0) as client:
             try:
-                resp = await client.post(
-                    f"{self.ai_url}/api/ai/diagnose",
-                    json=request.model_dump(by_alias=True),
-                )
+                resp = await client.post(f"{self.ai_url}/api/ai/diagnose", json=request.model_dump(by_alias=True))
                 resp.raise_for_status()
                 result = resp.json()
                 data = result.get("data", result)
@@ -113,13 +103,10 @@ class ServiceClient:
                 }
 
     async def call_ai_hint(self, request: AIHintRequest) -> dict:
-        """POST /api/ai/hint — 请求下一级提示"""
+        """POST /api/ai/hint：请求下一层提示。"""
         async with httpx.AsyncClient(timeout=60.0) as client:
             try:
-                resp = await client.post(
-                    f"{self.ai_url}/api/ai/hint",
-                    json=request.model_dump(by_alias=True),
-                )
+                resp = await client.post(f"{self.ai_url}/api/ai/hint", json=request.model_dump(by_alias=True))
                 resp.raise_for_status()
                 result = resp.json()
                 data = result.get("data", result)
@@ -135,13 +122,10 @@ class ServiceClient:
                 }
 
     async def call_ai_chat(self, request: AIChatRequest) -> dict:
-        """POST /api/ai/chat — 学生继续追问"""
+        """POST /api/ai/chat：学生继续追问。"""
         async with httpx.AsyncClient(timeout=60.0) as client:
             try:
-                resp = await client.post(
-                    f"{self.ai_url}/api/ai/chat",
-                    json=request.model_dump(by_alias=True),
-                )
+                resp = await client.post(f"{self.ai_url}/api/ai/chat", json=request.model_dump(by_alias=True))
                 resp.raise_for_status()
                 result = resp.json()
                 data = result.get("data", result)
@@ -158,13 +142,10 @@ class ServiceClient:
                 }
 
     async def call_ai_review(self, request: AIReviewRequest) -> dict:
-        """POST /api/ai/review — 请求学习复盘"""
+        """POST /api/ai/review：请求学习复盘。"""
         async with httpx.AsyncClient(timeout=60.0) as client:
             try:
-                resp = await client.post(
-                    f"{self.ai_url}/api/ai/review",
-                    json=request.model_dump(by_alias=True),
-                )
+                resp = await client.post(f"{self.ai_url}/api/ai/review", json=request.model_dump(by_alias=True))
                 resp.raise_for_status()
                 result = resp.json()
                 return result.get("data", result)
@@ -175,10 +156,8 @@ class ServiceClient:
                     "codeSuggestions": [],
                 }
 
-    # ========== 成员五：个性化推荐模块 ==========
-
     async def get_profile(self, student_id: str) -> dict:
-        """GET /api/profiles/{studentId} — 获取能力画像（代理）"""
+        """GET /api/profiles/{studentId}：获取能力画像。"""
         async with httpx.AsyncClient(timeout=10.0) as client:
             try:
                 resp = await client.get(f"{self.rec_url}/api/profiles/{student_id}")
@@ -189,12 +168,10 @@ class ServiceClient:
                 return {}
 
     async def get_recommendations(self, student_id: str) -> dict:
-        """GET /api/recommendations/{studentId} — 获取推荐（代理）"""
+        """GET /api/recommendations/{studentId}：获取推荐。"""
         async with httpx.AsyncClient(timeout=10.0) as client:
             try:
-                resp = await client.get(
-                    f"{self.rec_url}/api/recommendations/{student_id}"
-                )
+                resp = await client.get(f"{self.rec_url}/api/recommendations/{student_id}")
                 resp.raise_for_status()
                 result = resp.json()
                 return result.get("data", result)
@@ -202,12 +179,10 @@ class ServiceClient:
                 return {"recommendations": []}
 
     async def get_teacher_analysis(self, params: dict) -> dict:
-        """GET /api/teacher/analysis — 获取教师端分析（代理）"""
+        """GET /api/teacher/analysis：获取教师端分析。"""
         async with httpx.AsyncClient(timeout=30.0) as client:
             try:
-                resp = await client.get(
-                    f"{self.rec_url}/api/teacher/analysis", params=params
-                )
+                resp = await client.get(f"{self.rec_url}/api/teacher/analysis", params=params)
                 resp.raise_for_status()
                 result = resp.json()
                 return result.get("data", result)
@@ -215,5 +190,4 @@ class ServiceClient:
                 return {}
 
 
-# 全局单例
 service_client = ServiceClient()
