@@ -1,0 +1,76 @@
+﻿{
+    "code":  200,
+    "message":  "success",
+    "data":  {
+                 "id":  "sub_20260729104110_502083",
+                 "submissionId":  "sub_20260729104110_502083",
+                 "status":  "ACCEPTED",
+                 "score":  100,
+                 "passedCount":  2,
+                 "totalCount":  2,
+                 "executionTime":  209,
+                 "memoryUsage":  0.0,
+                 "errorLine":  0,
+                 "errorMessage":  "å\u0085¨é¨æµè¯ç¨ä¾éè¿",
+                 "submittedAt":  "2026-07-29T10:41:10",
+                 "evaluationResult":  {
+                                          "submissionId":  "sub_20260729104110_502083",
+                                          "evaluationStatus":  "ACCEPTED",
+                                          "score":  100,
+                                          "passedCount":  2,
+                                          "totalCount":  2,
+                                          "executionTime":  209,
+                                          "memoryUsage":  0.0,
+                                          "errorLine":  0,
+                                          "errorMessage":  "å\u0085¨é¨æµè¯ç¨ä¾éè¿",
+                                          "actualOutput":  "55",
+                                          "expectedOutput":  "55",
+                                          "possibleErrorType":  "",
+                                          "relatedKnowledgePoints":  [
+
+                                                                     ],
+                                          "testCaseResults":  [
+                                                                  {
+                                                                      "actualOutput":  "55",
+                                                                      "caseId":  "case_001",
+                                                                      "earnedScore":  40,
+                                                                      "executionTimeMs":  101,
+                                                                      "expectedOutput":  "55",
+                                                                      "hidden":  false,
+                                                                      "index":  1,
+                                                                      "input":  "10",
+                                                                      "isHidden":  false,
+                                                                      "score":  40,
+                                                                      "status":  "ACCEPTED",
+                                                                      "stderr":  "",
+                                                                      "id":  "case_001",
+                                                                      "passed":  true
+                                                                  },
+                                                                  {
+                                                                      "caseId":  "case_002",
+                                                                      "earnedScore":  60,
+                                                                      "executionTimeMs":  108,
+                                                                      "hidden":  true,
+                                                                      "index":  2,
+                                                                      "isHidden":  true,
+                                                                      "score":  60,
+                                                                      "status":  "ACCEPTED",
+                                                                      "id":  "case_002",
+                                                                      "passed":  true,
+                                                                      "input":  "",
+                                                                      "expectedOutput":  "",
+                                                                      "actualOutput":  ""
+                                                                  }
+                                                              ]
+                                      },
+                 "aiDiagnosis":  {
+                                     "diagnosis":  "ä½ çä»£ç é»è¾æ¯æ­£ç¡®çï¼è½å¤æåè®¡ç®ä» 1 å° n çæ´æ°åï¼å¹¶ä¸æææµè¯ç¨ä¾é½éè¿äºãè¿è¡¨æä½ å¯¹å¾ªç¯ç»æåè¾¹çæ¡ä»¶ççè§£æ¯æ­£ç¡®çã",
+                                     "hintLevel":  1,
+                                     "hint":  "",
+                                     "question":  "",
+                                     "shouldShowCode":  false,
+                                     "learningSuggestion":  "ä½ å¯ä»¥å°è¯ä½¿ç¨ä¸åçæ¹æ³æ¥è®¡ç®æ´æ°åï¼æ¯å¦ä½¿ç¨æ°å­¦å\u0085¬å¼ n(n+1)/2ï¼æ¯è¾ä¸¤ç§æ¹æ³çæçåå¯è¯»æ§ã"
+                                 }
+             },
+    "timestamp":  "2026-07-29T10:41:14"
+}

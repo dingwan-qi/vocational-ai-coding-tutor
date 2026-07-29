@@ -1,0 +1,57 @@
+﻿{
+    "code":  200,
+    "data":  {
+                 "actualOutput":  "5050",
+                 "errorLine":  0,
+                 "errorMessage":  "",
+                 "evaluationStatus":  "ACCEPTED",
+                 "executionTime":  295,
+                 "expectedOutput":  "5050",
+                 "line":  0,
+                 "memoryUsage":  12.0,
+                 "passedCount":  2,
+                 "possibleErrorType":  "",
+                 "relatedKnowledgePoints":  [
+                                                {
+                                                    "knowledgePointName":  "å¾ªç¯è¾¹ç",
+                                                    "knowledgePointId":  "loop_boundary"
+                                                },
+                                                {
+                                                    "knowledgePointName":  "rangeå½æ°",
+                                                    "knowledgePointId":  "python_range"
+                                                }
+                                            ],
+                 "score":  100,
+                 "status":  "PASSED",
+                 "success":  true,
+                 "testCaseResults":  [
+                                         {
+                                             "caseId":  "case_001",
+                                             "status":  "PASSED",
+                                             "input":  "10\n",
+                                             "expectedOutput":  "55",
+                                             "actualOutput":  "55",
+                                             "score":  50,
+                                             "isHidden":  false,
+                                             "passed":  true,
+                                             "errorMessage":  "",
+                                             "possibleErrorType":  ""
+                                         },
+                                         {
+                                             "caseId":  "case_002",
+                                             "status":  "PASSED",
+                                             "input":  "100\n",
+                                             "expectedOutput":  "5050",
+                                             "actualOutput":  "5050",
+                                             "score":  50,
+                                             "isHidden":  true,
+                                             "passed":  true,
+                                             "errorMessage":  "",
+                                             "possibleErrorType":  ""
+                                         }
+                                     ],
+                 "totalCount":  2
+             },
+    "message":  "success",
+    "timestamp":  "2026-07-28T20:21:00.2497348"
+}

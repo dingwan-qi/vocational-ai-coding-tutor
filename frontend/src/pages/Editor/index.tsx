@@ -101,8 +101,8 @@ export default function EditorPage() {
     setRunning(true);
     try {
       const submission = await submissionService.create({
-        studentId: user.id,
-        taskId: task.id,
+        studentId: String(user.id),
+        taskId: String(task.id),
         taskType: task.taskType,
         language,
         sourceCode: code,
@@ -124,8 +124,8 @@ export default function EditorPage() {
     setSubmitting(true);
     try {
       const submission = await submissionService.create({
-        studentId: user.id,
-        taskId: task.id,
+        studentId: String(user.id),
+        taskId: String(task.id),
         taskType: task.taskType,
         language,
         sourceCode: code,

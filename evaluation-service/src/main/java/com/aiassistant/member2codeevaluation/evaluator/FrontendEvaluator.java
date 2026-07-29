@@ -10,7 +10,7 @@ public class FrontendEvaluator {
     public EvaluationResult evaluate(String language, String code) {
         if (code == null || code.isBlank()) {
             return EvaluationResult.failure(
-                    ErrorType.UNKNOWN_ERROR,
+                    ErrorType.UNKNOWN_KNOWLEDGE_ERROR,
                     "前端代码不能为空",
                     1
             );
@@ -32,7 +32,7 @@ public class FrontendEvaluator {
     private EvaluationResult evaluateHtml(String code) {
         if (count(code, "<div") != count(code, "</div>")) {
             return EvaluationResult.failure(
-                    ErrorType.FORM_VALIDATION_MISSING,
+                    ErrorType.HTML_TAG_SPEC_ERROR,
                     "div标签未正确闭合",
                     1
             );
@@ -40,7 +40,7 @@ public class FrontendEvaluator {
 
         if (count(code, "<p") != count(code, "</p>")) {
             return EvaluationResult.failure(
-                    ErrorType.FORM_VALIDATION_MISSING,
+                    ErrorType.HTML_TAG_SPEC_ERROR,
                     "p标签未正确闭合",
                     1
             );
@@ -52,7 +52,7 @@ public class FrontendEvaluator {
     private EvaluationResult evaluateCss(String code) {
         if (!bracesBalanced(code)) {
             return EvaluationResult.failure(
-                    ErrorType.FORM_VALIDATION_MISSING,
+                    ErrorType.CSS_STYLE_RULE_ERROR,
                     "CSS样式的大括号不匹配",
                     1
             );
@@ -60,7 +60,7 @@ public class FrontendEvaluator {
 
         if (code.contains("colour:")) {
             return EvaluationResult.failure(
-                    ErrorType.FORM_VALIDATION_MISSING,
+                    ErrorType.CSS_STYLE_RULE_ERROR,
                     "CSS属性应使用color而不是colour",
                     1
             );
@@ -73,7 +73,7 @@ public class FrontendEvaluator {
         if (code.contains("while(true)")
                 || code.contains("while (true)")) {
             return EvaluationResult.failure(
-                    ErrorType.FORM_VALIDATION_MISSING,
+                    ErrorType.JS_LOGIC_MISTAKE,
                     "JavaScript中检测到可能无法结束的循环",
                     1
             );
@@ -81,7 +81,7 @@ public class FrontendEvaluator {
 
         if (!bracesBalanced(code)) {
             return EvaluationResult.failure(
-                    ErrorType.FORM_VALIDATION_MISSING,
+                    ErrorType.JS_LOGIC_MISTAKE,
                     "JavaScript代码的大括号不匹配",
                     1
             );
@@ -120,4 +120,3 @@ public class FrontendEvaluator {
         return count == 0;
     }
 }
-

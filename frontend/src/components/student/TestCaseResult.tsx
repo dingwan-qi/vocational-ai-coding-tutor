@@ -7,19 +7,21 @@ interface TestCaseResultProps {
 }
 
 export function TestCaseResult({ result, index }: TestCaseResultProps) {
+  const passed = result.passed ?? ['PASSED', 'ACCEPTED', 'SUCCESS', 'OK'].includes(String(result.status || '').toUpperCase());
+
   return (
     <div className={`rounded-lg border p-4 transition-colors ${
-      result.passed
+      passed
         ? 'border-green-200 bg-green-50/50'
         : 'border-red-200 bg-red-50/50'
     }`}>
       <div className="flex items-center gap-2 mb-2">
-        {result.passed ? (
+        {passed ? (
           <Check size={16} className="text-green-500" />
         ) : (
           <X size={16} className="text-red-500" />
         )}
-        <span className={`text-sm font-medium ${result.passed ? 'text-green-700' : 'text-red-700'}`}>
+        <span className={`text-sm font-medium ${passed ? 'text-green-700' : 'text-red-700'}`}>
           测试用例 #{index + 1}
         </span>
         {result.score !== undefined && (
@@ -47,7 +49,7 @@ export function TestCaseResult({ result, index }: TestCaseResultProps) {
           <div>
             <span className="text-navy-400 text-xs">实际输出：</span>
             <code className={`px-1.5 py-0.5 rounded text-xs ${
-              result.passed ? 'text-green-700 bg-green-100' : 'text-red-700 bg-red-100'
+              passed ? 'text-green-700 bg-green-100' : 'text-red-700 bg-red-100'
             }`}>{result.actualOutput || '(无输出)'}</code>
           </div>
         </div>

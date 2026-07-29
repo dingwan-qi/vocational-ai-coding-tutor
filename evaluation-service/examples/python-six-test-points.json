@@ -1,0 +1,50 @@
+{
+  "language": "python",
+  "code": "n=int(input())\nprint(sum(range(1,n+1)))",
+  "timeLimitMs": 3000,
+  "memoryLimitMb": 128,
+  "testCases": [
+    {
+      "name": "题目样例",
+      "input": "10\n",
+      "expectedOutput": "55",
+      "score": 15,
+      "isHidden": false
+    },
+    {
+      "name": "普通输入",
+      "input": "5\n",
+      "expectedOutput": "15",
+      "score": 15,
+      "isHidden": false
+    },
+    {
+      "name": "最小边界",
+      "input": "1\n",
+      "expectedOutput": "1",
+      "score": 15,
+      "isHidden": true
+    },
+    {
+      "name": "相邻边界",
+      "input": "2\n",
+      "expectedOutput": "3",
+      "score": 15,
+      "isHidden": true
+    },
+    {
+      "name": "较大输入",
+      "input": "20\n",
+      "expectedOutput": "210",
+      "score": 20,
+      "isHidden": true
+    },
+    {
+      "name": "大数输入",
+      "input": "1000\n",
+      "expectedOutput": "500500",
+      "score": 20,
+      "isHidden": true
+    }
+  ]
+}

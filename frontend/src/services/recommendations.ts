@@ -1,8 +1,13 @@
 import { get } from './request';
 import type { RecommendedTask } from '@/types/models';
 
+interface RecommendationResponse {
+  recommendations?: RecommendedTask[];
+}
+
 export const recommendationService = {
-  list(studentId: string) {
-    return get<RecommendedTask[]>(`/recommendations/${studentId}`);
+  async list(studentId: string) {
+    const result = await get<RecommendedTask[] | RecommendationResponse>(`/recommendations/${studentId}`);
+    return Array.isArray(result) ? result : result.recommendations || [];
   },
 };

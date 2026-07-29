@@ -1,5 +1,5 @@
-import { useEffect, useState, useRef, type FormEvent } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState, useRef, type FormEvent } from 'react';
+import { useParams } from 'react-router-dom';
 import { Card } from '@/components/common/Card';
 import { Button } from '@/components/common/Button';
 import { Input } from '@/components/common/Input';
@@ -9,16 +9,41 @@ import { Avatar } from '@/components/common/Avatar';
 import { HintCard } from '@/components/student/HintCard';
 import { useAuthStore } from '@/stores/authStore';
 import { aiService } from '@/services/ai';
-import { submissionService } from '@/services/submissions';
 import type { ChatMessage, AIDiagnosis } from '@/types/models';
-import { HintLevel } from '@/types/enums';
-import { MessageSquare, Send, Sparkles, ArrowLeft } from 'lucide-react';
+import { MessageSquare, Send, Sparkles } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+function mergeMessages(localMessages: ChatMessage[], remoteMessages: ChatMessage[]) {
+  const seen = new Set<string>();
+  return [...localMessages, ...remoteMessages]
+    .filter((msg) => {
+      const key = `${msg.role}|${msg.timestamp}|${msg.content}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+}
+
+function readSavedMessages(key: string): ChatMessage[] {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((msg) => !String(msg?.content || '').includes('???'))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveMessages(key: string, messages: ChatMessage[]) {
+  localStorage.setItem(key, JSON.stringify(messages.slice(-80)));
+}
+
 export default function AIAssistantPage() {
   const { submissionId } = useParams<{ submissionId?: string }>();
-  const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -27,6 +52,11 @@ export default function AIAssistantPage() {
   const [diagnosis, setDiagnosis] = useState<AIDiagnosis | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  const storageKey = useMemo(
+    () => `ai_chat_history_${user?.id || 'guest'}_${submissionId || 'general'}`,
+    [submissionId, user?.id],
+  );
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
@@ -34,50 +64,63 @@ export default function AIAssistantPage() {
   useEffect(() => {
     async function load() {
       setInitialLoading(true);
+      const localMessages = readSavedMessages(storageKey);
+      setMessages(localMessages);
+
       try {
-        // 加载对话历史
+        let nextMessages = localMessages;
         if (user?.id) {
-          const history = await aiService.getHistory(user.id);
-          if (history && history.length > 0) {
-            setMessages(history);
-          }
+          const history = await aiService.getHistory(user.id, submissionId).catch(() => []);
+          nextMessages = mergeMessages(localMessages, history || []);
         }
-        // 加载诊断
+
         if (submissionId) {
           const diag = await aiService.getDiagnosis(submissionId).catch(() => null);
           if (diag) {
             setDiagnosis(diag);
-            if (messages.length === 0) {
-              setMessages([{
-                id: 'diag-' + diag.id,
-                role: 'assistant',
-                content: `## ${diag.diagnosis}\n\n${diag.question ? `💡 **${diag.question}**` : ''}\n\n${diag.hint}`,
-                hintLevel: diag.hintLevel,
-                knowledgePoints: diag.knowledgePoints as Array<{ knowledgePointId: string; knowledgePointName: string }>,
-                timestamp: diag.createdAt,
-              }]);
+            const hasDiagnosis = nextMessages.some((msg) => msg.id === `diag-${diag.id}`);
+            if (!hasDiagnosis) {
+              nextMessages = mergeMessages(nextMessages, [
+                {
+                  id: `diag-${diag.id}`,
+                  role: 'assistant',
+                  content: `## ${diag.diagnosis}\n\n${diag.question ? `**思考问题：** ${diag.question}` : ''}\n\n${diag.hint}`,
+                  hintLevel: diag.hintLevel,
+                  knowledgePoints: diag.knowledgePoints,
+                  timestamp: diag.createdAt,
+                },
+              ]);
             }
           }
         }
+
+        setMessages(nextMessages);
+        saveMessages(storageKey, nextMessages);
       } finally {
         setInitialLoading(false);
       }
     }
     load();
-  }, [submissionId, user?.id]);
+  }, [storageKey, submissionId, user?.id]);
+
+  function appendAndSave(next: ChatMessage[]) {
+    setMessages(next);
+    saveMessages(storageKey, next);
+  }
 
   async function handleSend(e: FormEvent) {
     e.preventDefault();
     if (!input.trim() || !user) return;
 
     const studentMsg: ChatMessage = {
-      id: Date.now().toString(36),
+      id: `student-${Date.now().toString(36)}`,
       role: 'student',
       content: input.trim(),
       timestamp: new Date().toISOString(),
     };
 
-    setMessages((prev) => [...prev, studentMsg]);
+    const withStudent = [...messages, studentMsg];
+    appendAndSave(withStudent);
     setInput('');
     setLoading(true);
 
@@ -88,12 +131,12 @@ export default function AIAssistantPage() {
         message: studentMsg.content,
         currentHintLevel: diagnosis?.hintLevel,
       });
-      setMessages((prev) => [...prev, reply]);
+      appendAndSave([...withStudent, reply]);
     } catch {
-      setMessages((prev) => [...prev, {
-        id: 'err-' + Date.now().toString(36),
+      appendAndSave([...withStudent, {
+        id: `err-${Date.now().toString(36)}`,
         role: 'assistant',
-        content: '抱歉，AI 服务暂时不可用，请稍后重试。',
+        content: '抱歉，AI 服务暂时不可用。你可以把题目、代码和错误信息一起发给我，我会继续帮你排查。',
         timestamp: new Date().toISOString(),
       }]);
     } finally {
@@ -103,22 +146,20 @@ export default function AIAssistantPage() {
 
   return (
     <div className="space-y-4 h-[calc(100vh-9rem)] flex flex-col max-w-3xl mx-auto">
-      {/* 头部 */}
       <Card padding="md" className="!p-4 flex items-center gap-3">
         <Sparkles size={20} className="text-gold-500" />
         <h1 className="font-display text-navy-800">AI 编程助教</h1>
-        <span className="text-xs text-navy-400 ml-auto">分层提示 · 逐步引导 · 不直接给答案</span>
+        <span className="text-xs text-navy-400 ml-auto">分层提示 · 持续追问 · 按用户保存记录</span>
       </Card>
 
-      {/* 消息列表 */}
       <div className="flex-1 overflow-y-auto space-y-4 min-h-0 pr-1">
         {initialLoading ? (
           <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>
         ) : messages.length === 0 ? (
           <EmptyState
             icon={<MessageSquare size={48} strokeWidth={1.5} className="text-navy-300" />}
-            title="开始AI对话"
-            description="提交代码后，AI助教将帮你分析错误并提供分层提示"
+            title="开始 AI 对话"
+            description="提交代码后，AI助教会结合测评结果分析错误；普通提问也会按当前用户保存记录。"
           />
         ) : (
           messages.map((msg) => (
@@ -160,7 +201,6 @@ export default function AIAssistantPage() {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* 输入框 */}
       <form onSubmit={handleSend} className="flex gap-3">
         <Input
           placeholder="向AI助教提问..."

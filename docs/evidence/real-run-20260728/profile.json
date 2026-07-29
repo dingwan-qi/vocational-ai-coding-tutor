@@ -1,0 +1,106 @@
+﻿{
+    "code":  200,
+    "message":  "success",
+    "data":  {
+                 "studentId":  "5",
+                 "overallLevel":  "beginner",
+                 "overallScore":  31,
+                 "knowledgeMastery":  [
+                                          {
+                                              "knowledgePoint":  "å­ç¬¦ä¸²",
+                                              "mastery":  0,
+                                              "correctRate":  0,
+                                              "hintCount":  0,
+                                              "errorCount":  1,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          },
+                                          {
+                                              "knowledgePoint":  "å\u0085ç½®å½æ°",
+                                              "mastery":  0,
+                                              "correctRate":  0,
+                                              "hintCount":  0,
+                                              "errorCount":  1,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          },
+                                          {
+                                              "knowledgePoint":  "æ¡ä»¶å¤æ­",
+                                              "mastery":  5,
+                                              "correctRate":  0,
+                                              "hintCount":  0,
+                                              "errorCount":  11,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          },
+                                          {
+                                              "knowledgePoint":  "åè¡¨éå",
+                                              "mastery":  5,
+                                              "correctRate":  0,
+                                              "hintCount":  0,
+                                              "errorCount":  6,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          },
+                                          {
+                                              "knowledgePoint":  "æå¤§å¼æ¥æ¾",
+                                              "mastery":  10,
+                                              "correctRate":  0,
+                                              "hintCount":  0,
+                                              "errorCount":  3,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          },
+                                          {
+                                              "knowledgePoint":  "å¾ªç¯è¾¹ç",
+                                              "mastery":  31,
+                                              "correctRate":  25,
+                                              "hintCount":  0,
+                                              "errorCount":  52,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          },
+                                          {
+                                              "knowledgePoint":  "rangeå½æ°",
+                                              "mastery":  33,
+                                              "correctRate":  27,
+                                              "hintCount":  0,
+                                              "errorCount":  47,
+                                              "lastPracticed":  "2026-07-28T19:55:56"
+                                          }
+                                      ],
+                 "abilityDimensions":  [
+                                           {
+                                               "dimension":  "programming",
+                                               "score":  31,
+                                               "label":  "ç¼ç¨åºç¡"
+                                           },
+                                           {
+                                               "dimension":  "database",
+                                               "score":  23,
+                                               "label":  "æ°æ®åº"
+                                           },
+                                           {
+                                               "dimension":  "frontend",
+                                               "score":  19,
+                                               "label":  "åç«¯å¼å"
+                                           },
+                                           {
+                                               "dimension":  "backend",
+                                               "score":  21,
+                                               "label":  "åç«¯æ¥å£"
+                                           },
+                                           {
+                                               "dimension":  "debugging",
+                                               "score":  28,
+                                               "label":  "è°è¯è½å"
+                                           },
+                                           {
+                                               "dimension":  "independentProblemSolving",
+                                               "score":  25,
+                                               "label":  "ç¬ç«è§£é¢"
+                                           }
+                                       ],
+                 "totalSubmissions":  69,
+                 "acceptedSubmissions":  17,
+                 "acceptedRate":  24.6,
+                 "avgAttempts":  11.5,
+                 "learningHours":  8.3,
+                 "updatedAt":  "2026-07-28T19:55:56"
+             },
+    "timestamp":  "2026-07-28T20:21:01"
+}

@@ -1,0 +1,284 @@
+{
+  "generatedAt": "2026-07-29T01:51:38.908Z",
+  "total": 23,
+  "passed": 23,
+  "failed": [],
+  "cases": [
+    {
+      "name": "java_correct",
+      "ok": true,
+      "observed": {
+        "status": "ACCEPTED",
+        "score": 100,
+        "passed": 2,
+        "total": 2,
+        "errorType": "",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_compile_error",
+      "ok": true,
+      "observed": {
+        "status": "COMPILE_ERROR",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "COMPILE_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_runtime_error",
+      "ok": true,
+      "observed": {
+        "status": "RUNTIME_ERROR",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "RUNTIME_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_array_oob",
+      "ok": true,
+      "observed": {
+        "status": "RUNTIME_ERROR",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "RUNTIME_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_wrong_answer",
+      "ok": true,
+      "observed": {
+        "status": "WRONG_ANSWER",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_timeout",
+      "ok": true,
+      "observed": {
+        "status": "TIME_LIMIT_EXCEEDED",
+        "score": 0,
+        "passed": 0,
+        "total": 1,
+        "errorType": "TIME_LIMIT_EXCEEDED",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_partial",
+      "ok": true,
+      "observed": {
+        "status": "PARTIAL_ACCEPTED",
+        "score": 50,
+        "passed": 1,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "java_hidden_failure_safe",
+      "ok": true,
+      "observed": {
+        "status": "PARTIAL_ACCEPTED",
+        "score": 50,
+        "passed": 1,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_correct",
+      "ok": true,
+      "observed": {
+        "status": "ACCEPTED",
+        "score": 100,
+        "passed": 2,
+        "total": 2,
+        "errorType": "",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_syntax_error",
+      "ok": true,
+      "observed": {
+        "status": "COMPILE_ERROR",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "COMPILE_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_runtime_error",
+      "ok": true,
+      "observed": {
+        "status": "RUNTIME_ERROR",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "RUNTIME_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_wrong_answer",
+      "ok": true,
+      "observed": {
+        "status": "WRONG_ANSWER",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "LOOP_BOUNDARY_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_timeout",
+      "ok": true,
+      "observed": {
+        "status": "TIME_LIMIT_EXCEEDED",
+        "score": 0,
+        "passed": 0,
+        "total": 1,
+        "errorType": "TIME_LIMIT_EXCEEDED",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_partial",
+      "ok": true,
+      "observed": {
+        "status": "PARTIAL_ACCEPTED",
+        "score": 50,
+        "passed": 1,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_dangerous_module",
+      "ok": true,
+      "observed": {
+        "status": "SECURITY_VIOLATION",
+        "score": 0,
+        "passed": 0,
+        "total": 0,
+        "errorType": "SECURITY_VIOLATION",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "python_hidden_failure_safe",
+      "ok": true,
+      "observed": {
+        "status": "PARTIAL_ACCEPTED",
+        "score": 50,
+        "passed": 1,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_correct",
+      "ok": true,
+      "observed": {
+        "status": "ACCEPTED",
+        "score": 100,
+        "passed": 2,
+        "total": 2,
+        "errorType": "",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_syntax_error",
+      "ok": true,
+      "observed": {
+        "status": "RUNTIME_ERROR",
+        "score": 0,
+        "passed": 0,
+        "total": 2,
+        "errorType": "SQL_EXECUTION_ERROR",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_where_wrong",
+      "ok": true,
+      "observed": {
+        "status": "PARTIAL_ACCEPTED",
+        "score": 50,
+        "passed": 1,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_empty_result",
+      "ok": true,
+      "observed": {
+        "status": "ACCEPTED",
+        "score": 100,
+        "passed": 1,
+        "total": 1,
+        "errorType": "",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_multi_dataset",
+      "ok": true,
+      "observed": {
+        "status": "ACCEPTED",
+        "score": 100,
+        "passed": 2,
+        "total": 2,
+        "errorType": "",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_order_wrong",
+      "ok": true,
+      "observed": {
+        "status": "WRONG_ANSWER",
+        "score": 0,
+        "passed": 0,
+        "total": 1,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    },
+    {
+      "name": "sql_hidden_failure_safe",
+      "ok": true,
+      "observed": {
+        "status": "PARTIAL_ACCEPTED",
+        "score": 50,
+        "passed": 1,
+        "total": 2,
+        "errorType": "WRONG_ANSWER",
+        "hiddenSafe": true
+      }
+    }
+  ]
+}

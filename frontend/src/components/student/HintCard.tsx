@@ -39,10 +39,10 @@ export function HintCard({ hint, hintLevel, question, knowledgePoints, onRequest
       </div>
 
       {question && (
-        <p className="text-sm text-navy-700 font-medium mb-2">💡 {question}</p>
+        <p className="text-sm text-navy-700 font-medium mb-2">提示问题：{question}</p>
       )}
 
-      <p className="text-sm text-navy-600 leading-relaxed mb-2">{hint}</p>
+      {hint && <p className="text-sm text-navy-600 leading-relaxed mb-2">{hint}</p>}
 
       {knowledgePoints && knowledgePoints.length > 0 && (
         <div className="flex gap-1.5 flex-wrap mt-3">

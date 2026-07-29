@@ -16,6 +16,7 @@ const TaskDetail = lazy(() => import('@/pages/Tasks/TaskDetail'));
 const Editor = lazy(() => import('@/pages/Editor'));
 const SubmissionResult = lazy(() => import('@/pages/SubmissionResult'));
 const AIAssistant = lazy(() => import('@/pages/AIAssistant'));
+const AgentDemo = lazy(() => import('@/pages/AgentDemo'));
 const Profile = lazy(() => import('@/pages/Profile'));
 const ErrorBook = lazy(() => import('@/pages/ErrorBook'));
 const Resources = lazy(() => import('@/pages/Resources'));
@@ -72,6 +73,7 @@ export default function AppRouter() {
             <Route path="/submissions/:id" element={<SubmissionResult />} />
             <Route path="/ai-assistant" element={<AIAssistant />} />
             <Route path="/ai-assistant/:submissionId" element={<AIAssistant />} />
+            <Route path="/agents" element={<AgentDemo />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/error-book" element={<ErrorBook />} />
             <Route path="/resources" element={<Resources />} />

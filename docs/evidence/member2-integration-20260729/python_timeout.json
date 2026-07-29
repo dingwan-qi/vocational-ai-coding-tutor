@@ -1,0 +1,72 @@
+{
+  "name": "python_timeout",
+  "request": {
+    "language": "python",
+    "sourceCode": "while True:\n    pass",
+    "testCases": [
+      {
+        "caseId": "timeout",
+        "input": "",
+        "expectedOutput": "",
+        "score": 100,
+        "isHidden": false
+      }
+    ],
+    "timeLimit": 500
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "actualOutput": "",
+      "errorLine": 0,
+      "errorMessage": "第1个测试用例运行超时；其余测试用例已继续测评",
+      "errorType": "TIME_LIMIT_EXCEEDED",
+      "evaluationStatus": "TIME_LIMIT_EXCEEDED",
+      "executionTime": 515,
+      "executionTimeMs": 515,
+      "expectedOutput": "",
+      "line": 0,
+      "message": "第1个测试用例运行超时；其余测试用例已继续测评",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "TIME_LIMIT_EXCEEDED",
+      "score": 0,
+      "status": "FAILED",
+      "stderr": "",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "",
+          "caseId": "timeout",
+          "earnedScore": 0,
+          "executionTimeMs": 515,
+          "expectedOutput": "",
+          "hidden": false,
+          "index": 1,
+          "input": "",
+          "isHidden": false,
+          "score": 100,
+          "status": "TIME_LIMIT_EXCEEDED",
+          "stderr": ""
+        }
+      ],
+      "totalCount": 1,
+      "totalTestCases": 1
+    },
+    "timestamp": "2026-07-29T01:51:37.618979800Z"
+  },
+  "observed": {
+    "status": "TIME_LIMIT_EXCEEDED",
+    "score": 0,
+    "passed": 0,
+    "total": 1,
+    "errorType": "TIME_LIMIT_EXCEEDED",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "TIME_LIMIT_EXCEEDED"
+  },
+  "ok": true
+}

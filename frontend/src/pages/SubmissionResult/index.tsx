@@ -114,7 +114,7 @@ export default function SubmissionResultPage() {
                     </span>
                   )}
                 </div>
-                {evaluation.errorMessage && (
+                {!isAccepted && evaluation.errorMessage && (
                   <div className="flex items-start gap-2 p-3 bg-red-50 rounded-lg text-sm text-red-600">
                     <AlertCircle size={16} className="shrink-0 mt-0.5" />
                     <div>

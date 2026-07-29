@@ -1,16 +1,17 @@
-import { NavLink, useLocation } from 'react-router-dom';
+﻿import { NavLink, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard, BookOpen, Code2, MessageSquare,
+  LayoutDashboard, BookOpen, Code2, MessageSquare, GitBranch,
   User, BookX, FolderOpen, ChevronLeft,
 } from 'lucide-react';
 import { useAppStore } from '@/stores/appStore';
 import { useIsMobile } from '@/hooks/useMediaQuery';
 
 const menuItems = [
-  { path: '/', label: '学习仪表板', icon: LayoutDashboard },
+  { path: '/', label: '学习仪表盘', icon: LayoutDashboard },
   { path: '/courses', label: '课程中心', icon: BookOpen },
   { path: '/tasks', label: '任务列表', icon: Code2 },
-  { path: '/ai-assistant', label: 'AI 助手', icon: MessageSquare },
+  { path: '/ai-assistant', label: 'AI助手', icon: MessageSquare },
+  { path: '/agents', label: '多Agent演示', icon: GitBranch },
   { path: '/profile', label: '学习画像', icon: User },
   { path: '/error-book', label: '错题本', icon: BookX },
   { path: '/resources', label: '资源中心', icon: FolderOpen },
@@ -24,7 +25,7 @@ export function Sidebar() {
 
   return (
     <>
-      {/* 移动端遮罩 */}
+      {/* 绉诲姩绔伄缃?*/}
       {isMobile && sidebarOpen && (
         <div className="fixed inset-0 bg-black/40 z-40" onClick={() => setSidebarOpen(false)} />
       )}
@@ -36,7 +37,7 @@ export function Sidebar() {
           ${isMobile ? 'w-64 shadow-2xl' : sidebarOpen ? 'w-64' : 'w-0 lg:w-20'}
         `}
       >
-        {/* 折叠按钮 */}
+        {/* 鎶樺彔鎸夐挳 */}
         {!isMobile && (
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}

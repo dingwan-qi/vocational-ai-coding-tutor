@@ -1,12 +1,12 @@
-import type { TaskType, Language, EvaluationStatus, Difficulty, StudentLevel, HintLevel, ErrorType, SubmitType } from './enums';
+﻿import type { TaskType, Language, EvaluationStatus, Difficulty, StudentLevel, HintLevel, ErrorType, SubmitType } from './enums';
 
-// ── 知识点（成员五标准：ID + 名称） ──
+// 鈹€鈹€ 鐭ヨ瘑鐐癸紙鎴愬憳浜旀爣鍑嗭細ID + 鍚嶇О锛?鈹€鈹€
 export interface KnowledgePoint {
   knowledgePointId: string;
   knowledgePointName: string;
 }
 
-// ── 用户 ──
+// 鈹€鈹€ 鐢ㄦ埛 鈹€鈹€
 export interface User {
   id: string;
   name: string;
@@ -16,7 +16,7 @@ export interface User {
   createdAt?: string;
 }
 
-// ── 课程 ──
+// 鈹€鈹€ 璇剧▼ 鈹€鈹€
 export interface Course {
   id: string;
   name: string;
@@ -29,7 +29,7 @@ export interface Course {
   createdAt: string;
 }
 
-// ── 任务 ──
+// 鈹€鈹€ 浠诲姟 鈹€鈹€
 export interface Task {
   id: string;
   courseId: string;
@@ -40,25 +40,25 @@ export interface Task {
   language: Language;
   difficulty: Difficulty;
   knowledgePoints: KnowledgePoint[];
-  timeLimit: number;       // 毫秒
+  timeLimit: number;       // 姣
   memoryLimit: number;     // MB
   testCaseCount: number;
   testCases?: TestCase[];
-  template?: string;        // 代码模板
+  template?: string;        // 浠ｇ爜妯℃澘
   createdAt: string;
 }
 
-// ── 测试用例（成员五标准：caseId/input/expectedOutput/score/isHidden） ──
+// 鈹€鈹€ 娴嬭瘯鐢ㄤ緥锛堟垚鍛樹簲鏍囧噯锛歝aseId/input/expectedOutput/score/isHidden锛?鈹€鈹€
 export interface TestCase {
-  caseId: string;          // 成员五标准字段
-  id?: string;             // 兼容旧字段
+  caseId: string;          // 鎴愬憳浜旀爣鍑嗗瓧娈?
+  id?: string;             // 鍏煎鏃у瓧娈?
   input: string;
   expectedOutput: string;
-  score: number;           // 0-100，同一题总分100（成员五新增）
+  score: number;           // 0-100锛屽悓涓€棰樻€诲垎100锛堟垚鍛樹簲鏂板锛?
   isHidden: boolean;
 }
 
-// ── 提交记录 ──
+// 鈹€鈹€ 鎻愪氦璁板綍 鈹€鈹€
 export interface Submission {
   id: string;
   studentId: string;
@@ -76,7 +76,7 @@ export interface Submission {
   submittedAt: string;
 }
 
-// ── 测评结果 ──
+// 鈹€鈹€ 娴嬭瘎缁撴灉 鈹€鈹€
 export interface EvaluationResult {
   submissionId: string;
   evaluationStatus: EvaluationStatus;
@@ -92,25 +92,26 @@ export interface EvaluationResult {
   possibleErrorType?: ErrorType;
   relatedKnowledgePoints: string[];
   testCaseResults: TestCaseResult[];
-  // SQL 扩展
+  // SQL 鎵╁睍
   expectedColumns?: string[];
   actualColumns?: string[];
   expectedRowCount?: number;
   actualRowCount?: number;
-  // 前端扩展
+  // 鍓嶇鎵╁睍
   checks?: FrontendCheck[];
-  // 后端扩展
+  // 鍚庣鎵╁睍
   apiResults?: ApiCheckResult[];
 }
 
 export interface TestCaseResult {
-  caseId: string;          // 成员五标准字段
-  id?: string;             // 兼容旧字段
+  caseId: string;          // 鎴愬憳浜旀爣鍑嗗瓧娈?
+  id?: string;             // 鍏煎鏃у瓧娈?
   input: string;
   expectedOutput: string;
   actualOutput: string;
-  score?: number;          // 成员五新增：该用例得分
-  passed: boolean;
+  score?: number;          // 鎴愬憳浜旀柊澧烇細璇ョ敤渚嬪緱鍒?
+  passed?: boolean;
+  status?: string;
   isHidden: boolean;
 }
 
@@ -130,7 +131,7 @@ export interface ApiCheckResult {
   scenario: string;
 }
 
-// ── AI 诊断 ──
+// 鈹€鈹€ AI 璇婃柇 鈹€鈹€
 export interface AIDiagnosis {
   id: string;
   submissionId: string;
@@ -146,7 +147,7 @@ export interface AIDiagnosis {
   createdAt: string;
 }
 
-// ── AI 对话消息 ──
+// 鈹€鈹€ AI 瀵硅瘽娑堟伅 鈹€鈹€
 export interface ChatMessage {
   id: string;
   role: 'student' | 'assistant';
@@ -156,7 +157,7 @@ export interface ChatMessage {
   timestamp: string;
 }
 
-// ── AI 学习复盘 ──
+// 鈹€鈹€ AI 瀛︿範澶嶇洏 鈹€鈹€
 export interface LearningReview {
   submissionId: string;
   summary: string;
@@ -166,7 +167,7 @@ export interface LearningReview {
   nextSteps: string[];
 }
 
-// ── 能力画像 ──
+// 鈹€鈹€ 鑳藉姏鐢诲儚 鈹€鈹€
 export interface StudentProfile {
   studentId: string;
   overallLevel: StudentLevel;
@@ -174,6 +175,7 @@ export interface StudentProfile {
   knowledgeMastery: KnowledgeMastery[];
   abilityDimensions: AbilityDimension[];
   totalSubmissions: number;
+  acceptedSubmissions: number;
   acceptedRate: number;
   avgAttempts: number;
   learningHours: number;
@@ -195,7 +197,7 @@ export interface AbilityDimension {
   label: string;
 }
 
-// ── 推荐任务 ──
+// 鈹€鈹€ 鎺ㄨ崘浠诲姟 鈹€鈹€
 export interface RecommendedTask {
   taskId: string;
   title: string;
@@ -206,7 +208,7 @@ export interface RecommendedTask {
   priority: number;
 }
 
-// ── 学习资源 ──
+// 鈹€鈹€ 瀛︿範璧勬簮 鈹€鈹€
 export interface Resource {
   id: string;
   courseId: string;
@@ -219,7 +221,7 @@ export interface Resource {
   createdAt: string;
 }
 
-// ── 分页 ──
+// 鈹€鈹€ 鍒嗛〉 鈹€鈹€
 export interface PaginatedResult<T> {
   items: T[];
   total: number;

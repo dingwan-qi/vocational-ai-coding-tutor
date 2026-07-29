@@ -1,0 +1,279 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "session": {
+      "sessionId": "agent_session_f069a47d82dd",
+      "studentId": "5",
+      "codeVersion": 2,
+      "currentHintLevel": 1,
+      "createdAt": "2026-07-29T09:28:53",
+      "updatedAt": "2026-07-29T09:28:53"
+    },
+    "intent": "REQUEST_HINT",
+    "agentPlan": [
+      "CodeEvaluationAgent",
+      "RetrievalAgent",
+      "AnalysisTutorAgent"
+    ],
+    "agentTrace": [
+      {
+        "traceId": "trace_f2c604550fa7",
+        "agentName": "InteractionAgent",
+        "action": "identify_intent_and_normalize_request",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T09:28:53",
+        "finishedAt": "2026-07-29T09:28:53",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.REQUEST_HINT, codeVersion=2",
+        "outputSummary": "intent=AgentIntent.REQUEST_HINT",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_14bfd85c9f3c",
+        "agentName": "ControllerAgent",
+        "action": "build_dynamic_agent_plan",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T09:28:53",
+        "finishedAt": "2026-07-29T09:28:53",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.REQUEST_HINT, codeVersion=2",
+        "outputSummary": "CodeEvaluationAgent -> RetrievalAgent -> AnalysisTutorAgent",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_807883f490e2",
+        "agentName": "CodeEvaluationAgent",
+        "action": "run_code_and_verify_test_cases",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T09:28:53",
+        "finishedAt": "2026-07-29T09:28:53",
+        "durationMs": 443,
+        "inputSummary": "intent=AgentIntent.REQUEST_HINT, codeVersion=2",
+        "outputSummary": "status=COMPILE_ERROR, score=0",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_91237932cc14",
+        "agentName": "RetrievalAgent",
+        "action": "retrieve_knowledge_and_recommend_tasks",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T09:28:53",
+        "finishedAt": "2026-07-29T09:28:53",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.REQUEST_HINT, codeVersion=2",
+        "outputSummary": "retrieved=5",
+        "retryCount": 0,
+        "errorMessage": null
+      },
+      {
+        "traceId": "trace_4dd333fc7e0a",
+        "agentName": "AnalysisTutorAgent",
+        "action": "analyze_and_generate_guided_response",
+        "status": "SUCCESS",
+        "startedAt": "2026-07-29T09:28:53",
+        "finishedAt": "2026-07-29T09:28:53",
+        "durationMs": 0,
+        "inputSummary": "intent=AgentIntent.REQUEST_HINT, codeVersion=2",
+        "outputSummary": "hintLevel=1, showCode=False",
+        "retryCount": 0,
+        "errorMessage": null
+      }
+    ],
+    "evaluationResult": {
+      "actualOutput": "",
+      "errorLine": 1,
+      "errorMessage": "File \"C:\\Users\\lnovo\\AppData\\Local\\Temp\\member2-python-12610057753554521872.py\", line 14\r\n    if score > 85\r\n                 ^\r\nSyntaxError: expected ':'",
+      "errorType": "COMPILE_ERROR",
+      "evaluationStatus": "COMPILE_ERROR",
+      "executionTime": 199,
+      "expectedOutput": "78.00\n100\n4\n3\n100 86 85 60 59",
+      "line": 1,
+      "memoryUsage": 12,
+      "message": "File \"C:\\Users\\lnovo\\AppData\\Local\\Temp\\member2-python-12610057753554521872.py\", line 14\r\n    if score > 85\r\n                 ^\r\nSyntaxError: expected ':'",
+      "passedCount": 0,
+      "possibleErrorType": "COMPILE_ERROR",
+      "relatedKnowledgePoints": [
+        {
+          "knowledgePointId": "loop_boundary",
+          "knowledgePointName": "循环边界"
+        },
+        {
+          "knowledgePointId": "python_range",
+          "knowledgePointName": "range函数"
+        }
+      ],
+      "score": 0,
+      "status": "FAILED",
+      "success": false,
+      "testCaseResults": [
+        {
+          "caseId": "public_normal",
+          "status": "COMPILE_ERROR",
+          "input": "5\n59 60 85 86 100\n",
+          "expectedOutput": "78.00\n100\n4\n3\n100 86 85 60 59",
+          "actualOutput": "",
+          "score": 0,
+          "isHidden": false,
+          "passed": false,
+          "errorMessage": "File \"C:\\Users\\lnovo\\AppData\\Local\\Temp\\member2-python-12610057753554521872.py\", line 14\r\n    if score > 85\r\n                 ^\r\nSyntaxError: expected ':'",
+          "possibleErrorType": "COMPILE_ERROR"
+        }
+      ],
+      "totalCount": 1,
+      "securityPolicy": {
+        "timeoutMs": 2000,
+        "memoryLimitMb": 128,
+        "tempDirectory": true,
+        "cleanupAfterRun": true,
+        "networkBlockedInProduction": "Docker sandbox or restricted runner is required for formal deployment.",
+        "outputComparedWithTests": true
+      }
+    },
+    "retrievedKnowledge": [
+      {
+        "knowledgeId": "python_syntax_colon",
+        "title": "Python if/for/while 语句需要冒号",
+        "topic": "Python语法",
+        "content": "Python 的 if、for、while、def 等语句行尾必须写冒号。缺少冒号会在运行前触发 SyntaxError。",
+        "source": "local-rag://python_syntax_colon",
+        "similarity": 0.629
+      },
+      {
+        "knowledgeId": "average_divisor",
+        "title": "平均值应除以真实数量",
+        "topic": "调试方法",
+        "content": "计算平均值时，总和应除以数据个数 n。除以 n-1 会让结果偏大，单个学生时还会除零。",
+        "source": "local-rag://average_divisor",
+        "similarity": 0.569
+      },
+      {
+        "knowledgeId": "boundary_ge",
+        "title": "边界条件要确认是否包含等于",
+        "topic": "循环和条件",
+        "content": "题目写“大于等于”时，条件应使用 >=。如果写成 >，刚好等于边界值的数据会被漏掉。",
+        "source": "local-rag://boundary_ge",
+        "similarity": 0.463
+      },
+      {
+        "knowledgeId": "list_sort_none",
+        "title": "list.sort 会原地排序并返回 None",
+        "topic": "列表与字符串",
+        "content": "list.sort(reverse=True) 会修改原列表并返回 None。如果需要得到排序后的列表，可以使用 sorted(scores, reverse=True)。",
+        "source": "local-rag://list_sort_none",
+        "similarity": 0.43
+      },
+      {
+        "knowledgeId": "python_range",
+        "title": "range 右边界不包含",
+        "topic": "循环和条件",
+        "content": "range(1, n) 会生成 1 到 n-1，不包含 n。要包含 n，通常写 range(1, n + 1)。",
+        "source": "local-rag://python_range",
+        "similarity": 0.261
+      }
+    ],
+    "aiHint": {
+      "title": "多Agent辅导结果",
+      "diagnosis": "测评状态：COMPILE_ERROR；可能错误类型：COMPILE_ERROR。",
+      "hint": "程序还没有真正运行起来，先检查报错行附近的语法符号，例如 if 语句末尾是否缺少冒号。",
+      "guidingQuestion": "这次错误是程序没有运行起来，还是运行后输出不符合预期？",
+      "retrievalBasis": [
+        {
+          "title": "Python if/for/while 语句需要冒号",
+          "source": "local-rag://python_syntax_colon",
+          "similarity": 0.629
+        },
+        {
+          "title": "平均值应除以真实数量",
+          "source": "local-rag://average_divisor",
+          "similarity": 0.569
+        },
+        {
+          "title": "边界条件要确认是否包含等于",
+          "source": "local-rag://boundary_ge",
+          "similarity": 0.463
+        },
+        {
+          "title": "list.sort 会原地排序并返回 None",
+          "source": "local-rag://list_sort_none",
+          "similarity": 0.43
+        },
+        {
+          "title": "range 右边界不包含",
+          "source": "local-rag://python_range",
+          "similarity": 0.261
+        }
+      ],
+      "internalVerification": {
+        "candidateFixGenerated": true,
+        "candidateFixReturnedToStudent": false,
+        "verifiedStatus": "ACCEPTED",
+        "verifiedScore": 100,
+        "changedConcepts": [
+          "60分及格边界应包含等于",
+          "85分优秀边界应包含等于",
+          "平均值除数应使用学生人数n",
+          "list.sort返回None，应使用sorted或先排序再输出",
+          "if语句末尾缺少冒号"
+        ]
+      },
+      "nextSuggestion": "根据当前提示修改后再次提交，让代码评测Agent重新运行测试点。",
+      "hintLevel": 1,
+      "shouldShowCode": false
+    },
+    "nextSuggestion": "根据当前提示修改后再次提交，让代码评测Agent重新运行测试点。",
+    "finalResponse": {
+      "title": "多Agent辅导结果",
+      "diagnosis": "测评状态：COMPILE_ERROR；可能错误类型：COMPILE_ERROR。",
+      "hint": "程序还没有真正运行起来，先检查报错行附近的语法符号，例如 if 语句末尾是否缺少冒号。",
+      "guidingQuestion": "这次错误是程序没有运行起来，还是运行后输出不符合预期？",
+      "retrievalBasis": [
+        {
+          "title": "Python if/for/while 语句需要冒号",
+          "source": "local-rag://python_syntax_colon",
+          "similarity": 0.629
+        },
+        {
+          "title": "平均值应除以真实数量",
+          "source": "local-rag://average_divisor",
+          "similarity": 0.569
+        },
+        {
+          "title": "边界条件要确认是否包含等于",
+          "source": "local-rag://boundary_ge",
+          "similarity": 0.463
+        },
+        {
+          "title": "list.sort 会原地排序并返回 None",
+          "source": "local-rag://list_sort_none",
+          "similarity": 0.43
+        },
+        {
+          "title": "range 右边界不包含",
+          "source": "local-rag://python_range",
+          "similarity": 0.261
+        }
+      ],
+      "internalVerification": {
+        "candidateFixGenerated": true,
+        "candidateFixReturnedToStudent": false,
+        "verifiedStatus": "ACCEPTED",
+        "verifiedScore": 100,
+        "changedConcepts": [
+          "60分及格边界应包含等于",
+          "85分优秀边界应包含等于",
+          "平均值除数应使用学生人数n",
+          "list.sort返回None，应使用sorted或先排序再输出",
+          "if语句末尾缺少冒号"
+        ]
+      },
+      "nextSuggestion": "根据当前提示修改后再次提交，让代码评测Agent重新运行测试点。",
+      "hintLevel": 1,
+      "shouldShowCode": false
+    }
+  },
+  "timestamp": "2026-07-29T09:28:53"
+}

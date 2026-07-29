@@ -7,8 +7,9 @@ interface SkillRadarChartProps {
 }
 
 export function SkillRadarChart({ dimensions }: SkillRadarChartProps) {
+  const safeDimensions = Array.isArray(dimensions) ? dimensions : [];
   const data = ABILITY_DIMENSIONS.map((dim) => {
-    const found = dimensions.find((d) => d.dimension === dim.key);
+    const found = safeDimensions.find((d) => d.dimension === dim.key);
     return {
       dimension: dim.label,
       score: found ? found.score : 0,

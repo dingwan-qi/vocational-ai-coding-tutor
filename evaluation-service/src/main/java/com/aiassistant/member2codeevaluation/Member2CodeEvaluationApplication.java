@@ -10,4 +10,3 @@ public class Member2CodeEvaluationApplication {
         SpringApplication.run(Member2CodeEvaluationApplication.class, args);
     }
 }
-

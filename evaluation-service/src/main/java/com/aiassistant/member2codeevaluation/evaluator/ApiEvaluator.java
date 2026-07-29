@@ -13,7 +13,7 @@ public class ApiEvaluator {
                 && request.getActualMethod() != null
                 && !request.getExpectedMethod().equalsIgnoreCase(request.getActualMethod())) {
             return EvaluationResult.failure(
-                    ErrorType.API_PATH_MISMATCH,
+                    ErrorType.REQUEST_METHOD_MISUSE,
                     "请求方式错误，预期为 "
                             + request.getExpectedMethod()
                             + "，实际为 "
@@ -26,7 +26,7 @@ public class ApiEvaluator {
                 && request.getActualStatus() != null
                 && !request.getExpectedStatus().equals(request.getActualStatus())) {
             return EvaluationResult.failure(
-                    ErrorType.PARAMETER_VALIDATION_ERROR,
+                    ErrorType.RESPONSE_STRUCT_ERROR,
                     "响应状态码不正确，预期为 "
                             + request.getExpectedStatus()
                             + "，实际为 "
@@ -38,7 +38,7 @@ public class ApiEvaluator {
         if (request.getCode() == null
                 || request.getCode().isBlank()) {
             return EvaluationResult.failure(
-                    ErrorType.PARAMETER_VALIDATION_ERROR,
+                    ErrorType.PARAM_HANDLE_ERROR,
                     "接口参数或响应内容不能为空",
                     1
             );
@@ -47,4 +47,3 @@ public class ApiEvaluator {
         return EvaluationResult.success("后端接口基础测评通过");
     }
 }
-

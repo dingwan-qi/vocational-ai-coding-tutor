@@ -1,0 +1,88 @@
+{
+  "name": "python_runtime_error",
+  "request": {
+    "language": "python",
+    "sourceCode": "print(1/0)",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "actualOutput": "",
+      "errorLine": 0,
+      "errorMessage": "第1个测试用例发生运行时错误；其余测试用例已继续测评",
+      "errorType": "RUNTIME_ERROR",
+      "evaluationStatus": "RUNTIME_ERROR",
+      "executionTime": 250,
+      "executionTimeMs": 250,
+      "expectedOutput": "55",
+      "line": 0,
+      "message": "第1个测试用例发生运行时错误；其余测试用例已继续测评",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "RUNTIME_ERROR",
+      "score": 0,
+      "status": "FAILED",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\lnovo\\AppData\\Local\\Temp\\member2-python-3742183120561418086\\safe_runner.py\", line 17, in <module>\n    runpy.run_path(target, run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"main.py\", line 1, in <module>\n    print(1/0)\n          ~^~\nZeroDivisionError: division by zero",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "",
+          "caseId": "case_001",
+          "earnedScore": 0,
+          "executionTimeMs": 122,
+          "expectedOutput": "55",
+          "hidden": false,
+          "index": 1,
+          "input": "10\n",
+          "isHidden": false,
+          "score": 50,
+          "status": "RUNTIME_ERROR",
+          "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\lnovo\\AppData\\Local\\Temp\\member2-python-3742183120561418086\\safe_runner.py\", line 17, in <module>\n    runpy.run_path(target, run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"main.py\", line 1, in <module>\n    print(1/0)\n          ~^~\nZeroDivisionError: division by zero"
+        },
+        {
+          "caseId": "case_002",
+          "earnedScore": 0,
+          "executionTimeMs": 128,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "RUNTIME_ERROR"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:36.383237400Z"
+  },
+  "observed": {
+    "status": "RUNTIME_ERROR",
+    "score": 0,
+    "passed": 0,
+    "total": 2,
+    "errorType": "RUNTIME_ERROR",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "RUNTIME_ERROR"
+  },
+  "ok": true
+}

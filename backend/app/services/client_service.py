@@ -24,9 +24,11 @@ class ServiceClient:
         """POST /api/evaluations — 调用综合测评模块"""
         async with httpx.AsyncClient(timeout=30.0) as client:
             try:
+                payload = request.model_dump(by_alias=True)
+                payload.setdefault("code", request.sourceCode)
                 resp = await client.post(
                     f"{self.eval_url}/api/evaluations",
-                    json=request.model_dump(),
+                    json=payload,
                 )
                 resp.raise_for_status()
                 result = resp.json()
@@ -87,7 +89,7 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/diagnose",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()
@@ -116,11 +118,14 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/hint",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()
-                return result.get("data", result)
+                data = result.get("data", result)
+                if "answer" in data and "response" not in data:
+                    data["response"] = data["answer"]
+                return data
             except httpx.HTTPError as e:
                 return {
                     "hintLevel": request.requestedHintLevel,
@@ -135,11 +140,14 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/chat",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()
-                return result.get("data", result)
+                data = result.get("data", result)
+                if "answer" in data and "response" not in data:
+                    data["response"] = data["answer"]
+                return data
             except httpx.HTTPError as e:
                 return {
                     "response": f"AI助教服务暂时不可用: {str(e)}",
@@ -155,7 +163,7 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/review",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()

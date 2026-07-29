@@ -7,7 +7,7 @@ from database.models.submission import Submission
 from database.models.evaluation import EvaluationResult
 from database.models.ai_record import AIRecord
 from database.models.ability import HintUsageLog
-from database.models.task import Task, TestCase
+from database.models.task import LearningTask, Task, TestCase
 from app.schemas.submission import SubmissionCreate
 from app.schemas.evaluation import EvaluationRequest
 from app.schemas.ai import (
@@ -26,6 +26,30 @@ class SubmissionService:
         return f"sub_{now.strftime('%Y%m%d%H%M%S')}_{now.microsecond:06d}"
 
     @staticmethod
+    def _json_list(value) -> list:
+        if isinstance(value, list):
+            return value
+        if not value:
+            return []
+        try:
+            parsed = json.loads(value)
+            return parsed if isinstance(parsed, list) else []
+        except Exception:
+            return []
+
+    @staticmethod
+    def _knowledge_point_names(value) -> list[str]:
+        names: list[str] = []
+        for item in SubmissionService._json_list(value):
+            if isinstance(item, dict):
+                name = item.get("knowledgePointName") or item.get("name") or item.get("knowledgePointId")
+                if name:
+                    names.append(str(name))
+            elif item:
+                names.append(str(item))
+        return names
+
+    @staticmethod
     async def create_submission(
         session: Session, data: SubmissionCreate, student_db_id: int
     ) -> Submission:
@@ -33,18 +57,36 @@ class SubmissionService:
         submission_id = SubmissionService.generate_submission_id()
 
         # 1. 获取任务信息和测试用例
-        task = session.get(Task, int(data.taskId))
-        test_cases = []
-        if task:
-            test_cases = session.exec(
-                select(TestCase).where(TestCase.taskId == task.id)
-            ).all()
+        task = session.get(Task, int(data.taskId)) if str(data.taskId).isdigit() else None
+        if not task:
+            raise ValueError("题目不存在")
+
+        learning_task_id = data.learningTaskId
+        if learning_task_id is None:
+            learning_task = session.exec(
+                select(LearningTask).where(LearningTask.taskId == task.id)
+            ).first()
+            if not learning_task:
+                learning_task = LearningTask(
+                    taskId=task.id,
+                    courseId=task.courseId,
+                    title=task.title,
+                    description=task.description[:2000] if task.description else "",
+                )
+                session.add(learning_task)
+                session.commit()
+                session.refresh(learning_task)
+            learning_task_id = learning_task.id
+
+        test_cases = session.exec(
+            select(TestCase).where(TestCase.taskId == task.id)
+        ).all()
 
         # 2. 创建提交记录
         submission = Submission(
             submissionId=submission_id,
             studentId=student_db_id,
-            learningTaskId=data.learningTaskId,
+            learningTaskId=learning_task_id,
             taskId=int(data.taskId),
             taskType=data.taskType,
             language=data.language,
@@ -143,13 +185,13 @@ class SubmissionService:
         task_snapshot = {}
         if task:
             task_snapshot = {
-                "taskId": task.id,
+                "taskId": str(task.id),
                 "title": task.title,
                 "description": task.description,
                 "taskType": task.taskType,
                 "language": task.language,
                 "difficulty": task.difficulty,
-                "knowledgePoints": task.knowledgePoints,
+                "knowledgePoints": SubmissionService._knowledge_point_names(task.knowledgePoints),
             }
 
         # 构建测评快照
@@ -163,7 +205,8 @@ class SubmissionService:
             "actualOutput": eval_record.actualOutput,
             "expectedOutput": eval_record.expectedOutput,
             "possibleErrorType": eval_record.possibleErrorType,
-            "testCaseResults": eval_record.testCaseResults,
+            "relatedKnowledgePoints": SubmissionService._knowledge_point_names(eval_record.relatedKnowledgePoints),
+            "testCaseResults": SubmissionService._json_list(eval_record.testCaseResults),
         }
 
         ai_request = AIDiagnoseRequest(
@@ -231,11 +274,13 @@ class SubmissionService:
         task_snapshot = {}
         if task:
             task_snapshot = {
-                "taskId": task.id,
+                "taskId": str(task.id),
                 "title": task.title,
                 "description": task.description,
                 "taskType": task.taskType,
                 "language": task.language,
+                "difficulty": task.difficulty,
+                "knowledgePoints": SubmissionService._knowledge_point_names(task.knowledgePoints),
             }
 
         eval_record = session.exec(
@@ -249,8 +294,17 @@ class SubmissionService:
             eval_snapshot = {
                 "evaluationStatus": eval_record.evaluationStatus,
                 "score": eval_record.score,
+                "passedCount": eval_record.passedCount,
+                "totalCount": eval_record.totalCount,
+                "executionTime": eval_record.executionTime,
+                "memoryUsage": eval_record.memoryUsage,
+                "errorLine": eval_record.errorLine,
                 "errorMessage": eval_record.errorMessage,
+                "actualOutput": eval_record.actualOutput,
+                "expectedOutput": eval_record.expectedOutput,
                 "possibleErrorType": eval_record.possibleErrorType,
+                "relatedKnowledgePoints": SubmissionService._knowledge_point_names(eval_record.relatedKnowledgePoints),
+                "testCaseResults": SubmissionService._json_list(eval_record.testCaseResults),
             }
 
         ai_request = AIHintRequest(
@@ -258,6 +312,7 @@ class SubmissionService:
             submissionId=submission.submissionId,
             task=task_snapshot,
             submission={
+                "submissionId": submission.submissionId,
                 "taskType": submission.taskType,
                 "language": submission.language,
                 "sourceCode": submission.sourceCode,
@@ -318,11 +373,29 @@ class SubmissionService:
             ).order_by(AIRecord.createdAt)
         ).all()
 
+        previous_ai_records = [
+            {
+                "diagnosis": r.diagnosis,
+                "hint": r.hint,
+                "hintLevel": r.hintLevel,
+            }
+            for r in prev_records
+        ]
+
         ai_request = AIReviewRequest(
             studentId=str(submission.studentId),
             submissionId=submission.submissionId,
-            task={"taskId": task.id, "title": task.title} if task else {},
+            task={
+                "taskId": str(task.id),
+                "title": task.title,
+                "description": task.description,
+                "taskType": task.taskType,
+                "language": task.language,
+                "difficulty": task.difficulty,
+                "knowledgePoints": SubmissionService._knowledge_point_names(task.knowledgePoints),
+            } if task else {},
             submission={
+                "submissionId": submission.submissionId,
                 "taskType": submission.taskType,
                 "language": submission.language,
                 "sourceCode": submission.sourceCode,
@@ -330,26 +403,36 @@ class SubmissionService:
             evaluationResult={
                 "evaluationStatus": eval_record.evaluationStatus if eval_record else "",
                 "score": eval_record.score if eval_record else 0,
+                "passedCount": eval_record.passedCount if eval_record else 0,
+                "totalCount": eval_record.totalCount if eval_record else 0,
+                "executionTime": eval_record.executionTime if eval_record else 0,
+                "memoryUsage": eval_record.memoryUsage if eval_record else 0,
+                "errorLine": eval_record.errorLine if eval_record else 0,
                 "errorMessage": eval_record.errorMessage if eval_record else "",
+                "actualOutput": eval_record.actualOutput if eval_record else "",
+                "expectedOutput": eval_record.expectedOutput if eval_record else "",
+                "possibleErrorType": eval_record.possibleErrorType if eval_record else "",
+                "relatedKnowledgePoints": SubmissionService._knowledge_point_names(eval_record.relatedKnowledgePoints) if eval_record else [],
+                "testCaseResults": SubmissionService._json_list(eval_record.testCaseResults) if eval_record else [],
             },
-            previousAIRecords=[
-                {
-                    "diagnosis": r.diagnosis,
-                    "hint": r.hint,
-                    "hintLevel": r.hintLevel,
-                }
-                for r in prev_records
-            ],
+            context={"previousAIRecords": previous_ai_records},
+            previousAIRecords=previous_ai_records,
         )
         ai_result = await service_client.call_ai_review(ai_request)
+        learning_suggestion = (
+            ai_result.get("learningSuggestion")
+            or ai_result.get("codeSuggestions")
+            or ""
+        )
+        if not isinstance(learning_suggestion, str):
+            learning_suggestion = json.dumps(learning_suggestion, ensure_ascii=False)
 
-        # 保存AI记录
         ai_record = AIRecord(
             submissionId=submission.submissionId,
             studentId=submission.studentId,
             recordType="review",
             diagnosis=ai_result.get("summary", ""),
-            learningSuggestion=ai_result.get("codeSuggestions", ""),
+            learningSuggestion=learning_suggestion,
             rawResponse=json.dumps(ai_result),
         )
         session.add(ai_record)
@@ -392,8 +475,17 @@ class SubmissionService:
             studentId=str(submission.studentId),
             submissionId=submission.submissionId,
             query=query,
-            task={"taskId": task.id, "title": task.title} if task else {},
+            task={
+                "taskId": str(task.id),
+                "title": task.title,
+                "description": task.description,
+                "taskType": task.taskType,
+                "language": task.language,
+                "difficulty": task.difficulty,
+                "knowledgePoints": SubmissionService._knowledge_point_names(task.knowledgePoints),
+            } if task else {},
             submission={
+                "submissionId": submission.submissionId,
                 "taskType": submission.taskType,
                 "language": submission.language,
                 "sourceCode": submission.sourceCode,
@@ -401,21 +493,35 @@ class SubmissionService:
             evaluationResult={
                 "evaluationStatus": eval_record.evaluationStatus if eval_record else "",
                 "score": eval_record.score if eval_record else 0,
+                "passedCount": eval_record.passedCount if eval_record else 0,
+                "totalCount": eval_record.totalCount if eval_record else 0,
+                "executionTime": eval_record.executionTime if eval_record else 0,
+                "memoryUsage": eval_record.memoryUsage if eval_record else 0,
+                "errorLine": eval_record.errorLine if eval_record else 0,
                 "errorMessage": eval_record.errorMessage if eval_record else "",
+                "actualOutput": eval_record.actualOutput if eval_record else "",
+                "expectedOutput": eval_record.expectedOutput if eval_record else "",
+                "possibleErrorType": eval_record.possibleErrorType if eval_record else "",
+                "relatedKnowledgePoints": SubmissionService._knowledge_point_names(eval_record.relatedKnowledgePoints) if eval_record else [],
+                "testCaseResults": SubmissionService._json_list(eval_record.testCaseResults) if eval_record else [],
             } if eval_record else {},
+            context={
+                "studentQuestion": query,
+                "conversationHistory": conversation_history,
+            },
             conversationHistory=conversation_history,
         )
         ai_result = await service_client.call_ai_chat(ai_request)
+        ai_response = ai_result.get("response") or ai_result.get("answer", "")
 
-        # 保存AI记录
         ai_record = AIRecord(
             submissionId=submission.submissionId,
             studentId=submission.studentId,
             recordType="chat",
             studentQuery=query,
-            aiResponse=ai_result.get("response", ""),
+            aiResponse=ai_response,
             hintLevel=ai_result.get("hintLevel", 1),
-            hint=ai_result.get("response", ""),
+            hint=ai_response,
             shouldShowCode=ai_result.get("shouldShowCode", False),
             referenceCode=ai_result.get("referenceCode", ""),
             rawResponse=json.dumps(ai_result),

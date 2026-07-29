@@ -11,8 +11,8 @@ export const aiService = {
     return post<ChatMessage>('/ai/chat', data);
   },
 
-  getHistory(studentId: string) {
-    return get<ChatMessage[]>(`/ai/chat/history/${studentId}`);
+  getHistory(studentId: string, submissionId?: string) {
+    return get<ChatMessage[]>(`/ai/chat/history/${studentId}`, submissionId ? { submissionId } : undefined);
   },
 
   getReview(submissionId: string) {

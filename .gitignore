@@ -17,3 +17,13 @@ logs/
 demo.db
 *.sqlite
 *.sqlite3
+temp/
+tmp/
+scripts/.runtime/
+evaluation-service_backup_before_*/
+*.inspect.ndjson
+inspect.ndjson
+.idea/
+.vscode/
+*.key
+*.pem

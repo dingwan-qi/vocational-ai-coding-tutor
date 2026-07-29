@@ -4,7 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from database.connection import create_db_and_tables
-from app.routers import auth, courses, tasks, submissions, knowledge_points, profiles
+from app.demo_seed import seed_demo_data
+from app.routers import agents, auth, courses, tasks, submissions, knowledge_points, profiles, resources, ai
 
 
 @asynccontextmanager
@@ -13,6 +14,7 @@ async def lifespan(app: FastAPI):
     # 启动时：自动建表（开发环境）
     try:
         create_db_and_tables()
+        seed_demo_data()
         print("数据库表初始化完成")
     except Exception as e:
         print(f"数据库初始化警告: {e}")
@@ -42,6 +44,9 @@ app.include_router(tasks.router)
 app.include_router(submissions.router)
 app.include_router(knowledge_points.router)
 app.include_router(profiles.router)
+app.include_router(resources.router)
+app.include_router(ai.router)
+app.include_router(agents.router)
 
 
 @app.get("/")

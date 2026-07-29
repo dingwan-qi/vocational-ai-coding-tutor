@@ -1,7 +1,7 @@
 """提交相关Schema"""
 from datetime import datetime
 from typing import Optional, List
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 
 class FileItem(BaseModel):
@@ -13,7 +13,7 @@ class FileItem(BaseModel):
 class SubmissionCreate(BaseModel):
     """学生提交代码的请求体"""
     studentId: str  # 前端传学生业务ID
-    learningTaskId: int
+    learningTaskId: Optional[int] = None
     taskId: str  # 前端传任务业务ID
     taskType: str  # algorithm / database / frontend / backend / project
     language: str
@@ -21,6 +21,13 @@ class SubmissionCreate(BaseModel):
     files: Optional[List[FileItem]] = None
     submitType: str = "run"  # run / submit
     submittedAt: Optional[str] = None
+
+    @field_validator("studentId", "taskId", mode="before")
+    @classmethod
+    def stringify_ids(cls, value):
+        if value is None:
+            return value
+        return str(value)
 
 
 class SubmissionPublic(BaseModel):

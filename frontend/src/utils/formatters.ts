@@ -1,4 +1,3 @@
-// ── 时间格式化 ──
 export function formatDateTime(isoStr: string): string {
   const date = new Date(isoStr);
   const y = date.getFullYear();
@@ -31,13 +30,12 @@ export function timeAgo(isoStr: string): string {
   return formatDate(isoStr);
 }
 
-// ── 数字格式化 ──
 export function formatScore(score: number): string {
   return `${Math.round(score)}分`;
 }
 
 export function formatPercent(value: number): string {
-  return `${Math.round(value)}%`;
+  return `${Number(value || 0).toFixed(1)}%`;
 }
 
 export function formatFileSize(bytes: number): string {
@@ -46,7 +44,6 @@ export function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-// ── 时长格式化 ──
 export function formatDuration(ms: number): string {
   if (ms < 1000) return `${ms}ms`;
   return `${(ms / 1000).toFixed(2)}s`;

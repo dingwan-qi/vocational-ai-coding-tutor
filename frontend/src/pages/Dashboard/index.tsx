@@ -25,10 +25,11 @@ export default function DashboardPage() {
   useEffect(() => {
     async function loadData() {
       try {
+        const studentId = user?.id || '5';
         const [coursesData, profileData, recsData] = await Promise.all([
           courseService.list({ pageSize: 6 }),
-          profileService.getProfile(user?.id || 'stu_001').catch(() => null),
-          recommendationService.list(user?.id || 'stu_001').catch(() => []),
+          profileService.getProfile(studentId).catch(() => null),
+          recommendationService.list(studentId).catch(() => []),
         ]);
         setCourses(coursesData.items || []);
         setProfile(profileData);
@@ -48,21 +49,22 @@ export default function DashboardPage() {
     );
   }
 
-  // 模拟热力图数据
+  const acceptedSubmissions = profile
+    ? profile.acceptedSubmissions ?? Math.round(profile.totalSubmissions * profile.acceptedRate / 100)
+    : 0;
+
   const heatmapData = Array.from({ length: 35 }, (_, i) => ({
-    date: `Day ${i + 1}`,
+    date: `第${i + 1}天`,
     count: Math.floor(Math.random() * 5),
   }));
 
   return (
     <div className="space-y-6">
-      {/* 欢迎区域 */}
       <div className="gold-border-left">
         <h1 className="page-title">你好，{user?.name || '同学'}！</h1>
         <p className="page-subtitle">继续你的编程学习之旅</p>
       </div>
 
-      {/* 统计卡片 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="flex items-center gap-4">
           <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
@@ -89,6 +91,7 @@ export default function DashboardPage() {
           <div>
             <p className="text-2xl font-display text-navy-800">{formatPercent(profile?.acceptedRate || 0)}</p>
             <p className="text-xs text-navy-400">通过率</p>
+            <p className="text-[11px] text-navy-300">{acceptedSubmissions}/{profile?.totalSubmissions || 0} 已通过</p>
           </div>
         </Card>
         <Card className="flex items-center gap-4">
@@ -103,7 +106,6 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* 最近课程 */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-display text-navy-800">我的课程</h2>
@@ -129,14 +131,11 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* 右侧面板 */}
         <div className="space-y-6">
-          {/* 学习热力图 */}
           <Card>
             <HeatmapChart data={heatmapData} />
           </Card>
 
-          {/* 推荐练习 */}
           <Card>
             <h3 className="font-display text-navy-800 mb-3">推荐练习</h3>
             <div className="space-y-2">

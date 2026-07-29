@@ -8,16 +8,14 @@ const request = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// ── 请求拦截器：注入 Token ──
 request.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY);
+  const token = readToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
 
-// ── 响应拦截器：统一错误处理 ──
 request.interceptors.response.use(
   (response) => {
     const data = response.data as ApiResponse;
@@ -29,7 +27,7 @@ request.interceptors.response.use(
   (error: AxiosError<ApiResponse>) => {
     if (error.response) {
       const { status, data } = error.response;
-      const message = data?.message || getDefaultMessage(status);
+      const message = extractErrorMessage(data) || getDefaultMessage(status);
       if (status === 401) {
         localStorage.removeItem(TOKEN_KEY);
         window.location.hash = '#/login';
@@ -43,12 +41,51 @@ request.interceptors.response.use(
   },
 );
 
+function readToken(): string {
+  const rawToken = localStorage.getItem(TOKEN_KEY);
+  if (!rawToken) return '';
+
+  try {
+    const parsed = JSON.parse(rawToken);
+    return typeof parsed === 'string' ? parsed : rawToken;
+  } catch {
+    return rawToken;
+  }
+}
+
+function extractErrorMessage(data: unknown): string {
+  if (!data || typeof data !== 'object') return '';
+
+  const payload = data as {
+    message?: unknown;
+    detail?: unknown;
+  };
+
+  if (typeof payload.message === 'string' && payload.message) {
+    return payload.message;
+  }
+
+  if (typeof payload.detail === 'string' && payload.detail) {
+    return payload.detail;
+  }
+
+  if (Array.isArray(payload.detail) && payload.detail.length > 0) {
+    const first = payload.detail[0] as { loc?: unknown[]; msg?: unknown };
+    const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : '';
+    const msg = typeof first.msg === 'string' ? first.msg : '';
+    return field && msg ? `${String(field)}: ${msg}` : msg;
+  }
+
+  return '';
+}
+
 function getDefaultMessage(status: number): string {
   const messages: Record<number, string> = {
     400: '请求参数错误',
     401: '请先登录',
     403: '没有访问权限',
     404: '请求的资源不存在',
+    422: '请求参数格式不正确',
     500: '服务器内部错误',
   };
   return messages[status] || '未知错误';
@@ -56,6 +93,7 @@ function getDefaultMessage(status: number): string {
 
 export class ApiError extends Error {
   code: number;
+
   constructor(code: number, message: string) {
     super(message);
     this.code = code;
@@ -63,7 +101,6 @@ export class ApiError extends Error {
   }
 }
 
-// ── 通用请求方法 ──
 export async function get<T>(url: string, params?: Record<string, unknown>): Promise<T> {
   const response = await request.get<ApiResponse<T>>(url, { params });
   return response.data.data;

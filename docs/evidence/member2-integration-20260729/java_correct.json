@@ -1,0 +1,89 @@
+{
+  "name": "java_correct",
+  "request": {
+    "language": "java",
+    "sourceCode": "\npublic class Main {\n  public static void main(String[] args) {\n    java.util.Scanner sc = new java.util.Scanner(System.in);\n    int n = sc.nextInt();\n    int total = 0;\n    for (int i = 1; i <= n; i++) total += i;\n    System.out.println(total);\n  }\n}",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ],
+    "timeLimit": 2000,
+    "memoryLimit": 128
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation completed",
+    "data": {
+      "actualOutput": "55",
+      "errorLine": 0,
+      "errorMessage": "全部测试用例通过",
+      "evaluationStatus": "ACCEPTED",
+      "executionTime": 362,
+      "executionTimeMs": 362,
+      "expectedOutput": "55",
+      "line": 0,
+      "message": "全部测试用例通过",
+      "passedCount": 2,
+      "passedTestCases": 2,
+      "score": 100,
+      "status": "PASSED",
+      "success": true,
+      "testCaseResults": [
+        {
+          "actualOutput": "55",
+          "caseId": "case_001",
+          "earnedScore": 50,
+          "executionTimeMs": 197,
+          "expectedOutput": "55",
+          "hidden": false,
+          "index": 1,
+          "input": "10\n",
+          "isHidden": false,
+          "score": 50,
+          "status": "ACCEPTED",
+          "stderr": ""
+        },
+        {
+          "caseId": "case_002",
+          "earnedScore": 50,
+          "executionTimeMs": 165,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "ACCEPTED"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:26.013769900Z"
+  },
+  "observed": {
+    "status": "ACCEPTED",
+    "score": 100,
+    "passed": 2,
+    "total": 2,
+    "errorType": "",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "ACCEPTED",
+    "score": 100,
+    "hiddenSafe": true
+  },
+  "ok": true
+}

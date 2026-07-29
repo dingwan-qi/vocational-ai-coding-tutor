@@ -1,0 +1,88 @@
+{
+  "name": "java_runtime_error",
+  "request": {
+    "language": "java",
+    "sourceCode": "public class Main { public static void main(String[] args) { System.out.println(1/0); } }",
+    "testCases": [
+      {
+        "caseId": "case_001",
+        "input": "10\n",
+        "expectedOutput": "55",
+        "score": 50,
+        "isHidden": false
+      },
+      {
+        "caseId": "case_002",
+        "input": "100\n",
+        "expectedOutput": "5050",
+        "score": 50,
+        "isHidden": true
+      }
+    ]
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 200,
+    "message": "evaluation failed",
+    "data": {
+      "actualOutput": "",
+      "errorLine": 0,
+      "errorMessage": "第1个测试用例发生运行时错误；其余测试用例已继续测评",
+      "errorType": "RUNTIME_ERROR",
+      "evaluationStatus": "RUNTIME_ERROR",
+      "executionTime": 329,
+      "executionTimeMs": 329,
+      "expectedOutput": "55",
+      "line": 0,
+      "message": "第1个测试用例发生运行时错误；其余测试用例已继续测评",
+      "passedCount": 0,
+      "passedTestCases": 0,
+      "possibleErrorType": "RUNTIME_ERROR",
+      "score": 0,
+      "status": "FAILED",
+      "stderr": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:1)",
+      "success": false,
+      "testCaseResults": [
+        {
+          "actualOutput": "",
+          "caseId": "case_001",
+          "earnedScore": 0,
+          "executionTimeMs": 169,
+          "expectedOutput": "55",
+          "hidden": false,
+          "index": 1,
+          "input": "10\n",
+          "isHidden": false,
+          "score": 50,
+          "status": "RUNTIME_ERROR",
+          "stderr": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:1)"
+        },
+        {
+          "caseId": "case_002",
+          "earnedScore": 0,
+          "executionTimeMs": 160,
+          "hidden": true,
+          "index": 2,
+          "isHidden": true,
+          "score": 50,
+          "status": "RUNTIME_ERROR"
+        }
+      ],
+      "totalCount": 2,
+      "totalTestCases": 2
+    },
+    "timestamp": "2026-07-29T01:51:28.024361800Z"
+  },
+  "observed": {
+    "status": "RUNTIME_ERROR",
+    "score": 0,
+    "passed": 0,
+    "total": 2,
+    "errorType": "RUNTIME_ERROR",
+    "hiddenSafe": true
+  },
+  "expected": {
+    "status": "RUNTIME_ERROR"
+  },
+  "ok": true
+}
