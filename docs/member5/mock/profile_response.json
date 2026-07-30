@@ -1,0 +1,64 @@
+﻿{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "studentId": "stu_001",
+    "overallLevel": "beginner",
+    "overallScore": 58,
+    "knowledgeMastery": [
+      {
+        "knowledgePointId": "python.loop.for",
+        "knowledgePointName": "for循环",
+        "masteryScore": 45,
+        "accuracy": 50,
+        "submissionCount": 6,
+        "passedCount": 3,
+        "errorCount": 3,
+        "hintCount": 2,
+        "highestHintLevel": 3,
+        "mainErrorType": "loop_logic_error"
+      },
+      {
+        "knowledgePointId": "python.control.ifElse",
+        "knowledgePointName": "if-else条件分支",
+        "masteryScore": 68,
+        "accuracy": 70,
+        "submissionCount": 10,
+        "passedCount": 7,
+        "errorCount": 3,
+        "hintCount": 1,
+        "highestHintLevel": 2,
+        "mainErrorType": "branch_logic_error"
+      },
+      {
+        "knowledgePointId": "sql.join.inner",
+        "knowledgePointName": "INNER JOIN连接查询",
+        "masteryScore": 38,
+        "accuracy": 40,
+        "submissionCount": 5,
+        "passedCount": 2,
+        "errorCount": 3,
+        "hintCount": 4,
+        "highestHintLevel": 4,
+        "mainErrorType": "join_logic_mistake"
+      }
+    ],
+    "abilityDimensions": {
+      "programming": 62,
+      "database": 48,
+      "frontend": 55,
+      "backend": 50,
+      "debugging": 52,
+      "independentProblemSolving": 44
+    },
+    "statistics": {
+      "totalSubmissions": 21,
+      "passedSubmissions": 12,
+      "averageScore": 57,
+      "totalHintCount": 7,
+      "highestHintLevelUsed": 4
+    },
+    "updatedAt": "2026-07-26T20:00:00"
+  },
+  "timestamp": "2026-07-26T20:00:00"
+}
