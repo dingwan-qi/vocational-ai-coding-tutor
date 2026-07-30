@@ -7,7 +7,7 @@ from database.models.submission import Submission
 from database.models.evaluation import EvaluationResult
 from database.models.ai_record import AIRecord
 from database.models.ability import HintUsageLog
-from database.models.task import Task, TestCase
+from database.models.task import LearningTask, Task, TestCase
 from app.schemas.submission import SubmissionCreate
 from app.schemas.evaluation import EvaluationRequest
 from app.schemas.ai import (
@@ -19,6 +19,34 @@ from app.services.client_service import service_client
 
 class SubmissionService:
     """提交业务服务"""
+
+    @staticmethod
+    def _json_list(value) -> list:
+        """Normalize stored JSON/text fields to the list shape expected by AI service."""
+        if isinstance(value, list):
+            return value
+        if not value:
+            return []
+        if isinstance(value, str):
+            try:
+                parsed = json.loads(value)
+                return parsed if isinstance(parsed, list) else []
+            except json.JSONDecodeError:
+                return [value] if value.strip() else []
+        return []
+
+    @staticmethod
+    def _knowledge_point_names(value) -> list[str]:
+        items = SubmissionService._json_list(value)
+        names = []
+        for item in items:
+            if isinstance(item, str):
+                names.append(item)
+            elif isinstance(item, dict):
+                name = item.get("knowledgePointName") or item.get("name") or item.get("knowledgePointId")
+                if name:
+                    names.append(str(name))
+        return names
 
     @staticmethod
     def generate_submission_id() -> str:
@@ -41,10 +69,18 @@ class SubmissionService:
             ).all()
 
         # 2. 创建提交记录
+        learning_task_id = data.learningTaskId
+        if learning_task_id is None and task:
+            learning_task = session.exec(
+                select(LearningTask).where(LearningTask.taskId == task.id)
+            ).first()
+            if learning_task:
+                learning_task_id = learning_task.id
+
         submission = Submission(
             submissionId=submission_id,
             studentId=student_db_id,
-            learningTaskId=data.learningTaskId,
+            learningTaskId=learning_task_id or 0,
             taskId=int(data.taskId),
             taskType=data.taskType,
             language=data.language,
@@ -77,6 +113,10 @@ class SubmissionService:
             ],
         )
         eval_result_data = await service_client.call_evaluation(eval_request)
+        if eval_result_data.get("evaluationStatus") == "ACCEPTED":
+            eval_result_data["errorMessage"] = ""
+            eval_result_data["errorLine"] = 0
+            eval_result_data["possibleErrorType"] = ""
 
         # 4. 保存测评结果
         extended = {}
@@ -121,12 +161,10 @@ class SubmissionService:
         session.commit()
         session.refresh(submission)
 
-        # 6. 正式提交(submitType=submit)时调用AI助教诊断
-        ai_record = None
-        if data.submitType == "submit":
-            ai_record = await SubmissionService.call_ai_diagnose(
-                session, submission, eval_record, task
-            )
+        # 6. 运行和提交都生成AI助教诊断，保证提交结果页的智能分析基于本次测评结果。
+        ai_record = await SubmissionService.call_ai_diagnose(
+            session, submission, eval_record, task
+        )
 
         session.refresh(submission)
         return submission
@@ -143,13 +181,13 @@ class SubmissionService:
         task_snapshot = {}
         if task:
             task_snapshot = {
-                "taskId": task.id,
+                "taskId": str(task.id),
                 "title": task.title,
                 "description": task.description,
                 "taskType": task.taskType,
                 "language": task.language,
                 "difficulty": task.difficulty,
-                "knowledgePoints": task.knowledgePoints,
+                "knowledgePoints": SubmissionService._knowledge_point_names(task.knowledgePoints),
             }
 
         # 构建测评快照
@@ -163,7 +201,7 @@ class SubmissionService:
             "actualOutput": eval_record.actualOutput,
             "expectedOutput": eval_record.expectedOutput,
             "possibleErrorType": eval_record.possibleErrorType,
-            "testCaseResults": eval_record.testCaseResults,
+            "testCaseResults": SubmissionService._json_list(eval_record.testCaseResults),
         }
 
         ai_request = AIDiagnoseRequest(

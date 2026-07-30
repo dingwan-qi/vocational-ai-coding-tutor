@@ -4,7 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from database.connection import create_db_and_tables
-from app.routers import auth, courses, tasks, submissions, knowledge_points, profiles
+from app.demo_seed import seed_demo_data
+from app.routers import agents, auth, courses, tasks, submissions, knowledge_points, profiles, resources, ai
 
 
 @asynccontextmanager
@@ -13,10 +14,11 @@ async def lifespan(app: FastAPI):
     # 启动时：自动建表（开发环境）
     try:
         create_db_and_tables()
+        seed_demo_data()
         print("数据库表初始化完成")
     except Exception as e:
         print(f"数据库初始化警告: {e}")
-        print("请确认MySQL服务已启动，数据库 {settings.DB_NAME} 已创建")
+        print(f"请确认数据库配置可用，当前连接为 {settings.DATABASE_URL}")
     yield
 
 
@@ -42,6 +44,9 @@ app.include_router(tasks.router)
 app.include_router(submissions.router)
 app.include_router(knowledge_points.router)
 app.include_router(profiles.router)
+app.include_router(resources.router)
+app.include_router(ai.router)
+app.include_router(agents.router)
 
 
 @app.get("/")
@@ -57,7 +62,13 @@ def root():
 def health_check():
     """健康检查接口"""
     return {
-        "status": "ok",
-        "service": settings.APP_NAME,
+        "code": 200,
+        "message": "success",
+        "data": {
+            "status": "ok",
+            "service": settings.APP_NAME,
+            "database": settings.DB_TYPE,
+            "mockNote": "SQLite为本地录制演示模式，可通过DB_TYPE=mysql切换正式数据库",
+        },
         "timestamp": __import__("datetime").datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
     }

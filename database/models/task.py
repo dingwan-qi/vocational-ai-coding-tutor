@@ -10,7 +10,7 @@ class TaskBase(SQLModel):
     description: str = Field(max_length=5000, default="")
     taskType: str = Field(max_length=30, index=True)  # algorithm / database / frontend / backend / project
     language: str = Field(max_length=30)  # python / java / sql / html-css-js / fastapi / springboot
-    difficulty: str = Field(max_length=20, default="easy")  # easy / medium / hard
+    difficulty: str = Field(max_length=20, default="basic")  # basic / practice / advanced
     knowledgePoints: str = Field(max_length=2000, default="")  # JSON字符串，关联知识点ID列表
     timeLimit: int = Field(default=2000)  # ms
     memoryLimit: int = Field(default=128)  # MB
@@ -38,7 +38,7 @@ class TestCase(SQLModel, table=True):
     input: str = Field(max_length=5000, default="")
     expectedOutput: str = Field(max_length=5000, default="")
     isHidden: bool = Field(default=False)  # 对学生隐藏
-    score: int = Field(default=10)  # 该用例分值
+    score: int = Field(default=10)  # 该用例分值，单题所有用例总分应为100
     order: int = Field(default=0)
 
     task: Task = Relationship(back_populates="testCases")

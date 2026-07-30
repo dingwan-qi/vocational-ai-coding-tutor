@@ -3,14 +3,22 @@ import os
 
 
 class Settings:
+    # 演示环境默认使用SQLite，避免本地录制必须安装MySQL。
+    # 如需连接MySQL，设置 DB_TYPE=mysql 并配置下面的DB_*变量。
+    DB_TYPE: str = os.getenv("DB_TYPE", "sqlite").lower()
+
     # 数据库配置
     DB_HOST: str = os.getenv("DB_HOST", "localhost")
     DB_PORT: int = int(os.getenv("DB_PORT", "3306"))
     DB_USER: str = os.getenv("DB_USER", "root")
-    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "123456")
+    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "")
     DB_NAME: str = os.getenv("DB_NAME", "code_eval_platform")
-    DATABASE_URL: str = (
-        f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+    SQLITE_PATH: str = os.getenv("SQLITE_PATH", "./demo.db")
+    DATABASE_URL: str = os.getenv(
+        "DATABASE_URL",
+        f"sqlite:///{SQLITE_PATH}"
+        if DB_TYPE == "sqlite"
+        else f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}",
     )
 
     # JWT配置

@@ -24,7 +24,7 @@ class Recommendation(SQLModel, table=True):
     taskId: int = Field(default=0)
     title: str = Field(max_length=300, default="")
     taskType: str = Field(max_length=30, default="")
-    difficulty: str = Field(max_length=20, default="easy")
+    difficulty: str = Field(max_length=20, default="basic")
     knowledgePoints: str = Field(max_length=2000, default="")  # JSON
     reason: str = Field(max_length=1000, default="")
     priority: int = Field(default=0)

@@ -24,14 +24,16 @@ class ServiceClient:
         """POST /api/evaluations — 调用综合测评模块"""
         async with httpx.AsyncClient(timeout=30.0) as client:
             try:
+                payload = request.model_dump(by_alias=True)
+                payload.setdefault("code", request.sourceCode)
                 resp = await client.post(
                     f"{self.eval_url}/api/evaluations",
-                    json=request.model_dump(),
+                    json=payload,
                 )
                 resp.raise_for_status()
                 result = resp.json()
                 # 成员二按统一格式{code, message, data}返回
-                return result.get("data", result)
+                return self._normalize_evaluation_result(result.get("data", result))
             except httpx.HTTPError as e:
                 return {
                     "evaluationStatus": "SYSTEM_ERROR",
@@ -41,6 +43,30 @@ class ServiceClient:
                     "totalCount": 0,
                 }
 
+    def _normalize_evaluation_result(self, result: dict) -> dict:
+        """兼容成员二当前返回结构和业务后端统一测评结构。"""
+        if "evaluationStatus" in result:
+            return result
+
+        success = bool(result.get("success"))
+        status = "ACCEPTED" if success else "WRONG_ANSWER"
+        possible_error_type = result.get("possibleErrorType") or result.get("errorType") or ""
+        return {
+            "evaluationStatus": status,
+            "score": 100 if success else 0,
+            "passedCount": 1 if success else 0,
+            "totalCount": 1,
+            "executionTime": result.get("executionTime", 0),
+            "memoryUsage": result.get("memoryUsage", 0.0),
+            "errorLine": result.get("errorLine") or result.get("line") or 0,
+            "errorMessage": result.get("errorMessage") or result.get("message") or "",
+            "actualOutput": result.get("actualOutput", ""),
+            "expectedOutput": result.get("expectedOutput", ""),
+            "possibleErrorType": possible_error_type,
+            "relatedKnowledgePoints": result.get("relatedKnowledgePoints", []),
+            "testCaseResults": result.get("testCaseResults", []),
+        }
+
     async def get_evaluation(self, eval_id: str) -> dict:
         """GET /api/evaluations/{id} — 获取测评详情"""
         async with httpx.AsyncClient(timeout=10.0) as client:
@@ -48,7 +74,10 @@ class ServiceClient:
                 resp = await client.get(f"{self.eval_url}/api/evaluations/{eval_id}")
                 resp.raise_for_status()
                 result = resp.json()
-                return result.get("data", result)
+                data = result.get("data", result)
+                if "relatedKnowledgePoints" in data and "knowledgePoints" not in data:
+                    data["knowledgePoints"] = data["relatedKnowledgePoints"]
+                return data
             except httpx.HTTPError:
                 return {}
 
@@ -60,11 +89,16 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/diagnose",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()
-                return result.get("data", result)
+                data = result.get("data", result)
+                if "answer" in data and "response" not in data:
+                    data["response"] = data["answer"]
+                if "relatedKnowledgePoints" in data and "knowledgePoints" not in data:
+                    data["knowledgePoints"] = data["relatedKnowledgePoints"]
+                return data
             except httpx.HTTPError as e:
                 return {
                     "diagnosis": f"AI服务暂不可用: {str(e)}",
@@ -84,11 +118,14 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/hint",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()
-                return result.get("data", result)
+                data = result.get("data", result)
+                if "answer" in data and "response" not in data:
+                    data["response"] = data["answer"]
+                return data
             except httpx.HTTPError as e:
                 return {
                     "hintLevel": request.requestedHintLevel,
@@ -103,11 +140,14 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/chat",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()
-                return result.get("data", result)
+                data = result.get("data", result)
+                if "answer" in data and "response" not in data:
+                    data["response"] = data["answer"]
+                return data
             except httpx.HTTPError as e:
                 return {
                     "response": f"AI助教服务暂时不可用: {str(e)}",
@@ -123,7 +163,7 @@ class ServiceClient:
             try:
                 resp = await client.post(
                     f"{self.ai_url}/api/ai/review",
-                    json=request.model_dump(),
+                    json=request.model_dump(by_alias=True),
                 )
                 resp.raise_for_status()
                 result = resp.json()

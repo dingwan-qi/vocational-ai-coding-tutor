@@ -1,57 +1,74 @@
-"""课程路由 — /api/courses"""
-from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlmodel import Session, select, func
-from database.connection import get_session
-from database.models.course import Course, CourseCreate, CoursePublic, Enrollment
-from database.models.user import User
-from app.schemas.common import success, error
+"""Course routes."""
+from fastapi import APIRouter, Depends, Query
+from sqlmodel import Session, func, select
+
 from app.middleware.auth_middleware import get_current_user, get_teacher_user
+from app.schemas.common import error, success
+from database.connection import get_session
+from database.models.course import Course, CourseCreate, Enrollment
+from database.models.task import Task
+from database.models.user import User
 
 router = APIRouter(prefix="/api/courses", tags=["课程"])
+
+
+def _course_to_public(session: Session, course: Course) -> dict:
+    tasks = session.exec(select(Task).where(Task.courseId == course.id)).all()
+    task_types = sorted({task.taskType for task in tasks}) or ["algorithm"]
+    student_count = session.exec(
+        select(func.count()).where(Enrollment.courseId == course.id)
+    ).one()
+    teacher = session.get(User, course.teacherId)
+
+    return {
+        "id": str(course.id),
+        "name": course.courseName,
+        "courseName": course.courseName,
+        "description": course.description,
+        "coverImage": course.coverImage,
+        "taskTypes": task_types,
+        "taskCount": len(tasks),
+        "completedCount": 0,
+        "progress": 0,
+        "teacherId": course.teacherId,
+        "teacherName": teacher.realName if teacher else "",
+        "isPublished": course.isPublished,
+        "studentCount": student_count,
+        "createdAt": course.createdAt.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
 
 
 @router.get("")
 def list_courses(
     page: int = Query(1, ge=1),
     pageSize: int = Query(20, ge=1, le=100),
-    role: str = Query("", description="student / teacher 筛选"),
+    role: str = Query(""),
+    taskType: str = Query(""),
+    keyword: str = Query(""),
     session: Session = Depends(get_session),
 ):
-    """获取课程列表（支持分页和角色筛选）"""
     query = select(Course)
     if role:
-        # 按教师角色筛选（通过关联用户表）
         query = query.join(User, Course.teacherId == User.id).where(User.role == role)
+    if keyword:
+        query = query.where(Course.courseName.contains(keyword))
 
     total = session.exec(select(func.count()).select_from(query.subquery())).one()
     courses = session.exec(query.offset((page - 1) * pageSize).limit(pageSize)).all()
+    items = [_course_to_public(session, course) for course in courses]
+    if taskType:
+        items = [course for course in items if taskType in course["taskTypes"]]
+        total = len(items)
 
-    # 统计每个课程的学生数
-    result = []
-    for course in courses:
-        student_count = session.exec(
-            select(func.count()).where(Enrollment.courseId == course.id)
-        ).one()
-        teacher = session.get(User, course.teacherId)
-        result.append({
-            "id": course.id,
-            "courseName": course.courseName,
-            "description": course.description,
-            "teacherId": course.teacherId,
-            "teacherName": teacher.realName if teacher else "",
-            "coverImage": course.coverImage,
-            "isPublished": course.isPublished,
-            "studentCount": student_count,
-            "createdAt": course.createdAt.strftime("%Y-%m-%dT%H:%M:%S"),
-        })
-
-    return success(data={
-        "items": result,
-        "total": total,
-        "page": page,
-        "pageSize": pageSize,
-        "totalPages": (total + pageSize - 1) // pageSize,
-    })
+    return success(
+        data={
+            "items": items,
+            "total": total,
+            "page": page,
+            "pageSize": pageSize,
+            "totalPages": (total + pageSize - 1) // pageSize if total else 0,
+        }
+    )
 
 
 @router.post("")
@@ -60,49 +77,25 @@ def create_course(
     current_user: User = Depends(get_teacher_user),
     session: Session = Depends(get_session),
 ):
-    """教师创建课程"""
     course = Course(
         courseName=data.courseName,
         description=data.description,
         coverImage=data.coverImage,
         teacherId=current_user.id,
+        isPublished=True,
     )
     session.add(course)
     session.commit()
     session.refresh(course)
-    return success(data={
-        "id": course.id,
-        "courseName": course.courseName,
-        "description": course.description,
-        "teacherId": course.teacherId,
-        "coverImage": course.coverImage,
-        "isPublished": course.isPublished,
-    }, message="课程创建成功")
+    return success(data=_course_to_public(session, course), message="课程创建成功")
 
 
 @router.get("/{course_id}")
 def get_course(course_id: int, session: Session = Depends(get_session)):
-    """获取课程详情"""
     course = session.get(Course, course_id)
     if not course:
         return error(404, "课程不存在")
-
-    teacher = session.get(User, course.teacherId)
-    student_count = session.exec(
-        select(func.count()).where(Enrollment.courseId == course.id)
-    ).one()
-
-    return success(data={
-        "id": course.id,
-        "courseName": course.courseName,
-        "description": course.description,
-        "teacherId": course.teacherId,
-        "teacherName": teacher.realName if teacher else "",
-        "coverImage": course.coverImage,
-        "isPublished": course.isPublished,
-        "studentCount": student_count,
-        "createdAt": course.createdAt.strftime("%Y-%m-%dT%H:%M:%S"),
-    })
+    return success(data=_course_to_public(session, course))
 
 
 @router.post("/{course_id}/students")
@@ -111,12 +104,10 @@ def enroll_student(
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ):
-    """学生加入课程"""
     course = session.get(Course, course_id)
     if not course:
         return error(404, "课程不存在")
 
-    # 检查是否已加入
     existing = session.exec(
         select(Enrollment).where(
             Enrollment.courseId == course_id,
@@ -126,8 +117,7 @@ def enroll_student(
     if existing:
         return error(400, "已加入该课程")
 
-    enrollment = Enrollment(courseId=course_id, studentId=current_user.id)
-    session.add(enrollment)
+    session.add(Enrollment(courseId=course_id, studentId=current_user.id))
     session.commit()
     return success(message="加入课程成功")
 
@@ -138,7 +128,6 @@ def list_course_students(
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ):
-    """获取课程学生列表"""
     course = session.get(Course, course_id)
     if not course:
         return error(404, "课程不存在")
@@ -148,15 +137,17 @@ def list_course_students(
     ).all()
 
     students = []
-    for enr in enrollments:
-        student = session.get(User, enr.studentId)
+    for enrollment in enrollments:
+        student = session.get(User, enrollment.studentId)
         if student:
-            students.append({
-                "id": student.id,
-                "username": student.username,
-                "realName": student.realName,
-                "email": student.email,
-                "enrolledAt": enr.enrolledAt.strftime("%Y-%m-%dT%H:%M:%S"),
-            })
+            students.append(
+                {
+                    "id": student.id,
+                    "username": student.username,
+                    "realName": student.realName,
+                    "email": student.email,
+                    "enrolledAt": enrollment.enrolledAt.strftime("%Y-%m-%dT%H:%M:%S"),
+                }
+            )
 
     return success(data=students)

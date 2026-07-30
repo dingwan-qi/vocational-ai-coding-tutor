@@ -56,7 +56,7 @@ STUDENT_LEVELS = ["beginner", "intermediate", "advanced"]
 
 # ========== 难度等级 ==========
 
-DIFFICULTY_LEVELS = ["easy", "medium", "hard"]
+DIFFICULTY_LEVELS = ["basic", "practice", "advanced"]
 
 # ========== 提示等级 ==========
 

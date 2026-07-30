@@ -1,30 +1,72 @@
-"""任务/题目路由 — /api/tasks 和 /api/learning-tasks"""
+"""Task and learning-task routes."""
 import json
+
 from fastapi import APIRouter, Depends, Query
-from sqlmodel import Session, select, func
+from sqlmodel import Session, func, select
+
+from app.middleware.auth_middleware import get_teacher_user
+from app.schemas.common import error, success
 from database.connection import get_session
-from database.models.task import Task, TestCase, LearningTask
-from database.models.course import Course
+from database.models.task import LearningTask, Task, TestCase
 from database.models.user import User
-from app.schemas.common import success, error
-from app.middleware.auth_middleware import get_current_user, get_teacher_user
 
 router = APIRouter(prefix="/api/tasks", tags=["任务与题目"])
 
+DEMO_TASK_ALIASES = {
+    "task_loop_002": "计算 1 到 n 的整数和",
+}
 
-# ========== 题目 CRUD ==========
+
+def _parse_knowledge_points(value: str):
+    if not value:
+        return []
+    try:
+        parsed = json.loads(value)
+        return parsed if isinstance(parsed, list) else []
+    except json.JSONDecodeError:
+        return []
+
+
+def _task_to_public(task: Task, test_case_count: int | None = None) -> dict:
+    return {
+        "id": task.id,
+        "courseId": task.courseId,
+        "title": task.title,
+        "description": task.description,
+        "taskType": task.taskType,
+        "language": task.language,
+        "difficulty": task.difficulty,
+        "knowledgePoints": _parse_knowledge_points(task.knowledgePoints),
+        "timeLimit": task.timeLimit,
+        "memoryLimit": task.memoryLimit,
+        "template": task.templateCode,
+        "templateCode": task.templateCode,
+        "testCaseCount": test_case_count if test_case_count is not None else len(task.testCases),
+        "createdAt": task.createdAt.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
+
+
+def _get_task_by_id_or_alias(session: Session, task_id: str) -> Task | None:
+    if task_id.isdigit():
+        return session.get(Task, int(task_id))
+
+    title = DEMO_TASK_ALIASES.get(task_id)
+    if title:
+        return session.exec(select(Task).where(Task.title == title)).first()
+
+    return None
+
 
 @router.get("")
 def list_tasks(
     page: int = Query(1, ge=1),
     pageSize: int = Query(20, ge=1, le=100),
-    courseId: int = Query(0, description="按课程筛选"),
-    taskType: str = Query("", description="按任务类型筛选"),
-    language: str = Query("", description="按语言筛选"),
-    difficulty: str = Query("", description="按难度筛选"),
+    courseId: int = Query(0),
+    taskType: str = Query(""),
+    language: str = Query(""),
+    difficulty: str = Query(""),
     session: Session = Depends(get_session),
 ):
-    """获取题目列表"""
     query = select(Task)
     if courseId:
         query = query.where(Task.courseId == courseId)
@@ -40,40 +82,23 @@ def list_tasks(
     total = session.exec(select(func.count()).select_from(query.subquery())).one()
     tasks = session.exec(query.offset((page - 1) * pageSize).limit(pageSize)).all()
 
-    result = []
-    for task in tasks:
-        result.append({
-            "id": task.id,
-            "courseId": task.courseId,
-            "title": task.title,
-            "description": task.description,
-            "taskType": task.taskType,
-            "language": task.language,
-            "difficulty": task.difficulty,
-            "knowledgePoints": task.knowledgePoints,
-            "timeLimit": task.timeLimit,
-            "memoryLimit": task.memoryLimit,
-            "templateCode": task.templateCode,
-            "createdAt": task.createdAt.strftime("%Y-%m-%dT%H:%M:%S"),
-        })
-
-    return success(data={
-        "items": result,
-        "total": total,
-        "page": page,
-        "pageSize": pageSize,
-        "totalPages": (total + pageSize - 1) // pageSize,
-    })
+    return success(
+        data={
+            "items": [_task_to_public(task) for task in tasks],
+            "total": total,
+            "page": page,
+            "pageSize": pageSize,
+            "totalPages": (total + pageSize - 1) // pageSize,
+        }
+    )
 
 
 @router.get("/{task_id}")
-def get_task(task_id: int, session: Session = Depends(get_session)):
-    """获取题目详情（含测试用例信息，但对学生隐藏部分内容）"""
-    task = session.get(Task, task_id)
+def get_task(task_id: str, session: Session = Depends(get_session)):
+    task = _get_task_by_id_or_alias(session, task_id)
     if not task:
         return error(404, "题目不存在")
 
-    # 获取测试用例（对学生隐藏的用例不返回input/expectedOutput）
     test_cases = session.exec(
         select(TestCase).where(TestCase.taskId == task.id).order_by(TestCase.order)
     ).all()
@@ -81,7 +106,7 @@ def get_task(task_id: int, session: Session = Depends(get_session)):
     tc_list = []
     for tc in test_cases:
         tc_item = {
-            "id": tc.id,
+            "caseId": f"case_{tc.id}",
             "score": tc.score,
             "isHidden": tc.isHidden,
         }
@@ -90,21 +115,9 @@ def get_task(task_id: int, session: Session = Depends(get_session)):
             tc_item["expectedOutput"] = tc.expectedOutput
         tc_list.append(tc_item)
 
-    return success(data={
-        "id": task.id,
-        "courseId": task.courseId,
-        "title": task.title,
-        "description": task.description,
-        "taskType": task.taskType,
-        "language": task.language,
-        "difficulty": task.difficulty,
-        "knowledgePoints": task.knowledgePoints,
-        "timeLimit": task.timeLimit,
-        "memoryLimit": task.memoryLimit,
-        "templateCode": task.templateCode,
-        "testCases": tc_list,
-        "createdAt": task.createdAt.strftime("%Y-%m-%dT%H:%M:%S"),
-    })
+    data = _task_to_public(task, test_case_count=len(test_cases))
+    data["testCases"] = tc_list
+    return success(data=data)
 
 
 @router.post("")
@@ -113,26 +126,24 @@ def create_task(
     current_user: User = Depends(get_teacher_user),
     session: Session = Depends(get_session),
 ):
-    """教师创建题目（含测试用例）"""
     task = Task(
         courseId=data.get("courseId"),
         title=data.get("title"),
         description=data.get("description", ""),
         taskType=data.get("taskType"),
         language=data.get("language"),
-        difficulty=data.get("difficulty", "easy"),
-        knowledgePoints=json.dumps(data.get("knowledgePoints", [])),
+        difficulty=data.get("difficulty", "basic"),
+        knowledgePoints=json.dumps(data.get("knowledgePoints", []), ensure_ascii=False),
         timeLimit=data.get("timeLimit", 2000),
         memoryLimit=data.get("memoryLimit", 128),
         templateCode=data.get("templateCode", ""),
+        isPublished=data.get("isPublished", True),
     )
     session.add(task)
     session.commit()
     session.refresh(task)
 
-    # 添加测试用例
-    test_cases_data = data.get("testCases", [])
-    for i, tc in enumerate(test_cases_data):
+    for i, tc in enumerate(data.get("testCases", [])):
         test_case = TestCase(
             taskId=task.id,
             input=tc.get("input", ""),
@@ -147,33 +158,36 @@ def create_task(
     return success(data={"id": task.id, "title": task.title}, message="题目创建成功")
 
 
-# ========== 学习任务 CRUD ==========
-
 @router.get("/{task_id}/learning-tasks")
 def list_learning_tasks(
     task_id: int,
     courseId: int = Query(0),
     session: Session = Depends(get_session),
 ):
-    """获取某个题目下的学习任务"""
     query = select(LearningTask).where(LearningTask.taskId == task_id)
     if courseId:
         query = query.where(LearningTask.courseId == courseId)
 
-    lts = session.exec(query).all()
+    learning_tasks = session.exec(query).all()
     result = []
-    for lt in lts:
-        result.append({
-            "id": lt.id,
-            "taskId": lt.taskId,
-            "courseId": lt.courseId,
-            "title": lt.title,
-            "description": lt.description,
-            "startTime": lt.startTime.strftime("%Y-%m-%dT%H:%M:%S") if lt.startTime else None,
-            "endTime": lt.endTime.strftime("%Y-%m-%dT%H:%M:%S") if lt.endTime else None,
-            "maxAttempts": lt.maxAttempts,
-            "isActive": lt.isActive,
-        })
+    for lt in learning_tasks:
+        result.append(
+            {
+                "id": lt.id,
+                "taskId": lt.taskId,
+                "courseId": lt.courseId,
+                "title": lt.title,
+                "description": lt.description,
+                "startTime": lt.startTime.strftime("%Y-%m-%dT%H:%M:%S")
+                if lt.startTime
+                else None,
+                "endTime": lt.endTime.strftime("%Y-%m-%dT%H:%M:%S")
+                if lt.endTime
+                else None,
+                "maxAttempts": lt.maxAttempts,
+                "isActive": lt.isActive,
+            }
+        )
 
     return success(data=result)
 
@@ -185,19 +199,18 @@ def create_learning_task(
     current_user: User = Depends(get_teacher_user),
     session: Session = Depends(get_session),
 ):
-    """教师为题目创建学习任务"""
     task = session.get(Task, task_id)
     if not task:
         return error(404, "题目不存在")
 
-    lt = LearningTask(
+    learning_task = LearningTask(
         taskId=task_id,
         courseId=data.get("courseId", task.courseId),
         title=data.get("title", task.title),
         description=data.get("description", ""),
         maxAttempts=data.get("maxAttempts", 10),
     )
-    session.add(lt)
+    session.add(learning_task)
     session.commit()
-    session.refresh(lt)
-    return success(data={"id": lt.id, "title": lt.title}, message="学习任务创建成功")
+    session.refresh(learning_task)
+    return success(data={"id": learning_task.id, "title": learning_task.title}, message="学习任务创建成功")
